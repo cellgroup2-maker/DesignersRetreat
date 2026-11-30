@@ -30,6 +30,13 @@ One-time setup in the Firebase console (project `udlms-d1426`):
 2. **Authentication → Settings → Authorized domains:** add `cellgroup2-maker.github.io` (and any custom domain or Vercel domain you use).
 3. **Firestore → Rules:** add the `designers_retreat` block from `firestore.rules` next to your existing rules, then Publish.
 
+## Login and admin
+
+- Visitors who are not signed in see the login page first. "Just looking? Browse without signing in" lets someone look around without saving.
+- Signed-in users get an account menu (top right) with their name, email, role, My journey and Sign out.
+- **Admins** (the emails in `CONFIG.admins` in `index.html`) also get an **Admin** tab: every student who has signed in, their required steps, checklist, sessions done and last active, with search, filters and a CSV download. Admin accounts are left out of the student list.
+- To add or remove an admin, change the email list in **both** `CONFIG.admins` (index.html) and `firestore.rules`, then publish the rules in Firebase.
+
 ## Publishing on GitHub Pages
 
 Settings → Pages → Deploy from a branch → `main` / root. The site will be at `https://cellgroup2-maker.github.io/DesignersRetreat/`.
