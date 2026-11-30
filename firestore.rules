@@ -1,12 +1,35 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // The Designers Retreat student hub: each student can only read and write their own progress.
-    match /designers_retreat/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    // underdogs LMS (Startup Journey)
+    match /participants/{userId} {
+      allow read, write:
+        if request.auth != null
+        && request.auth.uid == userId;
     }
 
-    // Keep the existing rules for other collections (for example the underdogs LMS "participants") below this line.
+    // The Designers Retreat hub
+    match /designers_retreat/{userId} {
+      // each student reads and writes only their own progress
+      allow read, write:
+        if request.auth != null
+        && request.auth.uid == userId;
+
+      // UD IMPACT admins can read every student's progress (Admin tab)
+      // Keep this list the same as CONFIG.admins in index.html
+      allow read:
+        if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'prashant@udimpact.ai',
+          'harshitraj@udimpact.ai',
+          'sahil@udimpact.ai',
+          'thlee@udimpact.ai',
+          'riya@udimpact.ai'
+        ];
+    }
+
   }
 }

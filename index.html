@@ -400,7 +400,10 @@ tr.tot td{background:var(--bg2);font-weight:800}
 .cm-people{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-dlg{grid-template-columns:1fr}.cm-dlg .ph{min-height:200px}.u-local{top:104px}}
 @media(max-width:480px){.cm-tools,.u-legend,.u-grid.g5{grid-template-columns:1fr}.cm-people{gap:12px}.pc .ph span{font-size:40px}.cm-facts{grid-template-columns:1fr 1fr}}
 
-.acct{display:flex;align-items:center;gap:10px}
+.acct{display:flex;align-items:center;gap:10px;flex:none}
+@media(min-width:1101px){.top .wrap{flex-wrap:nowrap;max-width:1320px}.top nav button{padding:8px 10px}}
+@media(max-width:1280px) and (min-width:1101px){.brand span{display:none}}
+@media(max-width:1100px){.top .wrap{padding-block:8px;row-gap:4px}.top nav{order:3;width:100%;margin-left:0}.acct{margin-left:auto}}
 .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--hair);border-radius:999px;background:#fff;color:#1f1f1f;font-weight:700;font-size:14px;white-space:nowrap;transition:border-color .2s,box-shadow .2s}
 .gbtn:hover{border-color:var(--key);box-shadow:0 6px 16px -10px rgba(15,42,65,.5)}
 .gbtn svg{flex:none}
@@ -419,6 +422,113 @@ tr.tot td{background:var(--bg2);font-weight:800}
 .sync.err{color:#B93815}
 @media(max-width:820px){.acct .me b{display:none}}
 @media(max-width:560px){.top .wrap{position:relative}.acct{position:absolute;right:16px;top:6px}.gbtn.small span{display:none}.gbtn.small{padding:0 10px;min-height:34px}.me{padding:2px 2px 2px 8px}.me img,.me .ini{width:28px;height:28px}.me button{min-height:28px;padding:4px 6px}.signin{grid-template-columns:auto minmax(0,1fr)}.signin>:last-child{grid-column:1/-1}}
+
+/* ===== login ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.locked > *:not(#login):not(script):not(.skip){display:none!important}
+body:not(.locked) #login{display:none}
+.login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(380px,.85fr);background:#fff}
+.lg-art{position:relative;overflow:hidden;color:#fff;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:28px;background-color:#0F2A41;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px,48px 48px,12px 12px,12px 12px;animation:grid 30s linear infinite}
+@keyframes grid{to{background-position:48px 48px,48px 48px,12px 12px,12px 12px}}
+.lg-art:after{content:"";position:absolute;top:0;right:0;bottom:0;width:8px;background:linear-gradient(180deg,#3D3FE8 0 25%,#00A98F 0 50%,#E8930C 0 75%,#F2466E 0)}
+.lg-logo{height:20px;width:auto;align-self:flex-start}
+.lg-copy h1{font-size:clamp(32px,4.4vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1;color:#fff;margin:14px 0 14px}
+.lg-copy h1 span{color:#7FD3E3}
+.lg-copy p{color:rgba(255,255,255,.8);max-width:46ch;font-size:clamp(15px,1.5vw,18px)}
+.lg-stage{position:relative;flex:1;min-height:260px;display:grid;place-items:center}
+.lg-plan{width:min(100%,560px);height:auto;overflow:visible}
+.lw{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;animation:lgdraw 9s var(--ease) infinite}
+.lp{fill:none;stroke:rgba(255,255,255,.75);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:lgdraw 9s var(--ease) .5s infinite}
+@keyframes lgdraw{0%{stroke-dashoffset:1}22%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.lf{fill:rgba(255,255,255,.07);stroke:rgba(174,213,229,.8);stroke-width:1.4;opacity:0;animation:lgfade 9s ease infinite}
+@keyframes lgfade{0%,24%{opacity:0}34%,88%{opacity:1}100%{opacity:0}}
+.lz{opacity:0;animation:lgzone 9s ease infinite}
+.lz2{animation-delay:.25s}.lz3{animation-delay:.5s}.lz4{animation-delay:.75s}
+@keyframes lgzone{0%,30%{opacity:0}40%,86%{opacity:.26}100%{opacity:0}}
+.lg-tag{position:absolute;background:#fff;color:#0F2A41;border:2px solid #0F2A41;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.25;box-shadow:4px 4px 0 var(--c);animation:bob 5s ease-in-out infinite}
+.lg-tag b{display:block;font-family:var(--display);font-size:13px;color:var(--c)}
+.t1{--c:#3D3FE8;left:2%;top:8%}.t2{--c:#00A98F;right:4%;top:2%;animation-delay:-1.2s}.t3{--c:#E8930C;left:6%;bottom:6%;animation-delay:-2.4s}.t4{--c:#F2466E;right:2%;bottom:12%;animation-delay:-3.6s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+.lg-panel{display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px);background:#fff}
+.lg-box{width:100%;max-width:420px;display:grid;gap:14px}
+.lg-mlogo{height:16px;width:auto;display:none}
+.lg-box h2{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-top:2px}
+.lg-intro{color:var(--muted);font-size:15.5px}
+.lg-g{width:100%;min-height:54px;font-size:16px;border-radius:14px;border:2px solid var(--line);box-shadow:var(--sh-sm);margin-top:6px}
+.lg-g:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #0F2A41}
+.lg-g:disabled{opacity:.6;cursor:wait;transform:none}
+.lg-msg{min-height:1.2em;font-size:14px;font-weight:600;color:var(--muted)}
+.lg-msg.err{color:#B93815}
+.lg-list{list-style:none;padding:14px 0 0;margin:0;border-top:1.5px solid var(--hair);display:grid;gap:8px}
+.lg-list li{position:relative;padding-left:26px;font-size:14.5px}
+.lg-list li:before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--keysoft);color:var(--key);font-size:11px;font-weight:800;display:grid;place-items:center}
+.lg-guest{justify-self:start;border:0;background:none;padding:6px 0;color:var(--key);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+.lg-foot{font-size:12.5px;color:var(--muted)}
+body.booting .lg-g{opacity:.6;pointer-events:none}
+@media(max-width:900px){.login{grid-template-columns:1fr}.lg-art{padding:22px 20px 8px;gap:14px}.lg-art:after{top:auto;left:0;width:auto;height:6px}.lg-copy h1{font-size:30px;margin:10px 0 8px}.lg-copy p{font-size:14.5px}.lg-stage{min-height:0;padding:6px 0 18px}.lg-plan{width:min(100%,420px)}.lg-tag{font-size:11px;padding:5px 8px}.lg-tag b{font-size:11.5px}.lg-panel{padding:28px 20px 40px}}
+@media(max-width:420px){.lg-tag{display:none}.lg-copy p{display:none}}
+@media(prefers-reduced-motion:reduce){.lw,.lp{stroke-dashoffset:0}.lf{opacity:1}.lz{opacity:.26}.lg-pin{display:none}}
+
+/* account menu */
+.me{position:relative;cursor:pointer}
+.me-btn{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;font:inherit;color:inherit;min-height:36px}
+.me-menu{position:absolute;right:0;top:calc(100% + 8px);width:270px;background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:var(--sh-sm);padding:14px;display:grid;gap:4px;z-index:50}
+.me-menu .who{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding-bottom:12px;margin-bottom:6px;border-bottom:1.5px solid var(--hair)}
+.me-menu .who img,.me-menu .who .ini{width:44px;height:44px}
+.me-menu .who b{display:block;font-size:14px;max-width:none}
+.me-menu .who small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.role{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--keysoft);color:var(--key)}
+.role.admin{background:#FDE3EA;color:#BC1744}
+.me-menu button,.me-menu a{display:block;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;min-height:40px}
+.me-menu button:hover{background:var(--bg2)}
+.me-menu .out{color:#B93815}
+
+/* ===== admin ===== */
+.ad-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ad-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.ad-stat{border:1.5px solid var(--hair);border-radius:16px;padding:16px 18px;background:#fff}
+.ad-stat small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.ad-stat b{display:block;font-family:var(--display);font-size:34px;line-height:1.1;color:var(--ink)}
+.ad-stat span{font-size:13px;color:var(--muted)}
+.ad-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ad-search{flex:1;min-width:220px}
+.ad-bar input,.ad-bar select{width:100%;height:46px;border:1.5px solid var(--hair);border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:var(--ink)}
+.ad-bar select{width:auto;min-width:200px}
+.ad-bar input:focus,.ad-bar select:focus{outline:2px solid var(--key);border-color:var(--key)}
+.ad-msg{font-size:14px;color:var(--muted);margin-bottom:10px;min-height:1.2em}
+.ad-msg.err{color:#B93815;font-weight:600}
+.ad-table{border:1.5px solid var(--hair);border-radius:16px;overflow:hidden;background:#fff}
+.ad-row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.6fr) 110px 110px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--hair);width:100%;text-align:left;border-left:0;border-right:0;border-bottom:0;background:#fff;font:inherit;color:inherit}
+.ad-row:first-child{border-top:0}
+.ad-row.head{background:var(--soft);font-size:12px;font-weight:800;color:var(--muted);padding-block:10px}
+button.ad-row{cursor:pointer}button.ad-row:hover{background:var(--soft)}
+.ad-who{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center}
+.ad-who img,.ad-who .ini{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--keysoft);color:var(--key);display:grid;place-items:center;font-weight:800;font-size:13px}
+.ad-who b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-who small{display:block;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-dots{display:flex;gap:5px;flex-wrap:wrap}
+.ad-dots i{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--hair);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;color:var(--muted)}
+.ad-dots i.y{background:var(--key);border-color:var(--key);color:#fff}
+.ad-num b{font-family:var(--display);font-size:16px}
+.ad-num small{color:var(--muted);font-size:12px}
+.ad-bar2{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:4px}.ad-bar2 i{display:block;height:100%;background:var(--key)}
+.ad-when{font-size:13px;color:var(--muted)}
+.ad-when .pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:3px}
+.pill.ok{background:#E3F6EC;color:#0b6b43}.pill.todo{background:#FDF0DC;color:#8A5600}.pill.idle{background:#FDE3EA;color:#BC1744}
+.ad-empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.ad-detail{width:min(620px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:22px;padding:26px;position:relative;animation:pop .35s var(--ease)}
+.ad-detail h2{font-size:24px;margin:6px 0 2px}
+.ad-detail h3{font-size:15px;margin:18px 0 8px}
+.ad-detail ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ad-detail li{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.ad-detail li i{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--hair);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;flex:none}
+.ad-detail li i.y{background:var(--key);border-color:var(--key);color:#fff}
+.ad-detail .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--hair);background:#fff;font-size:20px}
+.ad-sess{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ad-sess span{border:1.5px solid var(--hair);border-radius:8px;text-align:center;font-size:12px;font-weight:800;padding:6px 0;color:var(--muted)}
+.ad-sess span.y{background:var(--key);border-color:var(--key);color:#fff}
+@media(max-width:900px){.ad-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.ad-row.head{display:none}.ad-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ad-row .ad-who,.ad-row .ad-dots,.ad-row .ad-when{grid-column:1/-1}}
+@media(max-width:560px){.ad-search{flex-basis:100%}.ad-bar select{flex:1;min-width:0}.ad-sess{grid-template-columns:repeat(4,minmax(0,1fr))}}
 footer{border-top:2px solid var(--line);background:var(--surface)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:26px}
 footer img{height:16px;width:auto}
@@ -436,8 +546,63 @@ footer p{font-size:13px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
-<body>
+<body class="locked booting">
 <a class="skip" href="#content">Skip to content</a>
+
+<!-- LOGIN -->
+<section id="login" class="login" aria-label="Sign in">
+  <div class="lg-art" aria-hidden="true">
+    <img class="lg-logo" src="img/logo-white.png" alt="">
+    <div class="lg-copy">
+      <span class="kick">HDG × i2i Foundation × UD IMPACT India</span>
+      <h1>Don't just design the space.<br><span>Run the project.</span></h1>
+      <p>Four weeks. One real brief. Research, plan, budget and pitch with AI, like a working designer.</p>
+    </div>
+    <div class="lg-stage">
+      <svg viewBox="0 0 560 400" class="lg-plan">
+        <rect class="lz lz1" x="24" y="24" width="160" height="150" fill="#3D3FE8"/>
+        <rect class="lz lz2" x="184" y="24" width="352" height="200" fill="#00A98F"/>
+        <rect class="lz lz3" x="24" y="174" width="160" height="200" fill="#E8930C"/>
+        <rect class="lz lz4" x="184" y="224" width="200" height="150" fill="#F2466E"/>
+        <path class="lw" pathLength="1" d="M24 24H536V376H24Z"/>
+        <path class="lp" pathLength="1" d="M184 24V140M184 190V376M24 174H130M160 174H184M184 224H300M340 224H536M384 224V300M384 340V376"/>
+        <g class="lf">
+          <rect x="52" y="60" width="104" height="54" rx="6"/><circle cx="66" cy="132" r="8"/><circle cx="104" cy="132" r="8"/><circle cx="142" cy="132" r="8"/>
+          <rect x="214" y="56" width="58" height="30"/><rect x="292" y="56" width="58" height="30"/><rect x="370" y="56" width="58" height="30"/>
+          <rect x="214" y="110" width="58" height="30"/><rect x="292" y="110" width="58" height="30"/><rect x="370" y="110" width="58" height="30"/>
+          <rect x="458" y="50" width="54" height="150" rx="8"/>
+          <rect x="46" y="214" width="116" height="36"/><circle cx="64" cy="300" r="13"/><circle cx="104" cy="300" r="13"/><circle cx="144" cy="300" r="13"/>
+          <rect x="214" y="252" width="140" height="72" rx="36"/>
+          <rect x="408" y="248" width="104" height="26"/><circle cx="488" cy="340" r="14"/>
+        </g>
+        <path id="lgPath" fill="none" stroke="none" d="M104 214 C150 210 170 160 230 150 S420 90 480 120 S470 260 420 300 S290 330 270 290 S180 260 104 214"/>
+        <g class="lg-pin"><circle r="16" fill="rgba(255,32,0,.25)"/><circle r="7" fill="#FF2000" stroke="#fff" stroke-width="2"/>
+          <animateMotion dur="9s" repeatCount="indefinite" rotate="0"><mpath href="#lgPath"/></animateMotion></g>
+      </svg>
+      <div class="lg-tag t1"><b>Week 1</b>Brief & research</div>
+      <div class="lg-tag t2"><b>Week 2</b>AI concepts</div>
+      <div class="lg-tag t3"><b>Week 3</b>Budget −20%</div>
+      <div class="lg-tag t4"><b>Demo Day</b>Pitch to HDG</div>
+    </div>
+  </div>
+  <div class="lg-panel">
+    <div class="lg-box">
+      <img class="lg-mlogo" src="img/logo-teal.png" alt="UD IMPACT">
+      <span class="eyebrow">STUDENT HUB</span>
+      <h2>Welcome to<br>The Designers Retreat</h2>
+      <p class="lg-intro">Sign in with the Google account you used to apply. Your checklist and session progress are saved to your account, on any device.</p>
+      <button class="gbtn lg-g" type="button" id="lgGoogle"><span class="gicon"></span><span>Continue with Google</span></button>
+      <p class="lg-msg" id="lgMsg" role="status"></p>
+      <ul class="lg-list">
+        <li>Your pre-programme checklist, due Tue 1 Dec</li>
+        <li>All 12 sessions, with decks after each class</li>
+        <li>Your progress, week by week</li>
+      </ul>
+      <button class="lg-guest" type="button" id="lgGuest">Just looking? Browse without signing in</button>
+      <p class="lg-foot">Session 1 · Wed 2 Dec, 7:30 PM IST · Questions: #questions on Slack</p>
+    </div>
+  </div>
+</section>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#" id="homeLink"><img class="lg-t" src="img/logo-teal.png" alt="UD IMPACT"><img class="lg-w" src="img/logo-white.png" alt="UD IMPACT"><span>The Designers Retreat</span></a>
@@ -447,6 +612,7 @@ footer p{font-size:13px;color:var(--muted)}
     <button data-v="journey">My journey</button>
     <button data-v="how">How it works</button>
     <button data-v="people">People &amp; tools</button>
+    <button data-v="admin" id="navAdmin" class="hidden">Admin</button>
   </nav>
   <div class="acct" id="acct"></div>
 </div></header>
@@ -703,6 +869,22 @@ footer p{font-size:13px;color:var(--muted)}
   </div></section>
 </div>
 
+<!-- ADMIN -->
+<div id="v-admin" class="hidden">
+  <div class="phead"><div class="wrap"><div><div class="eyebrow">ADMIN · UD IMPACT TEAM ONLY</div><h1>Student progress</h1><p>Everyone who has signed in to the hub, what they've finished and when they were last active.</p></div>
+    <div class="ad-actions"><button class="btn alt" type="button" id="adRefresh">↻ Refresh</button><button class="btn" type="button" id="adCsv">Download CSV</button></div></div></div>
+  <div class="wrap page">
+    <div class="ad-stats" id="adStats"></div>
+    <div class="ad-bar">
+      <label class="ad-search"><span class="sr">Search</span><input id="adQ" type="search" placeholder="Search name or email" autocomplete="off"></label>
+      <select id="adF" aria-label="Filter"><option value="all">Everyone</option><option value="todo">Required steps not done</option><option value="done">Required steps done</option><option value="idle">Not active in 3 days</option></select>
+      <select id="adS" aria-label="Sort"><option value="active">Last active</option><option value="name">Name A–Z</option><option value="low">Least progress first</option><option value="high">Most progress first</option></select>
+    </div>
+    <p class="ad-msg" id="adMsg"></p>
+    <div class="ad-table" id="adTable"></div>
+  </div>
+</div>
+
 <div id="pdlg" class="shade hidden" role="dialog" aria-modal="true" aria-labelledby="pdTitle"><div class="cm-dlg" id="pdlgIn"></div></div>
 
 <footer><div class="wrap">
@@ -727,7 +909,10 @@ const CONFIG = {
     messagingSenderId: "452359169112",
     appId: "1:452359169112:web:96931f453b8f601893962d"
   },
-  collection: 'designers_retreat'   // one document per student, id = Google user id
+  collection: 'designers_retreat',   // one document per student, id = Google user id
+  // Admin accounts: can open the Admin tab and see every student's progress.
+  // Keep this list the same as the admin list in firestore.rules.
+  admins: ['prashant@udimpact.ai','harshitraj@udimpact.ai','sahil@udimpact.ai','thlee@udimpact.ai','riya@udimpact.ai']
 };
 
 const IST = d => new Date(d + '+05:30');
@@ -824,6 +1009,7 @@ function initFirebase(){
     fauth = firebase.auth(); fdb = firebase.firestore();
     fauth.getRedirectResult().catch(e => authError(e));
     fauth.onAuthStateChanged(async u => {
+      document.body.classList.remove('booting'); lgMsg('');
       if (u) {
         user = u; setSync('Loading your progress…'); renderAccount();
         const guest = readLocal('dr_hub'), cached = readLocal(localKey()), remote = await pullRemote();
@@ -833,7 +1019,7 @@ function initFirebase(){
       } else {
         user = null; prog = readLocal('dr_hub'); setSync(''); renderAll();
       }
-      renderAccount();
+      renderAccount(); gate();
     });
     return true;
   } catch(e) { console.warn('Firebase init failed', e); return false; }
@@ -845,27 +1031,46 @@ function authError(e){
   authMsg = c === 'auth/unauthorized-domain' ? 'Sign-in is not set up for this web address yet. Please tell the UD IMPACT team.' :
             c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' ? 'Sign-in was cancelled.' :
             'Sign-in did not work. Please try again.';
-  console.warn('Auth error', e); renderAccount();
+  console.warn('Auth error', e); renderAccount(); lgMsg(authMsg, true); $('lgGoogle').disabled = false;
+}
+const isAdmin = () => !!(user && user.email && CONFIG.admins.map(x=>x.toLowerCase()).includes(user.email.toLowerCase()));
+let guest = false; try { guest = sessionStorage.getItem('dr_guest') === '1'; } catch(e) {}
+function lgMsg(t, err){ const m = $('lgMsg'); if (!m) return; m.textContent = t || ''; m.classList.toggle('err', !!err); }
+function gate(){
+  const locked = !user && !guest;
+  document.body.classList.toggle('locked', locked);
+  $('navAdmin').classList.toggle('hidden', !isAdmin());
+  if (!isAdmin() && view === 'admin') show('start');
+  if (locked) window.scrollTo({top:0});
 }
 async function signIn(){
-  if (!fauth && !initFirebase()) { authMsg = 'Sign-in is not available here. Open the hub from its website link.'; renderAccount(); return; }
-  authMsg = '';
+  if (!fauth && !initFirebase()) { authMsg = 'Sign-in is not available here. Open the hub from its website link.'; renderAccount(); lgMsg(authMsg, true); return; }
+  authMsg = ''; lgMsg('Opening Google sign-in…'); $('lgGoogle').disabled = true;
   const pr = new firebase.auth.GoogleAuthProvider(); pr.setCustomParameters({prompt:'select_account'});
-  try { await fauth.signInWithPopup(pr); }
+  try { await fauth.signInWithPopup(pr); $('lgGoogle').disabled = false; }
   catch(e) { if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') { try { await fauth.signInWithRedirect(pr); } catch(x) { authError(x); } } else authError(e); }
 }
-async function signOut(){ try { await fauth.signOut(); } catch(e) {} }
+async function signOut(){ guest = false; try { sessionStorage.removeItem('dr_guest'); } catch(e) {} closeMenu(); try { await fauth.signOut(); } catch(e) {} gate(); }
 const G = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-5.9z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 5.9C6.6 42.6 14.6 48 24 48z"/></svg>';
+function closeMenu(){ const m = $('meMenu'); if (m) m.classList.add('hidden'); const b = $('meBtn'); if (b) b.setAttribute('aria-expanded','false'); }
+document.addEventListener('click', e => { if (!e.target.closest('.me')) closeMenu(); });
 function renderAccount(){
   const a = $('acct'), s = $('signin');
   if (user) {
     const nm = user.displayName || user.email || 'Student';
-    a.innerHTML = '<div class="me"><b>' + esc(nm.split(' ')[0]) + '</b>' + (user.photoURL ? '<img src="' + esc(user.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ini">' + esc(initials(nm)) + '</span>') + '<button type="button" id="soBtn">Sign out</button></div>';
+    const av = user.photoURL ? '<img src="' + esc(user.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ini">' + esc(initials(nm)) + '</span>';
+    a.innerHTML = '<div class="me"><button class="me-btn" type="button" id="meBtn" aria-haspopup="true" aria-expanded="false"><b>' + esc(nm.split(' ')[0]) + '</b>' + av + '</button>' +
+      '<div class="me-menu hidden" id="meMenu" role="menu"><div class="who">' + av + '<div><b>' + esc(nm) + '</b><small>' + esc(user.email||'') + '</small><span class="role' + (isAdmin()?' admin':'') + '">' + (isAdmin()?'Admin':'Student') + '</span></div></div>' +
+      '<button type="button" role="menuitem" data-go="journey">My journey</button>' + (isAdmin() ? '<button type="button" role="menuitem" data-go="admin">Admin dashboard</button>' : '') +
+      '<button type="button" role="menuitem" class="out" id="soBtn">Sign out</button></div></div>';
+    $('meBtn').onclick = e => { e.stopPropagation(); const m = $('meMenu'), o = m.classList.toggle('hidden'); $('meBtn').setAttribute('aria-expanded', String(!o)); };
+    $('meMenu').onclick = e => { const g = e.target.closest('[data-go]'); if (g) { closeMenu(); show(g.dataset.go); } };
     s.className = 'signin on';
     s.innerHTML = '<div class="ic2" aria-hidden="true">☁️</div><div><h3>Signed in as ' + esc(nm) + '</h3><p>' + esc(user.email || '') + ' · your ticks and completed sessions are saved to your account and follow you to any device.</p></div><span class="sync" id="syncTxt" role="status">' + esc(syncState) + '</span>';
     $('soBtn').onclick = signOut;
   } else {
     a.innerHTML = '<button class="gbtn small" type="button" id="siTop">' + G + '<span>Sign in</span></button>';
+    $('navAdmin').classList.add('hidden');
     s.className = 'signin';
     s.innerHTML = '<div class="ic2" aria-hidden="true">🔐</div><div><h3>Sign in to save your progress</h3><p>' + (authMsg ? '<b style="color:#B93815">' + esc(authMsg) + '</b> ' : '') + 'Use the Google account you applied with. Without signing in, ticks stay only in this browser.</p></div><button class="gbtn" type="button" id="siMain">' + G + '<span>Continue with Google</span></button>';
     $('siTop').onclick = signIn; $('siMain').onclick = signIn;
@@ -884,7 +1089,7 @@ let cur = Math.max(0, nextIdx());
 const rel = t => { const ms = t - Date.now(); if (ms <= 0) return 'now'; const hrs = ms/36e5; if (hrs < 1) return 'in ' + Math.max(1,Math.round(ms/6e4)) + ' min'; if (hrs < 24) return 'in ' + Math.round(hrs) + ' h';
   const a = IST(new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), b = IST(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), d = Math.round((a-b)/864e5); return d===1 ? 'tomorrow' : 'in ' + d + ' days'; };
 const deadlines = [['Pre-programme steps','2026-12-01T23:59:00'],['Week 1 work','2026-12-08T22:00:00'],['Week 2 work','2026-12-15T22:00:00'],['Week 3 work','2026-12-22T22:00:00']];
-const VIEWS = ['start','course','journey','how','people'];
+const VIEWS = ['start','course','journey','how','people','admin'];
 
 /* ===== first page ===== */
 function renderStart(){
@@ -955,6 +1160,62 @@ function renderJourney(){
   $('outs').innerHTML = sessions.map((s,k) => '<div class="box out' + (prog.done[k]?' done':'') + '"><div class="top2"><span><i class="wdot w-' + s.w + '" style="width:8px;height:8px"></i> S' + (k+1) + ' · Week ' + s.w + '</span><em>' + (prog.done[k]?'Complete ✓':'Upcoming') + '</em></div><b>' + esc(s.o) + '</b></div>').join('');
 }
 
+
+/* ===== admin dashboard ===== */
+let adRows = [], adLoaded = false;
+const req = () => tasks.filter(t => t.due);
+const tsOf = d => d.lastActive && d.lastActive.toDate ? d.lastActive.toDate() : (d.updatedAt ? new Date(d.updatedAt) : null);
+const ago = t => { if (!t) return 'Never'; const m = (Date.now() - t.getTime())/6e4; if (m < 2) return 'Just now'; if (m < 60) return Math.round(m) + ' min ago'; if (m < 1440) return Math.round(m/60) + ' h ago'; return Math.round(m/1440) + ' days ago'; };
+async function loadAdmin(){
+  if (!isAdmin() || !fdb) return;
+  $('adMsg').classList.remove('err'); $('adMsg').textContent = 'Loading students…';
+  try {
+    const snap = await fdb.collection(CONFIG.collection).get();
+    const adm = CONFIG.admins.map(x=>x.toLowerCase());
+    adRows = snap.docs.filter(d => !adm.includes(String(d.data().email||'').toLowerCase())).map(d => { const x = d.data(); x.tasks = x.tasks||{}; x.done = x.done||{}; x._t = tsOf(x);
+      x._req = req().filter(t => x.tasks[t.id]).length; x._chk = tasks.filter(t => x.tasks[t.id]).length; x._ses = sessions.filter((_,k) => x.done[k]).length; return x; });
+    adLoaded = true; $('adMsg').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}) + ' · ' + adRows.length + ' students';
+    renderAdmin();
+  } catch(e) { console.warn(e); $('adMsg').classList.add('err'); $('adMsg').textContent = e.code === 'permission-denied' ? 'No permission to read all students. Add the admin rule in Firestore (see firestore.rules in the repo).' : 'Could not load students. Please try Refresh.'; }
+}
+function adFiltered(){
+  const q = $('adQ').value.trim().toLowerCase(), f = $('adF').value, s = $('adS').value, R = req().length;
+  let r = adRows.filter(x => !q || (x.name||'').toLowerCase().includes(q) || (x.email||'').toLowerCase().includes(q));
+  if (f === 'todo') r = r.filter(x => x._req < R); if (f === 'done') r = r.filter(x => x._req === R);
+  if (f === 'idle') r = r.filter(x => !x._t || Date.now() - x._t.getTime() > 3*864e5);
+  const score = x => x._chk + x._ses*2;
+  r.sort(s === 'name' ? (a,b) => (a.name||'').localeCompare(b.name||'') : s === 'low' ? (a,b) => score(a)-score(b) : s === 'high' ? (a,b) => score(b)-score(a) : (a,b) => (b._t||0)-(a._t||0));
+  return r;
+}
+function renderAdmin(){
+  if (!adLoaded) return;
+  const R = req().length, n = adRows.length, allReq = adRows.filter(x => x._req === R).length, act = adRows.filter(x => x._t && Date.now() - x._t.getTime() < 864e5).length, avg = n ? (adRows.reduce((a,x)=>a+x._ses,0)/n).toFixed(1) : '0';
+  $('adStats').innerHTML = [['SIGNED IN', n, 'students with an account'],['REQUIRED STEPS DONE', allReq, 'of ' + n + ' finished all ' + R],['ACTIVE TODAY', act, 'in the last 24 hours'],['AVG SESSIONS', avg, 'of 12 marked complete']].map(s => '<div class="ad-stat"><small>' + s[0] + '</small><b>' + s[1] + '</b><span>' + s[2] + '</span></div>').join('');
+  const r = adFiltered();
+  const head = '<div class="ad-row head"><span>Student</span><span>Required steps</span><span>Checklist</span><span>Sessions</span><span>Last active</span></div>';
+  $('adTable').innerHTML = head + (r.length ? r.map(x => { const k = adRows.indexOf(x), idle = !x._t || Date.now() - x._t.getTime() > 3*864e5;
+    return '<button class="ad-row" type="button" data-k="' + k + '"><span class="ad-who">' + (x.photoURL ? '<img src="' + esc(x.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ini">' + esc(initials(x.name||x.email||'?')) + '</span>') + '<span><b>' + esc(x.name||'(no name)') + '</b><small>' + esc(x.email||'') + '</small></span></span>' +
+      '<span class="ad-dots">' + req().map((t,j) => '<i class="' + (x.tasks[t.id]?'y':'') + '" title="' + esc(t.t) + '">' + (x.tasks[t.id]?'✓':(j+1)) + '</i>').join('') + '</span>' +
+      '<span class="ad-num"><b>' + x._chk + '</b><small> / ' + tasks.length + '</small><div class="ad-bar2"><i style="width:' + (x._chk/tasks.length*100) + '%"></i></div></span>' +
+      '<span class="ad-num"><b>' + x._ses + '</b><small> / 12</small><div class="ad-bar2"><i style="width:' + (x._ses/12*100) + '%"></i></div></span>' +
+      '<span class="ad-when">' + esc(ago(x._t)) + '<br><span class="pill ' + (x._req===R?'ok':idle?'idle':'todo') + '">' + (x._req===R?'Ready':idle?'Inactive':'Steps pending') + '</span></span></button>'; }).join('') : '<div class="ad-empty">' + (n ? 'No students match this filter.' : 'No students have signed in yet. Share the hub link and they will appear here.') + '</div>');
+}
+function openStudent(k){
+  const x = adRows[k];
+  $('pdlgIn').className = 'ad-detail';
+  $('pdlgIn').innerHTML = '<button class="x" id="pdX" type="button" aria-label="Close">×</button><span class="eyebrow">STUDENT</span><h2 id="pdTitle">' + esc(x.name||'(no name)') + '</h2><p class="muted" style="font-size:14px">' + esc(x.email||'') + ' · last active ' + esc(ago(x._t)) + '</p>' +
+    '<h3>Pre-programme checklist · ' + x._chk + ' / ' + tasks.length + '</h3><ul>' + tasks.map(t => '<li><i class="' + (x.tasks[t.id]?'y':'') + '">' + (x.tasks[t.id]?'✓':'') + '</i>' + esc(t.t) + (t.due ? ' <span class="pill todo" style="font-size:10px">Required</span>' : '') + '</li>').join('') + '</ul>' +
+    '<h3>Sessions marked complete · ' + x._ses + ' / 12</h3><div class="ad-sess">' + sessions.map((s,i) => '<span class="' + (x.done[i]?'y':'') + '" title="' + esc(s.t) + '">S' + (i+1) + '</span>').join('') + '</div>' +
+    '<p class="muted" style="font-size:12.5px;margin-top:16px">Ticks are self-reported by the student. Check the forms and Slack submissions for the official record.</p>';
+  $('pdlg').classList.remove('hidden'); $('pdX').focus(); $('pdX').onclick = closePerson;
+}
+function adCsv(){
+  const rows = [['Name','Email',...tasks.map(t=>t.t),'Checklist done','Required done','Sessions done',...sessions.map((_,i)=>'S'+(i+1)),'Last active']];
+  adFiltered().forEach(x => rows.push([x.name||'', x.email||'', ...tasks.map(t => x.tasks[t.id]?'Yes':''), x._chk, x._req, x._ses, ...sessions.map((_,i)=>x.done[i]?'Yes':''), x._t ? x._t.toISOString() : '']));
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'designers-retreat-progress-' + new Date().toISOString().slice(0,10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+
 /* ===== static ===== */
 function renderStatic(){
   $('people').innerHTML = people.map((p,k) => '<button class="pc ' + (p.g==='faculty'?'fac':'') + '" data-p="' + k + '" data-g="' + p.g + '" type="button"><div class="ph">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '<span>' + esc(initials(p.n)) + '</span>') + '</div><div class="bd"><span class="loc">' + (p.g==='faculty'?'Faculty · ':'') + esc(p.org) + '</span><h3>' + esc(p.n) + '</h3><p><b style="color:#1F687C">' + esc(p.r) + '.</b> ' + esc(p.p) + '</p></div></button>').join('');
@@ -963,6 +1224,7 @@ function renderStatic(){
 }
 function openPerson(k){
   const p = people[k];
+  $('pdlgIn').className = 'cm-dlg';
   $('pdlgIn').innerHTML = '<button class="x" id="pdX" aria-label="Close" type="button">×</button><div class="ph ' + (p.g==='team'?'team':'') + '">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '<span>' + esc(initials(p.n)) + '</span>') + '</div><div class="bd"><span class="loc">' + (p.g==='faculty'?'Faculty':'UD IMPACT team') + ' · ' + esc(p.org) + '</span><h2 id="pdTitle">' + esc(p.n) + '</h2><div class="role">' + esc(p.r) + '</div><ul>' + p.d.map(x=>'<li>' + esc(x) + '</li>').join('') + '</ul><p style="margin-top:16px;font-size:13px;color:#536667">Questions? Post in #questions on Slack.</p></div>';
   $('pdlg').classList.remove('hidden'); $('pdX').focus(); $('pdX').onclick = closePerson;
 }
@@ -971,7 +1233,8 @@ function closePerson(){ $('pdlg').classList.add('hidden'); }
 function renderAll(){ renderStart(); renderSide(); renderPlayer(); renderJourney(); }
 let view = 'start';
 function show(v, fromHash){
-  if (!VIEWS.includes(v)) v = 'start';
+  if (!VIEWS.includes(v) || (v === 'admin' && !isAdmin())) v = 'start';
+  if (v === 'admin' && !adLoaded) loadAdmin();
   view = v;
   VIEWS.forEach(x => $('v-'+x).classList.toggle('hidden', x!==v));
   document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.v===v); if (b.dataset.v===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
@@ -1001,7 +1264,17 @@ $('pdlg').addEventListener('click', e => { if (e.target === $('pdlg')) closePers
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePerson(); });
 document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }));
 if ('IntersectionObserver' in window) { const lk = [...document.querySelectorAll('[data-jump]')]; const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) lk.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'}); document.querySelectorAll('.u-sec[id]').forEach(s => io.observe(s)); }
-renderAll(); renderStatic(); renderAccount(); initFirebase(); show(location.hash.slice(1) || 'start', true);
+$('lgGoogle').querySelector('.gicon').outerHTML = G;
+$('lgGoogle').addEventListener('click', signIn);
+$('lgGuest').addEventListener('click', () => { guest = true; try { sessionStorage.setItem('dr_guest','1'); } catch(e) {} gate(); show('start'); });
+$('adRefresh').addEventListener('click', loadAdmin);
+$('adCsv').addEventListener('click', adCsv);
+['adQ','adF','adS'].forEach(id => $(id).addEventListener('input', renderAdmin));
+$('adTable').addEventListener('click', e => { const r = e.target.closest('[data-k]'); if (r) openStudent(+r.dataset.k); });
+renderAll(); renderStatic(); renderAccount();
+if (!initFirebase()) { document.body.classList.remove('booting'); lgMsg('Google sign-in only works on the live website. You can still browse below.'); }
+else { lgMsg('Checking your sign-in…'); setTimeout(() => { if (document.body.classList.contains('booting')) { document.body.classList.remove('booting'); lgMsg(''); } }, 4000); }
+gate(); show(location.hash.slice(1) || 'start', true);
 setInterval(renderStart, 60000);
 }
 </script>
