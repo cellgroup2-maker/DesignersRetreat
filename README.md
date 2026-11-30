@@ -1,1 +1,35 @@
-# DesignersRetreat
+# The Designers Retreat: student hub
+
+Student hub for The Designers Retreat (HDG × i2i Foundation × UD IMPACT India): pre-programme checklist, course player with lecture decks that unlock after each session, My journey, How it works, and People & tools.
+
+## Files
+
+- `index.html`: the whole site
+- `img/`: UD IMPACT logos (teal and white)
+- `firestore.rules`: database rules for saved progress
+
+## Settings
+
+Everything you need to edit is in the `CONFIG` block near the top of the script in `index.html`:
+
+- `links`: consent form, pre-survey, video upload folder, Slack, Miro, Design Twister, warm-up board, AI Journal template. Empty links show "Link coming soon".
+- `unlockAll`: set to `true` to open every lecture deck at once (team preview).
+- `firebase` / `collection`: Google sign-in and progress sync.
+
+Faculty and team photos: add an image URL to `photo` for each person in the `people` list.
+
+## Google sign-in and saved progress
+
+The hub uses the Firebase project `udlms-d1426` (the one from the underdogs LMS). Students can use the hub without signing in; ticks then stay in that browser. When they sign in with Google, their checklist and completed sessions are saved to Firestore in `designers_retreat/{uid}` and follow them to any device. Anything they ticked before signing in is merged into their account.
+
+Each student document holds: name, email, photo, the ticked steps, completed sessions, `checklistDone`, `sessionsDone`, `progressPercent` and `lastActive`. The team can view these in the Firebase console under Firestore → `designers_retreat`.
+
+One-time setup in the Firebase console (project `udlms-d1426`):
+
+1. **Authentication → Sign-in method:** make sure Google is enabled.
+2. **Authentication → Settings → Authorized domains:** add `cellgroup2-maker.github.io` (and any custom domain or Vercel domain you use).
+3. **Firestore → Rules:** add the `designers_retreat` block from `firestore.rules` next to your existing rules, then Publish.
+
+## Publishing on GitHub Pages
+
+Settings → Pages → Deploy from a branch → `main` / root. The site will be at `https://cellgroup2-maker.github.io/DesignersRetreat/`.
