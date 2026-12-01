@@ -529,6 +529,15 @@ button.ad-row{cursor:pointer}button.ad-row:hover{background:var(--soft)}
 .ad-sess span.y{background:var(--key);border-color:var(--key);color:#fff}
 @media(max-width:900px){.ad-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.ad-row.head{display:none}.ad-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ad-row .ad-who,.ad-row .ad-dots,.ad-row .ad-when{grid-column:1/-1}}
 @media(max-width:560px){.ad-search{flex-basis:100%}.ad-bar select{flex:1;min-width:0}.ad-sess{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.cons{grid-column:1/-1;display:grid;gap:10px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.cons.done{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--keysoft)}
+.cons.done p{font-size:14px}
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:#1F687C}
+.cons .btn{justify-self:start}
+.cons-note{font-size:12.5px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--key);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:36px}
 footer{border-top:2px solid var(--line);background:var(--surface)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:26px}
 footer img{height:16px;width:auto}
@@ -670,7 +679,7 @@ footer p{font-size:13px;color:var(--muted)}
 </div></section>
 <div class="start-body"><div class="wrap">
   <div class="cl-head">
-    <div><h2>Before Session 1</h2><p>Session 1 is on <b>Wed 2 Dec, 7:30 PM IST</b>. Do the 5 required steps first. None of the surveys are graded. Tick each step when it's done.</p></div>
+    <div><h2>Before Session 1</h2><p>Session 1 is on <b>Wed 2 Dec, 7:30 PM IST</b>. Do the 4 required steps first. None of the surveys are graded. Tick each step when it's done.</p></div>
     <div class="ring" id="ring"><b id="ringTxt"></b></div>
   </div>
   <div class="signin" id="signin"></div>
@@ -898,7 +907,7 @@ footer p{font-size:13px;color:var(--muted)}
 /* ===== SETTINGS: fill links when ready ===== */
 const CONFIG = {
   programmeName: 'The Designers Retreat',
-  links: { consent:'', preSurvey:'', actpreneur:'https://campus.act-preneur.ai/check/r5fyhs7qaauq', videoFolder:'', slack:'', miro:'', designTwister:'', warmups:'', journal:'' },
+  links: { consent:'', preSurvey:'https://docs.google.com/forms/d/e/1FAIpQLSd0zh3doK4LNZFE8GfPYB0nOHb9a40G8Iw3LCRGaV3Y8Wn0TA/viewform', actpreneur:'https://campus.act-preneur.ai/check/r5fyhs7qaauq', videoFolder:'', slack:'', miro:'', designTwister:'', warmups:'', journal:'' },
   unlockAll: false,  // true = open every deck now (team preview)
   // Google sign-in + online progress (Firebase project from the underdogs LMS)
   firebase: {
@@ -920,13 +929,10 @@ const deck = id => 'https://drive.google.com/file/d/' + id + '/view';
 
 const tasks = [
   {id:'slack',t:'Join the Slack workspace',p:'Your invite comes by email. Use your full name as your display name.',link:'slack',cta:'Open Slack',due:1},
-  {id:'consent',t:'Registration and consent form',p:'Your details, photo and video consent, and the note on keeping the brief private.',link:'consent',cta:'Open form',due:1},
-  {id:'pre',t:'Pre-survey',p:'7 short questions on AI and design. Not graded. You answer a similar set at the end.',link:'preSurvey',cta:'Start survey',due:1},
+  {id:'consent',t:'Consent',p:'Read the three points below and tick to agree. Registration is already done, so this is all you need.',due:1,consent:1},
+  {id:'pre',t:'Pre-survey',p:'7 short questions on AI and design, about 10 minutes. Use the same name and email you applied with. Not graded.',link:'preSurvey',cta:'Start survey',due:1},
   {id:'act',t:'ACT-PRENEUR diagnosis',p:'10 to 15 minutes, online. It also helps us form balanced teams.',link:'actpreneur',cta:'Take diagnosis',due:1},
-  {id:'video',t:'Pre-programme video: think like an Actpreneur',p:'Pick one theme and record one video on your phone, 2 minutes max, face or voice on camera. No editing needed. Name it Name_College_Theme#, for example Riya_JMI_Theme1.',link:'videoFolder',cta:'Upload video',due:1,wide:1},
   {id:'intro',t:'Introduce yourself on Slack',p:'In the welcome thread: your name, college and one design you love.',link:'slack',cta:'Go to Slack'},
-  {id:'miro',t:'Get a free Miro account',p:'Hands-on work in every session happens in Miro. Use the same email.',href:'https://miro.com/signup/',cta:'Sign up'},
-  {id:'journal',t:'Start your AI Process Journal',p:'Note the prompts you use, what you keep and what you change. It counts for 15%.',link:'journal',cta:'Open template'},
   {id:'ready',t:'Check your setup',p:'Laptop, stable internet, and Mon, Wed and Fri evenings (7:30 to 9:00 PM) free in December.'}
 ];
 const themes = [
@@ -976,13 +982,13 @@ const sel = [['Week 1: brief and research','Individual',15],['Week 2: concepts a
 /* ===== state ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank = () => ({tasks:{},done:{}});
+const blank = () => ({tasks:{},done:{},consent:null});
 const readLocal = k => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? Object.assign(blank(), v) : blank(); } catch(e) { return blank(); } };
 const writeLocal = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
 let user = null, fdb = null, fauth = null, syncState = '', syncTimer = null;
 const localKey = () => user ? 'dr_hub_' + user.uid : 'dr_hub';
 let prog = readLocal('dr_hub');
-const merge = (a,b) => { const m = blank(); for (const k of ['tasks','done']) { const ks = new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]); ks.forEach(x => { if ((a[k]||{})[x] || (b[k]||{})[x]) m[k][x] = true; }); } return m; };
+const merge = (a,b) => { const m = blank(); const ca = a.consent, cb = b.consent; m.consent = ca && cb ? ((ca.at||'') >= (cb.at||'') ? ca : cb) : (ca || cb || null); for (const k of ['tasks','done']) { const ks = new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]); ks.forEach(x => { if ((a[k]||{})[x] || (b[k]||{})[x]) m[k][x] = true; }); } return m; };
 function save(){ writeLocal(localKey(), prog); if (user && fdb) { clearTimeout(syncTimer); setSync('Saving…'); syncTimer = setTimeout(pushRemote, 600); } }
 function setSync(s, err){ syncState = s; const el = $('syncTxt'); if (el) { el.textContent = s; el.classList.toggle('err', !!err); } }
 async function pushRemote(){
@@ -991,7 +997,7 @@ async function pushRemote(){
   try {
     await fdb.collection(CONFIG.collection).doc(user.uid).set({
       uid:user.uid, name:user.displayName||'', email:user.email||'', photoURL:user.photoURL||'',
-      programme:'designers-retreat-2026', tasks:prog.tasks, done:prog.done,
+      programme:'designers-retreat-2026', tasks:prog.tasks, done:prog.done, consent:prog.consent||null,
       checklistDone:tDone, checklistTotal:tasks.length, sessionsDone:sDone, progressPercent:Math.round(sDone/12*100),
       updatedAt:new Date().toISOString(), lastActive:firebase.firestore.FieldValue.serverTimestamp()
     }, {merge:true});
@@ -999,7 +1005,7 @@ async function pushRemote(){
   } catch(e) { console.warn('Sync failed', e); setSync('Saved on this device only (sync failed)', true); }
 }
 async function pullRemote(){
-  try { const s = await fdb.collection(CONFIG.collection).doc(user.uid).get(); const d = s.exists ? s.data() : null; return d ? {tasks:d.tasks||{}, done:d.done||{}} : blank(); }
+  try { const s = await fdb.collection(CONFIG.collection).doc(user.uid).get(); const d = s.exists ? s.data() : null; return d ? {tasks:d.tasks||{}, done:d.done||{}, consent:d.consent||null} : blank(); }
   catch(e) { console.warn('Load failed', e); setSync('Could not load from your account', true); return blank(); }
 }
 function initFirebase(){
@@ -1106,12 +1112,21 @@ function renderStart(){
   const missing = tasks.filter(t => t.cta && !url(t)).length;
   $('linkNote').classList.toggle('hidden', !missing);
   $('linkNote').innerHTML = '<span aria-hidden="true">ℹ️</span><span><b>' + missing + ' links are still being added.</b> We will post them in #announcements on Slack, and they will appear here too. You can still tick a step once it\'s done.</span>';
+  const consentBox = () => {
+    const c = prog.consent;
+    if (prog.tasks.consent && c) return '<div class="cons done"><p><b>Agreed on ' + esc(new Date(c.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})) + '.</b> Brief kept private: yes · Photos and videos: ' + (c.media?'yes':'no') + ' · Feature my work: ' + (c.feature?'yes':'no') + '</p><button type="button" class="linkbtn" id="consEdit">Change my answers</button></div>';
+    return '<div class="cons" id="consBox">' +
+      '<label class="ck"><input type="checkbox" id="cBrief"' + (c&&c.brief?' checked':'') + '><span><b>Required.</b> I will keep HDG\'s project brief and materials private, and use them only for learning in this programme.</span></label>' +
+      '<label class="ck"><input type="checkbox" id="cMedia"' + (c&&c.media?' checked':'') + '><span>UD IMPACT may take photos and videos of me during sessions.</span></label>' +
+      '<label class="ck"><input type="checkbox" id="cFeature"' + (c&&c.feature?' checked':'') + '><span>My work and feedback may be featured on UD IMPACT and HDG channels.</span></label>' +
+      '<button type="button" class="btn" id="consOk"' + (c&&c.brief?'':' disabled') + '>I agree</button><span class="cons-note">The last two are optional. You can change your answers later.</span></div>';
+  };
   const card = (t,k) => {
     const on = !!prog.tasks[t.id], u = url(t);
     const act = u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t.cta) + ' ↗</a>' : (t.cta ? '<span class="soon">Link coming soon</span>' : '');
     const extra = t.wide ? '<div class="themes">' + themes.map((x,j)=>'<div class="theme w-' + (j+1) + '"><small>THEME ' + (j+1) + '</small><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div>').join('') + '</div><div class="ppp">Answer all three: <span>Problem</span> who is struggling, and why? <span>Action</span> one concrete step <span>Proof</span> how you\'d know it worked</div>' : '';
-    return '<div class="task' + (on?' done':'') + (t.wide?' wide':'') + '"><button class="tick" data-task="' + t.id + '" aria-pressed="' + on + '" aria-label="Mark ' + esc(t.t) + ' done">' + (on?'✓':(k+1)) + '</button>' +
-      '<div><h3>' + esc(t.t) + '</h3><p>' + esc(t.p) + '</p></div>' + (act ? '<div class="act">' + act + '</div>' : '') + extra + '</div>';
+    return '<div class="task' + (on?' done':'') + (t.wide||t.consent?' wide':'') + '"><button class="tick" data-task="' + t.id + '" aria-pressed="' + on + '" aria-label="Mark ' + esc(t.t) + ' done">' + (on?'✓':(k+1)) + '</button>' +
+      '<div><h3>' + esc(t.t) + '</h3><p>' + esc(t.p) + '</p></div>' + (act ? '<div class="act">' + act + '</div>' : '') + extra + (t.consent ? consentBox() : '') + '</div>';
   };
   const req = tasks.filter(t => t.due), opt = tasks.filter(t => !t.due);
   $('tasksReq').innerHTML = req.map(card).join(''); $('tasksOpt').innerHTML = opt.map(card).join('');
@@ -1205,13 +1220,14 @@ function openStudent(k){
   $('pdlgIn').className = 'ad-detail';
   $('pdlgIn').innerHTML = '<button class="x" id="pdX" type="button" aria-label="Close">×</button><span class="eyebrow">STUDENT</span><h2 id="pdTitle">' + esc(x.name||'(no name)') + '</h2><p class="muted" style="font-size:14px">' + esc(x.email||'') + ' · last active ' + esc(ago(x._t)) + '</p>' +
     '<h3>Pre-programme checklist · ' + x._chk + ' / ' + tasks.length + '</h3><ul>' + tasks.map(t => '<li><i class="' + (x.tasks[t.id]?'y':'') + '">' + (x.tasks[t.id]?'✓':'') + '</i>' + esc(t.t) + (t.due ? ' <span class="pill todo" style="font-size:10px">Required</span>' : '') + '</li>').join('') + '</ul>' +
+    '<h3>Consent</h3><p style="font-size:14.5px">' + (x.consent && x.consent.brief ? 'Agreed ' + esc(new Date(x.consent.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})) + ' · Photos and videos: ' + (x.consent.media?'yes':'no') + ' · Feature work: ' + (x.consent.feature?'yes':'no') : 'Not given yet') + '</p>' +
     '<h3>Sessions marked complete · ' + x._ses + ' / 12</h3><div class="ad-sess">' + sessions.map((s,i) => '<span class="' + (x.done[i]?'y':'') + '" title="' + esc(s.t) + '">S' + (i+1) + '</span>').join('') + '</div>' +
     '<p class="muted" style="font-size:12.5px;margin-top:16px">Ticks are self-reported by the student. Check the forms and Slack submissions for the official record.</p>';
   $('pdlg').classList.remove('hidden'); $('pdX').focus(); $('pdX').onclick = closePerson;
 }
 function adCsv(){
-  const rows = [['Name','Email',...tasks.map(t=>t.t),'Checklist done','Required done','Sessions done',...sessions.map((_,i)=>'S'+(i+1)),'Last active']];
-  adFiltered().forEach(x => rows.push([x.name||'', x.email||'', ...tasks.map(t => x.tasks[t.id]?'Yes':''), x._chk, x._req, x._ses, ...sessions.map((_,i)=>x.done[i]?'Yes':''), x._t ? x._t.toISOString() : '']));
+  const rows = [['Name','Email',...tasks.map(t=>t.t),'Consent: photos and videos','Consent: feature work','Consent given at','Checklist done','Required done','Sessions done',...sessions.map((_,i)=>'S'+(i+1)),'Last active']];
+  adFiltered().forEach(x => rows.push([x.name||'', x.email||'', ...tasks.map(t => x.tasks[t.id]?'Yes':''), x.consent ? (x.consent.media?'Yes':'No') : '', x.consent ? (x.consent.feature?'Yes':'No') : '', x.consent ? x.consent.at : '', x._chk, x._req, x._ses, ...sessions.map((_,i)=>x.done[i]?'Yes':''), x._t ? x._t.toISOString() : '']));
   const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'designers-retreat-progress-' + new Date().toISOString().slice(0,10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -1252,7 +1268,13 @@ document.addEventListener('keydown', e => {
 $('progName').textContent = CONFIG.programmeName;
 $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
 $('homeLink').addEventListener('click', e => { e.preventDefault(); show('start'); });
-$('tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; const id = b.dataset.task; prog.tasks[id] = !prog.tasks[id]; save(); renderStart(); renderJourney(); const nb = document.querySelector('[data-task="' + id + '"]'); if (nb) nb.focus(); });
+$('tasks').addEventListener('change', e => { if (e.target.id === 'cBrief') $('consOk').disabled = !e.target.checked; });
+$('tasks').addEventListener('click', e => {
+  if (e.target.id === 'consOk') { prog.consent = {brief:true, media:$('cMedia').checked, feature:$('cFeature').checked, at:new Date().toISOString()}; prog.tasks.consent = true; save(); renderStart(); renderJourney(); return; }
+  if (e.target.id === 'consEdit') { prog.tasks.consent = false; save(); renderStart(); renderJourney(); const c = $('cBrief'); if (c) c.focus(); return; }
+  const b0 = e.target.closest('[data-task]'); if (b0 && b0.dataset.task === 'consent') { const c = $('cBrief'); if (c) { c.focus(); c.closest('.cons').scrollIntoView({block:'center',behavior:'smooth'}); } return; }
+});
+$('tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; const id = b.dataset.task; if (id === 'consent') return; prog.tasks[id] = !prog.tasks[id]; save(); renderStart(); renderJourney(); const nb = document.querySelector('[data-task="' + id + '"]'); if (nb) nb.focus(); });
 $('stops').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; show('course'); go(+b.dataset.s); });
 $('nextCard').addEventListener('click', () => { show('course'); go(Math.max(0,nextIdx())); });
 $('mods').addEventListener('click', e => { const l = e.target.closest('[data-s]'); if (l) { go(+l.dataset.s); return; } const m = e.target.closest('[data-mod]'); if (m) m.parentElement.classList.toggle('open'); });
