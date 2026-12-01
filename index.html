@@ -538,6 +538,23 @@ button.ad-row{cursor:pointer}button.ad-row:hover{background:var(--soft)}
 .cons .btn{justify-self:start}
 .cons-note{font-size:12.5px;color:var(--muted)}
 .linkbtn{border:0;background:none;color:var(--key);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:36px}
+
+.gtk{margin-top:44px;padding-top:24px;border-top:1.5px solid var(--hair)}
+.gtk h3{font-size:17px;margin-bottom:12px}
+.gtk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gtk-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border:1.5px solid var(--hair);border-radius:16px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s var(--ease)}
+.gtk-card:hover{border-color:var(--key);transform:translateY(-2px)}
+.gtk-ic{width:44px;height:44px;border-radius:12px;background:var(--keysoft);display:grid;place-items:center;font-size:20px}
+.gtk-card b{display:block;font-size:15.5px}
+.gtk-card small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.gtk-ar{font-size:20px;color:var(--key);font-weight:800}
+.back{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:700;color:var(--key);text-decoration:none;margin-bottom:10px}
+.back.light{color:#AED5E5}
+.back:hover{text-decoration:underline;text-underline-offset:3px}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a{font-size:14px;font-weight:700;color:var(--key);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.flinks a:hover{text-decoration:underline}
+@media(max-width:700px){.gtk-grid{grid-template-columns:1fr}}
 footer{border-top:2px solid var(--line);background:var(--surface)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:26px}
 footer img{height:16px;width:auto}
@@ -619,8 +636,6 @@ footer p{font-size:13px;color:var(--muted)}
     <button data-v="start" class="on">Start here</button>
     <button data-v="course">Course</button>
     <button data-v="journey">My journey</button>
-    <button data-v="how">How it works</button>
-    <button data-v="people">People &amp; tools</button>
     <button data-v="admin" id="navAdmin" class="hidden">Admin</button>
   </nav>
   <div class="acct" id="acct"></div>
@@ -690,6 +705,13 @@ footer p{font-size:13px;color:var(--muted)}
     <div class="grp"><h3>Good to do before Session 1</h3><span id="optCount"></span></div>
     <div class="tasks" id="tasksOpt"></div>
   </div>
+  <section class="gtk" aria-labelledby="gtkH">
+    <h3 id="gtkH">Good to know</h3>
+    <div class="gtk-grid">
+      <a class="gtk-card" href="#how" data-goto="how"><span class="gtk-ic" aria-hidden="true">📐</span><span><b>How the programme works</b><small>Session format, weekly deadlines, teams, how the top 10 to 12 are chosen, Demo Day</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
+      <a class="gtk-card" href="#people" data-goto="people"><span class="gtk-ic" aria-hidden="true">👥</span><span><b>Faculty, team and tools</b><small>Who teaches you, who to ask, and the tools you'll use</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
+    </div>
+  </section>
 </div></div>
 </div>
 
@@ -727,6 +749,7 @@ footer p{font-size:13px;color:var(--muted)}
 <!-- HOW IT WORKS (UD IMPACT curriculum framework style) -->
 <div id="v-how" class="hidden udi">
   <header class="u-hero"><div class="wrap">
+    <a class="back" href="#start" data-goto="start">← Back to Start here</a>
     <p class="u-pre">The Designers Retreat · HDG × UD IMPACT</p>
     <h1>How it works</h1>
     <p class="u-sub">Run an interior project with AI tools, like a project associate.</p>
@@ -840,6 +863,7 @@ footer p{font-size:13px;color:var(--muted)}
 <!-- PEOPLE & TOOLS (Changemakers Circuit style) -->
 <div id="v-people" class="hidden cm">
   <section class="cm-hero"><div class="wrap">
+    <a class="back light" href="#start" data-goto="start">← Back to Start here</a>
     <span class="cm-kick">People &amp; tools</span>
     <h1>The people behind your project.</h1>
     <p>Faculty from Jamia Millia Islamia and IIT Delhi, the UD IMPACT India team, and the partners who made the programme possible. Tap anyone to see how they help you.</p>
@@ -899,6 +923,7 @@ footer p{font-size:13px;color:var(--muted)}
 <footer><div class="wrap">
   <img class="lg-t" src="img/logo-teal.png" alt="UD IMPACT"><img class="lg-w" src="img/logo-white.png" alt="UD IMPACT">
   <div class="slogan">act anyway<i>.</i></div>
+  <nav class="flinks" aria-label="More information"><a href="#how" data-goto="how">How it works</a><a href="#people" data-goto="people">Faculty, team &amp; tools</a></nav>
   <p>The Designers Retreat 2026 · COPYRIGHT © 2026 UD IMPACT ALL RIGHTS RESERVED.</p>
 </div></footer>
 
@@ -1067,7 +1092,7 @@ function renderAccount(){
     const av = user.photoURL ? '<img src="' + esc(user.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ini">' + esc(initials(nm)) + '</span>';
     a.innerHTML = '<div class="me"><button class="me-btn" type="button" id="meBtn" aria-haspopup="true" aria-expanded="false"><b>' + esc(nm.split(' ')[0]) + '</b>' + av + '</button>' +
       '<div class="me-menu hidden" id="meMenu" role="menu"><div class="who">' + av + '<div><b>' + esc(nm) + '</b><small>' + esc(user.email||'') + '</small><span class="role' + (isAdmin()?' admin':'') + '">' + (isAdmin()?'Admin':'Student') + '</span></div></div>' +
-      '<button type="button" role="menuitem" data-go="journey">My journey</button>' + (isAdmin() ? '<button type="button" role="menuitem" data-go="admin">Admin dashboard</button>' : '') +
+      '<button type="button" role="menuitem" data-go="journey">My journey</button><button type="button" role="menuitem" data-go="how">How it works</button><button type="button" role="menuitem" data-go="people">Faculty, team &amp; tools</button>' + (isAdmin() ? '<button type="button" role="menuitem" data-go="admin">Admin dashboard</button>' : '') +
       '<button type="button" role="menuitem" class="out" id="soBtn">Sign out</button></div></div>';
     $('meBtn').onclick = e => { e.stopPropagation(); const m = $('meMenu'), o = m.classList.toggle('hidden'); $('meBtn').setAttribute('aria-expanded', String(!o)); };
     $('meMenu').onclick = e => { const g = e.target.closest('[data-go]'); if (g) { closeMenu(); show(g.dataset.go); } };
@@ -1288,6 +1313,7 @@ document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click'
 if ('IntersectionObserver' in window) { const lk = [...document.querySelectorAll('[data-jump]')]; const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) lk.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'}); document.querySelectorAll('.u-sec[id]').forEach(s => io.observe(s)); }
 $('lgGoogle').querySelector('.gicon').outerHTML = G;
 $('lgGoogle').addEventListener('click', signIn);
+document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (!g) return; e.preventDefault(); show(g.dataset.goto); });
 $('lgGuest').addEventListener('click', () => { guest = true; try { sessionStorage.setItem('dr_guest','1'); } catch(e) {} gate(); show('start'); });
 $('adRefresh').addEventListener('click', loadAdmin);
 $('adCsv').addEventListener('click', adCsv);
