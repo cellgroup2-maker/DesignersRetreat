@@ -932,7 +932,7 @@ footer p{font-size:13px;color:var(--muted)}
 /* ===== SETTINGS: fill links when ready ===== */
 const CONFIG = {
   programmeName: 'The Designers Retreat',
-  links: { consent:'', preSurvey:'https://docs.google.com/forms/d/e/1FAIpQLSd0zh3doK4LNZFE8GfPYB0nOHb9a40G8Iw3LCRGaV3Y8Wn0TA/viewform', actpreneur:'https://campus.act-preneur.ai/check/r5fyhs7qaauq', videoFolder:'', slack:'', miro:'', designTwister:'', warmups:'', journal:'' },
+  links: { consent:'', preSurvey:'https://docs.google.com/forms/d/e/1FAIpQLSd0zh3doK4LNZFE8GfPYB0nOHb9a40G8Iw3LCRGaV3Y8Wn0TA/viewform', actpreneur:'https://campus.act-preneur.ai/check/r5fyhs7qaauq', videoFolder:'', slack:'https://join.slack.com/t/designersretreat/shared_invite/zt-4ikz6r8cl-AVwLE0KMy8pEIQXsaBEMGg', miro:'', designTwister:'', warmups:'', journal:'' },
   unlockAll: false,  // true = open every deck now (team preview)
   // Google sign-in + online progress (Firebase project from the underdogs LMS)
   firebase: {
@@ -953,7 +953,7 @@ const IST = d => new Date(d + '+05:30');
 const deck = id => 'https://drive.google.com/file/d/' + id + '/view';
 
 const tasks = [
-  {id:'slack',t:'Join the Slack workspace',p:'Your invite comes by email. Use your full name as your display name.',link:'slack',cta:'Open Slack',due:1},
+  {id:'slack',t:'Join the Slack workspace',p:'Join with the button below and use your full name as your display name. All updates, decks and questions happen there.',link:'slack',cta:'Join Slack',due:1},
   {id:'consent',t:'Consent',p:'Read the three points below and tick to agree. Registration is already done, so this is all you need.',due:1,consent:1},
   {id:'pre',t:'Pre-survey',p:'7 short questions on AI and design, about 10 minutes. Use the same name and email you applied with. Not graded.',link:'preSurvey',cta:'Start survey',due:1},
   {id:'act',t:'ACT-PRENEUR diagnosis',p:'10 to 15 minutes, online. It also helps us form balanced teams.',link:'actpreneur',cta:'Take diagnosis',due:1},
