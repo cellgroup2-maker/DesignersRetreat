@@ -16,6 +16,12 @@ Everything you need to edit is in the `CONFIG` block near the top of the script 
 - `unlockAll`: set to `true` to open every lecture deck at once (team preview).
 - `firebase` / `collection`: Google sign-in and progress sync.
 
+- `files`, `lectures`, `brief`, `a1Template`, `selfIntro`: the shared participant Drive folder (The Designers Retreat - Participant Files). The folder must be set to "Anyone with the link · Viewer" or students can't open these.
+
+Lecture decks: upload each lecture as a PDF to the Lectures folder, then put its Drive file id in that session's `id` in the `sessions` list. Sessions without an id link to the Lectures folder.
+
+Due now: the `dueNow` list near the top of the script shows current assignments on the start page, with their links. Each item hides itself after its deadline, so add the next assignment there when it's set.
+
 Faculty and team photos: add an image URL to `photo` for each person in the `people` list.
 
 ## Google sign-in and saved progress
