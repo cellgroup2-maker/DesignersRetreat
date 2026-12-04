@@ -880,7 +880,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
       <div><b>4 weeks</b><span>3 for everyone, a 4th for the top 10 to 12</span></div>
       <div><b>12 sessions</b><span>90 minutes, every weekday, 7:30 PM IST, until Mon 21 Dec</span></div>
       <div><b>1 real brief</b><span>An HDG government-office case</span></div>
-      <div><b>10 PM</b><span>Weekly work due the day after each week's last session</span></div>
+      <div><b>Wed · Sun · Wed</b><span>Weekly work due 9, 13 and 16 Dec</span></div>
       <div><b>Demo Day</b><span>January 2027, offline in Delhi NCR</span></div>
     </div>
   </div></header>
@@ -916,21 +916,21 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
   </div></section>
 
   <section class="u-sec" id="how-week"><div class="wrap">
-    <h2 class="hl"><span>Each week.</span> Three sessions on weekdays, then your work is due the next day.</h2>
+    <h2 class="hl"><span>Each week.</span> Three sessions on weekdays, then your week's work is due.</h2>
     <div class="u-week7">
       <div class="live"><span class="d">Day 1</span><b>Session</b>, 7:30 PM</div>
       <div><span class="d">After class</span>Work on the brief and update the tracker</div>
       <div class="live"><span class="d">Day 2</span><b>Session</b> (Fridays: Design Twister after)</div>
       <div class="live"><span class="d">Day 3</span><b>Session</b></div>
-      <div class="u-due"><span class="d">Next day, 10 PM</span>Week's work due in #assignments<br><i class="dot"></i>Late: −10% per day</div>
-      <div><span class="d">Same day</span>Next week's first session</div>
+      <div class="u-due"><span class="d">Due date below</span>Week's work due in #assignments<br><i class="dot"></i>Late: −10% per day</div>
+      <div><span class="d">Next weekday</span>Next week's first session</div>
       <div><span class="d">Sat · Sun</span>Catch up and improve using feedback</div>
     </div>
     <div class="u-dates">
       <div class="key"><time>Tue 1 Dec</time>Pre-programme steps done</div>
       <div><time>Wed 9 Dec, 10 PM</time>Week 1 work due (individual)</div>
-      <div><time>Sat 12 Dec, 10 PM</time>Week 2 work due (team)</div>
-      <div><time>Thu 17 Dec, 10 PM</time>Week 3 work due (team)</div>
+      <div><time>Sun 13 Dec, 10 PM</time>Week 2 work due (team)</div>
+      <div><time>Wed 16 Dec, 11:59 PM</time>Week 3 work due (team). Top 10 to 12 announced Thu 17</div>
       <div class="dd"><time>January 2027</time>Demo Day, offline</div>
     </div>
   </div></section>
@@ -1105,8 +1105,8 @@ const themes = [
 ];
 const weeks = [
   {n:1,th:'Understand the brief',how:'Alone',due:'Wed 9 Dec, 10 PM',out:'Brief and research (individual)',note:'Teams of about 5 announced. Design Twister round 1.'},
-  {n:2,th:'Concept and plan',how:'In teams',due:'Sat 12 Dec, 10 PM',out:'Concepts and project plan (team)',note:'Design Twister round 2.'},
-  {n:3,th:'Cost, check and manage',how:'In teams',due:'Thu 17 Dec, 10 PM',out:'Final team proposal with costs, status, risks and changes',note:'Last week for everyone. Design Twister finale with small prizes.'},
+  {n:2,th:'Concept and plan',how:'In teams',due:'Sun 13 Dec, 10 PM',out:'Concepts and project plan (team)',note:'Design Twister round 2.'},
+  {n:3,th:'Cost, check and manage',how:'In teams',due:'Wed 16 Dec, 11:59 PM',out:'Final team proposal with costs, status, risks and changes',note:'Last week for everyone. Design Twister finale with small prizes.'},
   {n:4,th:'Final project',how:'Top 10 to 12 only',due:'Before Demo Day',out:'Final pitch deck',note:'Demo Day in January 2027, offline in Delhi NCR.'}
 ];
 const sessions = [
@@ -1258,7 +1258,7 @@ const firstOpen = () => { for (let k=0;k<12;k++) if (!prog.done[k]) return k; re
 let cur = Math.max(0, nextIdx());
 const rel = t => { const ms = t - Date.now(); if (ms <= 0) return 'now'; const hrs = ms/36e5; if (hrs < 1) return 'in ' + Math.max(1,Math.round(ms/6e4)) + ' min'; if (hrs < 24) return 'in ' + Math.round(hrs) + ' h';
   const a = IST(new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), b = IST(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), d = Math.round((a-b)/864e5); return d===1 ? 'tomorrow' : 'in ' + d + ' days'; };
-const deadlines = [['Pre-programme steps','2026-12-01T23:59:00'],['Assignment 1','2026-12-03T19:00:00'],['Self-intro','2026-12-07T19:30:00'],['Week 1 work','2026-12-09T22:00:00'],['Week 2 work','2026-12-12T22:00:00'],['Week 3 work','2026-12-17T22:00:00']];
+const deadlines = [['Pre-programme steps','2026-12-01T23:59:00'],['Assignment 1','2026-12-03T19:00:00'],['Self-intro','2026-12-07T19:30:00'],['Week 1 work','2026-12-09T22:00:00'],['Week 2 work','2026-12-13T22:00:00'],['Week 3 work','2026-12-16T23:59:00']];
 const VIEWS = ['start','course','journey','how','people','admin'];
 
 /* ===== first page ===== */
