@@ -12,7 +12,7 @@ Student hub for The Designers Retreat (HDG × i2i Foundation × UD IMPACT India)
 
 Everything you need to edit is in the `CONFIG` block near the top of the script in `index.html`:
 
-- `links`: consent form, pre-survey, video upload folder, Slack, Miro, Design Twister, warm-up board, AI Journal template. Empty links show "Link coming soon".
+- `links`: consent form, pre-survey, video upload folder, Slack, Design Twister, warm-up board, AI Journal template. Empty links show "Link coming soon".
 - `unlockAll`: set to `true` to open every lecture deck at once (team preview).
 - `firebase` / `collection`: Google sign-in and progress sync.
 
