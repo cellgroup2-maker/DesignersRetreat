@@ -734,7 +734,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
         <li>Your progress, week by week</li>
       </ul>
       <button class="lg-guest" type="button" id="lgGuest">Just looking? Browse without signing in</button>
-      <p class="lg-foot">Sessions every weekday, 7:30 PM IST · Questions: #questions on Slack</p>
+      <p class="lg-foot">Sessions Mon, Wed and Fri, 7:30 PM IST · Questions: #questions on Slack</p>
     </div>
   </div>
 </section>
@@ -878,9 +878,9 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
     <p class="u-lead">One faculty lecture and 40 minutes of hands-on work every session, on the same real HDG brief. Here is how the programme runs, how you're scored and what happens at Demo Day.</p>
     <div class="u-specs">
       <div><b>4 weeks</b><span>3 for everyone, a 4th for the top 10 to 12</span></div>
-      <div><b>12 sessions</b><span>90 minutes, every weekday, 7:30 PM IST, until Mon 21 Dec</span></div>
+      <div><b>12 sessions</b><span>90 minutes, Mon, Wed and Fri, 7:30 PM IST</span></div>
       <div><b>1 real brief</b><span>An HDG government-office case</span></div>
-      <div><b>Wed · Sun · Wed</b><span>Weekly work due 9, 13 and 16 Dec</span></div>
+      <div><b>Thursdays</b><span>Weekly work due at 10 PM IST</span></div>
       <div><b>Demo Day</b><span>January 2027, offline in Delhi NCR</span></div>
     </div>
   </div></header>
@@ -916,21 +916,20 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
   </div></section>
 
   <section class="u-sec" id="how-week"><div class="wrap">
-    <h2 class="hl"><span>Each week.</span> Three sessions on weekdays, then your week's work is due.</h2>
+    <h2 class="hl"><span>Each week.</span> Three sessions, then your work is due on Thursday.</h2>
     <div class="u-week7">
-      <div class="live"><span class="d">Day 1</span><b>Session</b>, 7:30 PM</div>
-      <div><span class="d">After class</span>Work on the brief and update the tracker</div>
-      <div class="live"><span class="d">Day 2</span><b>Session</b> (Fridays: Design Twister after)</div>
-      <div class="live"><span class="d">Day 3</span><b>Session</b></div>
-      <div class="u-due"><span class="d">Due date below</span>Week's work due in #assignments<br><i class="dot"></i>Late: −10% per day</div>
-      <div><span class="d">Next weekday</span>Next week's first session</div>
+      <div class="live"><span class="d">Mon</span><b>Session</b>, 7:30 PM</div>
+      <div><span class="d">Tue</span>Work on the brief and update the tracker</div>
+      <div class="live"><span class="d">Wed</span><b>Session</b></div>
+      <div class="u-due"><span class="d">Thu, 10 PM</span>Week's work due in #assignments<br><i class="dot"></i>Late: −10% per day</div>
+      <div class="live"><span class="d">Fri</span><b>Session</b>, then Design Twister</div>
       <div><span class="d">Sat · Sun</span>Catch up and improve using feedback</div>
-    </div>
+          </div>
     <div class="u-dates">
       <div class="key"><time>Tue 1 Dec</time>Pre-programme steps done</div>
-      <div><time>Wed 9 Dec, 10 PM</time>Week 1 work due (individual)</div>
-      <div><time>Sun 13 Dec, 10 PM</time>Week 2 work due (team)</div>
-      <div><time>Wed 16 Dec, 11:59 PM</time>Week 3 work due (team). Top 10 to 12 announced Thu 17</div>
+      <div><time>Thu 10 Dec, 10 PM</time>Week 1 work due (individual)</div>
+      <div><time>Thu 17 Dec, 10 PM</time>Week 2 work due (team)</div>
+      <div><time>Thu 24 Dec, 10 PM</time>Week 3 work due (team), date to be confirmed</div>
       <div class="dd"><time>January 2027</time>Demo Day, offline</div>
     </div>
   </div></section>
@@ -1095,7 +1094,7 @@ const tasks = [
   {id:'consent',t:'Consent',p:'Read the three points below and tick to agree. Registration is already done, so this is all you need.',due:1,consent:1},
   {id:'pre',t:'Pre-survey',p:'7 short questions on AI and design, about 10 minutes. Use the same name and email you applied with. Not graded.',link:'preSurvey',cta:'Start survey',due:1},
   {id:'act',t:'ACT-PRENEUR diagnosis',p:'10 to 15 minutes, online. It also helps us form balanced teams.',link:'actpreneur',cta:'Take diagnosis',due:1},
-  {id:'ready',t:'Check your setup',p:'Laptop, stable internet, and weekday evenings (7:30 to 9:00 PM) free until Mon 21 Dec.'}
+  {id:'ready',t:'Check your setup',p:'Laptop, stable internet, and Mon, Wed and Fri evenings (7:30 to 9:00 PM) free in December.'}
 ];
 const themes = [
   ['A space I\'d fix','Film a space you use every day: a college office, canteen, bank or clinic.'],
@@ -1104,24 +1103,24 @@ const themes = [
   ['The client changed the plan','"Budget is cut by 20%, and we now need a waiting area." Reply as if to the client.']
 ];
 const weeks = [
-  {n:1,th:'Understand the brief',how:'Alone',due:'Wed 9 Dec, 10 PM',out:'Brief and research (individual)',note:'Teams of about 5 announced. Design Twister round 1.'},
-  {n:2,th:'Concept and plan',how:'In teams',due:'Sun 13 Dec, 10 PM',out:'Concepts and project plan (team)',note:'Design Twister round 2.'},
-  {n:3,th:'Cost, check and manage',how:'In teams',due:'Wed 16 Dec, 11:59 PM',out:'Final team proposal with costs, status, risks and changes',note:'Last week for everyone. Design Twister finale with small prizes.'},
+  {n:1,th:'Understand the brief',how:'Alone',due:'Thu 10 Dec, 10 PM',out:'Brief and research (individual)',note:'Teams of about 5 announced. Design Twister round 1.'},
+  {n:2,th:'Concept and plan',how:'In teams',due:'Thu 17 Dec, 10 PM',out:'Concepts and project plan (team)',note:'Design Twister round 2.'},
+  {n:3,th:'Cost, check and manage',how:'In teams',due:'Thu 24 Dec, 10 PM (TBC)',out:'Final team proposal with costs, status, risks and changes',note:'Last week for everyone. Design Twister finale with small prizes.'},
   {n:4,th:'Final project',how:'Top 10 to 12 only',due:'Before Demo Day',out:'Final pitch deck',note:'Demo Day in January 2027, offline in Delhi NCR.'}
 ];
 const sessions = [
-  {w:1,d:'2026-12-02',t:'Design thinking for interiors',h:'HDG shares the real brief. A coach plays the client: ask questions, then fill in a one-page brief with goal, users, limits, budget and deadline.',o:'Brief (draft)',id:'1nYpsnwJRVV7J23JaJzGPf9oRQDMGSYd9'},
-  {w:1,d:'2026-12-07',t:'AI-augmented research',h:'Get 3 insights from an AI tool and check each one against a real source. Then create one user profile (persona).',o:'Persona and 3 checked insights',id:''},
-  {w:1,d:'2026-12-08',t:'Defining the design problem',h:'Write 3 "How might we…" questions and pick the best with a partner. Turn the client\'s goals into 5 measurable goals.',o:'Problem statement and design goals',id:''},
-  {w:2,d:'2026-12-09',t:'Design ideation',h:'Agree team roles. Then 8 ideas in 8 minutes, AI images for the best 3, and a score for each against the Week 1 goals.',o:'3 concept options',id:''},
-  {w:2,d:'2026-12-10',t:'AI-augmented interior ideation',h:'See 3 to 4 free AI tools. Rebuild one concept with them and save the prompts that worked. Use AI for the tracker, meeting notes and a client update too.',o:'Concept visuals and a prompt list',id:''},
-  {w:2,d:'2026-12-11',t:'Spatial design',h:'Mark the zones on the HDG floor plan. Then make the team plan: tasks, owners and dates.',o:'Zone sketch and project plan',id:''},
-  {w:3,d:'2026-12-14',t:'Visualisation and prototyping',h:'Make 2 AI visuals of the chosen concept and check they can be built. Write a one-page brief for a lighting or air-conditioning specialist.',o:'Visuals and specialist brief',id:''},
-  {w:3,d:'2026-12-15',t:'Sustainable design',h:'Make a cost list (bill of quantities) against the budget. Compare 3 vendor quotes for one item, make 2 cost cuts and mark the green choices.',o:'Cost list with savings',id:''},
-  {w:3,d:'2026-12-16',t:'Testing and critique',h:'The "client" cuts the budget by 20%. You have 30 minutes to update the plan, costs and change list, then review another team\'s answer.',o:'Status report, risks and changes',id:''},
-  {w:4,d:'2026-12-17',t:'Professional design development',h:'Briefing on the final project and Demo Day. Plan your week and make a first AI concept.',o:'Plan and first concept',id:''},
-  {w:4,d:'2026-12-18',t:'Client communication',h:'Show progress to a coach playing the client and handle one change. Check with a partner that all numbers and images match.',o:'Draft proposal',id:''},
-  {w:4,d:'2026-12-21',t:'Final jury and Demo Day prep',h:'Practice jury: pitch for 6 minutes and get 4 minutes of feedback. 3 rooms, one faculty member each.',o:'Final pitch deck',id:''}
+  {w:1,d:'2026-12-02',t:'Design thinking for interiors',h:'HDG shares the real brief. A coach plays the client: ask questions, then fill in a one-page brief with goal, users, limits, budget and deadline.',o:'Brief (draft)',id:'1hUVu0VYlNcsQ-9SFBt2hUbcmoQQyVNpW',dt:'Introduction to Design Thinking for Interior Design',by:'Dr. Shivam Jaiswal'},
+  {w:1,d:'2026-12-07',t:'AI-augmented research',h:'Get 3 insights from an AI tool and check each one against a real source. Then create one user profile (persona).',o:'Persona and 3 checked insights',id:'1gT3ZrsQnDf39ogS0gcAEsGYiuvaxNxHq',dt:'AI-Augmented Design Research and Problem Definition',by:'Dr. Shivam Jaiswal'},
+  {w:1,d:'2026-12-09',t:'Defining the design problem',h:'Write 3 "How might we…" questions and pick the best with a partner. Turn the client\'s goals into 5 measurable goals.',o:'Problem statement and design goals',id:'1B-DD7ZI9idLD1Kqi-uVgnKJ6aXikUyJt',dt:'Defining the Interior Design Problem',by:'Dr. Shivam Jaiswal'},
+  {w:2,d:'2026-12-11',t:'Design ideation',h:'Agree team roles. Then 8 ideas in 8 minutes, AI images for the best 3, and a score for each against the Week 1 goals.',o:'3 concept options',id:'1Eeoi3UaoNRMBZkkd6bVuKrsMWyGPlsBF',dt:'Design Ideation and Creative Thinking',by:'Rukhsana Khatoon'},
+  {w:2,d:'2026-12-14',t:'AI-augmented interior ideation',h:'See 3 to 4 free AI tools. Rebuild one concept with them and save the prompts that worked. Use AI for the tracker, meeting notes and a client update too.',o:'Concept visuals and a prompt list',id:'1L62SxK82y5nQEdKFCxf5tut_xyozcLFd',dt:'AI-Augmented Interior Design Ideation',by:'Rukhsana Khatoon'},
+  {w:2,d:'2026-12-16',t:'Spatial design',h:'Mark the zones on the HDG floor plan. Then make the team plan: tasks, owners and dates.',o:'Zone sketch and project plan',id:'1uakt_kpA2SvhxTrnhKO1SNm7tbuCYqPs',dt:'Translating Concepts into Spatial Design',by:'Rukhsana Khatoon'},
+  {w:3,d:'2026-12-18',t:'Visualisation and prototyping',h:'Make 2 AI visuals of the chosen concept and check they can be built. Write a one-page brief for a lighting or air-conditioning specialist.',o:'Visuals and specialist brief',id:'1QPYVg1BbUahOizXN69ZMXZPqQFGKDg8B',dt:'AI-Augmented Visualisation and Prototyping',by:'Rukhsana Khatoon and Dr. Shivam Jaiswal'},
+  {w:3,d:'2026-12-21',t:'Sustainable design',h:'Make a cost list (bill of quantities) against the budget. Compare 3 vendor quotes for one item, make 2 cost cuts and mark the green choices.',o:'Cost list with savings',id:'19ek8I_3bsT08fustnmz7ocFxca5xWNG7',dt:'Sustainable AI-Augmented Interior Design',by:'Rukhsana Khatoon',tbc:1},
+  {w:3,d:'2026-12-23',t:'Testing and critique',h:'The "client" cuts the budget by 20%. You have 30 minutes to update the plan, costs and change list, then review another team\'s answer.',o:'Status report, risks and changes',id:'1F4M8HJmkhO6RXV3CixTzrlpQ1hlGtDvl',dt:'Testing, Critique and Iterative Design',by:'Dr. Shivam Jaiswal',tbc:1},
+  {w:4,d:'2026-12-25',t:'Professional design development',h:'Briefing on the final project and Demo Day. Plan your week and make a first AI concept.',o:'Plan and first concept',id:'1LOgrGcPEOdW5X04NdJktVE3Z7I0Ly8Dx',dt:'AI-Augmented Professional Design Development',by:'Rukhsana Khatoon',tbc:1},
+  {w:4,d:'2026-12-28',t:'Client communication',h:'Show progress to a coach playing the client and handle one change. Check with a partner that all numbers and images match.',o:'Draft proposal',id:'1NKzZjDczp9USic1wK8L1aKoSPTvTod7-',dt:'Client Communication and Design Storytelling',by:'Dr. Shivam Jaiswal',tbc:1},
+  {w:4,d:'2026-12-30',t:'Final jury and Demo Day prep',h:'Practice jury: pitch for 6 minutes and get 4 minutes of feedback. 3 rooms, one faculty member each.',o:'Final pitch deck',id:'1TlmhrLY-hy51q2vFL4CRmXqo96dxvenW',dt:'Final Jury, Reflection and Demo Day Preparation',by:'Dr. Shivam Jaiswal and Rukhsana Khatoon',tbc:1}
 ];
 const people = [
   {g:'faculty',n:'Deepshikha',org:'Jamia Millia Islamia',r:'Faculty lead',p:'Leads the faculty and reviews every lecture.',d:['Leads the faculty team and reviews the lecture decks','Teaches design thinking for interiors (Session 1)','Judges Demo Day'],photo:''},
@@ -1258,7 +1257,7 @@ const firstOpen = () => { for (let k=0;k<12;k++) if (!prog.done[k]) return k; re
 let cur = Math.max(0, nextIdx());
 const rel = t => { const ms = t - Date.now(); if (ms <= 0) return 'now'; const hrs = ms/36e5; if (hrs < 1) return 'in ' + Math.max(1,Math.round(ms/6e4)) + ' min'; if (hrs < 24) return 'in ' + Math.round(hrs) + ' h';
   const a = IST(new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), b = IST(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), d = Math.round((a-b)/864e5); return d===1 ? 'tomorrow' : 'in ' + d + ' days'; };
-const deadlines = [['Pre-programme steps','2026-12-01T23:59:00'],['Assignment 1','2026-12-03T19:00:00'],['Self-intro','2026-12-07T19:30:00'],['Week 1 work','2026-12-09T22:00:00'],['Week 2 work','2026-12-13T22:00:00'],['Week 3 work','2026-12-16T23:59:00']];
+const deadlines = [['Pre-programme steps','2026-12-01T23:59:00'],['Assignment 1','2026-12-03T19:00:00'],['Self-intro','2026-12-07T19:30:00'],['Week 1 work','2026-12-10T22:00:00'],['Week 2 work','2026-12-17T22:00:00'],['Week 3 work','2026-12-24T22:00:00']];
 const VIEWS = ['start','course','journey','how','people','admin'];
 
 /* ===== first page ===== */
@@ -1305,7 +1304,7 @@ function renderStart(){
   if (i < 0) c.innerHTML = '<small>All 12 sessions done</small><b>See you at Demo Day</b>';
   else { const s = sessions[i], t = IST(s.d+'T19:30:00').getTime(); c.innerHTML = '<span class="big">' + IST(s.d+'T12:00:00').toLocaleDateString('en-IN',{day:'2-digit',timeZone:'Asia/Kolkata'}) + '</span><small>Next · Session ' + (i+1) + ' · ' + esc(fmt(s.d)) + ', 7:30 PM</small><b>' + esc(s.t) + '</b><span>' + (s.w===4 ? 'Week 4 · top 10 to 12 only' : 'Link on Slack on the day') + '</span><br><span class="countdown">' + (Date.now() > t ? 'Live now' : 'Starts ' + esc(rel(t))) + '</span>'; }
   const nd = deadlines.find(x => IST(x[1]).getTime() > Date.now());
-  $('dlbar').innerHTML = (nd ? '<div><b>' + esc(nd[0]) + '</b>due ' + esc(rel(IST(nd[1]).getTime())) + ' · ' + esc(fmt(nd[1].slice(0,10))) + '</div>' : '') + '<div><b>Sessions</b>every weekday, 7:30 PM IST</div><div><b>Questions</b>#questions on Slack</div>';
+  $('dlbar').innerHTML = (nd ? '<div><b>' + esc(nd[0]) + '</b>due ' + esc(rel(IST(nd[1]).getTime())) + ' · ' + esc(fmt(nd[1].slice(0,10))) + '</div>' : '') + '<div><b>Sessions</b>Mon, Wed and Fri, 7:30 PM IST</div><div><b>Questions</b>#questions on Slack</div>';
   $('railSub').textContent = doneN() + ' of 12 sessions completed';
   $('stops').innerHTML = sessions.map((s,k) => '<button class="stop w-' + s.w + (prog.done[k]?' done':'') + (k===i?' now':'') + '" data-s="' + k + '" title="' + esc(s.t) + '"' + (k===i?' aria-current="step"':'') + '>S' + (k+1) + '<small>' + esc(short(s.d)) + '</small></button>').join('');
   const n = tasks.filter(t => prog.tasks[t.id]).length;
@@ -1343,15 +1342,15 @@ function renderSide(){
   $('mods').innerHTML = weeks.map(w => {
     const idx = sessions.map((s,k)=>k).filter(k=>sessions[k].w===w.n), c = idx.filter(k=>prog.done[k]).length;
     return '<section class="mod w-' + w.n + (w.n===openW?' open':'') + '"><button class="mod-h" data-mod="' + w.n + '" type="button"><i class="wdot"></i><span><b>Week ' + w.n + ' · ' + esc(w.th) + '</b><small>' + esc(w.how) + (w.n===nxW ? ' · <em class="nxtag">You are here</em>' : '') + (dueNow.some(a => a.w===w.n && IST(a.due).getTime() > Date.now()) ? ' · <em class="asgtag">Assignment open</em>' : '') + '</small></span><span class="cnt">' + c + ' / ' + idx.length + ' ⌄</span></button><div class="mod-l">' +
-      idx.map(k => { const s = sessions[k], st = state(k), nx = k===nextIdx(); return '<button class="les ' + st + (k===cur?' on':'') + (nx?' nx':'') + '" data-s="' + k + '" type="button"' + (k===cur?' aria-current="true"':'') + '><span class="ic">' + (st==='done'?'✓':st==='open'?'▶':'🔒') + '</span><span><b>S' + (k+1) + ' · ' + esc(s.t) + '</b><small>' + esc(fmt(s.d)) + (nx ? ' <em class="nxtag">Next live</em>' : '') + '</small></span></button>'; }).join('') + '</div></section>';
+      idx.map(k => { const s = sessions[k], st = state(k), nx = k===nextIdx(); return '<button class="les ' + st + (k===cur?' on':'') + (nx?' nx':'') + '" data-s="' + k + '" type="button"' + (k===cur?' aria-current="true"':'') + '><span class="ic">' + (st==='done'?'✓':st==='open'?'▶':'🔒') + '</span><span><b>S' + (k+1) + ' · ' + esc(s.t) + '</b><small>' + esc(fmt(s.d)) + (s.tbc ? ' · TBC' : '') + (nx ? ' <em class="nxtag">Next live</em>' : '') + '</small></span></button>'; }).join('') + '</div></section>';
   }).join('');
 }
 function renderPlayer(){
   const s = sessions[cur], w = weeks[s.w-1], st = state(cur);
   $('player').innerHTML =
-    '<div class="lhead"><div><div class="eyebrow">WEEK ' + s.w + ' · SESSION ' + (cur+1) + ' OF 12</div><h1>' + esc(s.t) + '</h1><p>' + esc(fmt(s.d)) + ', 7:30 to 9:00 PM IST' + (s.w===4?' · top 10 to 12 only':'') + '</p></div><span class="chip w-' + s.w + '"><i class="wdot"></i>' + esc(w.th) + '</span></div>' +
-    '<div class="stage w-' + s.w + '"><div><div class="no">S' + String(cur+1).padStart(2,'0') + '</div><h2>Lecture deck</h2>' +
-      (st==='lock' ? '<p>Read \'In this session\' below to prepare. Decks open one by one, after each session.</p><span class="lockmsg">🔒 Opens ' + esc(whenTxt(IST(s.d+'T21:00:00').getTime())) + ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')</span><br><span class="when">Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime())) + '</span>' : '<p>' + (st==='done'?'You marked this session complete.':'Open now. The recording is in #announcements.') + '</p><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck (PDF) ↗' : 'Open Lectures folder ↗') + '</a>') + '</div></div>' +
+    '<div class="lhead"><div><div class="eyebrow">WEEK ' + s.w + ' · SESSION ' + (cur+1) + ' OF 12</div><h1>' + esc(s.t) + '</h1><p>' + esc(fmt(s.d)) + (s.tbc?' (date to be confirmed)':'') + ', 7:30 to 9:00 PM IST' + (s.w===4?' · top 10 to 12 only':'') + (s.by ? '<br>Led by <b>' + esc(s.by) + '</b>' : '') + '</p></div><span class="chip w-' + s.w + '"><i class="wdot"></i>' + esc(w.th) + '</span></div>' +
+    '<div class="stage w-' + s.w + '"><div><div class="no">S' + String(cur+1).padStart(2,'0') + '</div><h2>' + esc(s.dt || 'Lecture deck') + '</h2>' +
+      (st==='lock' ? '<p>Read \'In this session\' below to prepare. Decks open one by one, after each session.</p><span class="lockmsg">🔒 Opens ' + esc(whenTxt(IST(s.d+'T21:00:00').getTime())) + ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')</span><br><span class="when">Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime())) + '</span>' : '<p>' + (st==='done'?'You marked this session complete.':'Open now. The recording is in #announcements.') + '</p><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>') + '</div></div>' +
     '<div class="ctrls"><div><button class="btn alt" id="pPrev" type="button"' + (cur===0?' disabled':'') + '>← Previous</button><button class="btn alt" id="pNext" type="button"' + (cur===11?' disabled':'') + '>Next →</button></div>' +
       '<button class="btn" id="pDone" type="button"' + (st==='lock'?' disabled title="Available after the session"':'') + '>' + (prog.done[cur] ? 'Completed ✓' : 'Mark complete') + '</button></div><p class="kbd" style="margin-top:8px">Tip: use the ← → keys to move between sessions.</p>' +
     asgHtml(s.w) +
