@@ -105,7 +105,7 @@ p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor
 .cl-head p{color:var(--muted);font-size:17px;max-width:62ch;margin-top:8px}
 .ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;border:2px solid var(--line);box-shadow:var(--sh-sm);background:conic-gradient(var(--key) calc(var(--p,0)*1turn),var(--bg2) 0)}
 .ring:after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--surface);border:2px solid var(--line)}
-.ring b{position:relative;z-index:1;font-family:var(--display);font-size:24px;line-height:1;text-align:center}
+.ring b{position:relative;z-index:1;font-family:var(--display);font-size:24px;line-height:1;text-align:center;width:74%;height:74%;border-radius:50%;background:#fff;display:grid;place-content:center;gap:2px}
 .ring b small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);font-weight:700}
 .tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .task{background:var(--surface);border:1.5px solid var(--hair);border-radius:16px;padding:16px;transition:border-color .15s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px 14px;align-content:start}
@@ -655,6 +655,21 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
 .ref-b h4{font-size:15px;margin-bottom:6px}
 .ref-b ol{padding-left:20px;font-size:14px;display:grid;gap:4px;margin:0}
 @media(max-width:700px){.ref-b{grid-template-columns:1fr}}
+/* clear done buttons */
+.tick{pointer-events:none}
+.mark{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 16px 8px 10px;border-radius:12px;border:2px dashed var(--key);background:#fff;color:var(--key);font-weight:800;font-size:14.5px;cursor:pointer;transition:background .15s,border-color .15s}
+.mark:hover{background:var(--keysoft)}
+.mark .cb{width:24px;height:24px;border-radius:7px;border:2px solid var(--key);display:grid;place-items:center;font-style:normal;font-size:14px;background:#fff;flex:none}
+.mark.on{border-style:solid;background:var(--key);color:#fff}
+.mark.on .cb{background:#fff;color:var(--key);border-color:#fff}
+.mark.nudge{border-style:solid;background:#FFF6E5;border-color:#E8930C;color:#8A5600;animation:nudge 1.6s ease-in-out 3}
+.mark.nudge .cb{border-color:#E8930C}
+@keyframes nudge{0%,100%{transform:none}50%{transform:scale(1.04)}}
+.donepill{display:inline-block;font-family:var(--body);font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#E4F4EE;color:#0B6B4F;margin-left:6px;vertical-align:2px;text-decoration:none}
+.task.done h3{text-decoration:none}
+.task.done p{opacity:.75}
+.undo-note{font-size:12.5px;color:var(--muted)}
+@media(max-width:600px){.task .act{grid-column:1/-1}.task .act .btn,.task .act .mark{flex:1 1 100%;justify-content:center}.undo-note{flex:1 1 100%;text-align:center}}
 /* setup collapse */
 .setup{border:1.5px solid var(--hair);border-radius:16px;background:#fff;margin-bottom:8px}
 .setup>summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;min-height:64px}
@@ -845,7 +860,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
   <summary id="setupSum"></summary>
   <div class="setup-in">
   <div class="cl-head">
-    <div><h2>Getting started</h2><p>The setup steps from before Session 1. If you missed any, please finish them now. None of the surveys are graded. Tick each step when it's done.</p></div>
+    <div><h2>Getting started</h2><p>The setup steps from before Session 1. If you missed any, please finish them now. None of the surveys are graded. Press <b>Mark as done</b> after each one.</p></div>
     <div class="ring" id="ring"><b id="ringTxt"></b></div>
   </div>
   <div class="notice" id="linkNote"></div>
@@ -1351,7 +1366,7 @@ function renderStart(){
   $('stops').innerHTML = sessions.map((s,k) => '<button class="stop w-' + s.w + (prog.done[k]?' done':'') + (k===i?' now':'') + '" data-s="' + k + '" title="' + esc(s.t) + '"' + (k===i?' aria-current="step"':'') + '>S' + (k+1) + '<small>' + esc(short(s.d)) + '</small></button>').join('');
   const n = tasks.filter(t => prog.tasks[t.id]).length;
   $('ring').style.setProperty('--p', n/tasks.length);
-  $('ringTxt').innerHTML = n + '/' + tasks.length + '<small>steps done</small>';
+  $('ringTxt').innerHTML = n + '/' + tasks.length + '<small>done</small>';
   const missing = tasks.filter(t => t.cta && !url(t)).length;
   $('linkNote').classList.toggle('hidden', !missing);
   $('linkNote').innerHTML = '<span aria-hidden="true">ℹ️</span><span><b>' + missing + ' links are still being added.</b> We will post them in #announcements on Slack, and they will appear here too. You can still tick a step once it\'s done.</span>';
@@ -1366,10 +1381,12 @@ function renderStart(){
   };
   const card = (t,k) => {
     const on = !!prog.tasks[t.id], u = url(t);
-    const act = u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t.cta) + ' ↗</a>' : (t.cta ? '<span class="soon">Link coming soon</span>' : '');
+    const act = u ? '<a class="btn" data-go="' + t.id + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t.cta) + ' ↗</a>' : (t.cta ? '<span class="soon">Link coming soon</span>' : '');
     const extra = t.wide ? '<div class="themes">' + themes.map((x,j)=>'<div class="theme w-' + (j+1) + '"><small>THEME ' + (j+1) + '</small><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div>').join('') + '</div><div class="ppp">Answer all three: <span>Problem</span> who is struggling, and why? <span>Action</span> one concrete step <span>Proof</span> how you\'d know it worked</div>' : '';
-    return '<div class="task' + (on?' done':'') + (t.wide||t.consent?' wide':'') + '"><button class="tick" data-task="' + t.id + '" aria-pressed="' + on + '" aria-label="Mark ' + esc(t.t) + ' done">' + (on?'✓':(k+1)) + '</button>' +
-      '<div><h3>' + esc(t.t) + '</h3><p>' + esc(t.p) + '</p></div>' + (act ? '<div class="act">' + act + '</div>' : '') + extra + (t.consent ? consentBox() : '') + '</div>';
+    const nudge = nudged.has(t.id) && !on;
+    const mark = t.consent ? '' : '<button type="button" class="mark' + (on ? ' on' : '') + (nudge ? ' nudge' : '') + '" data-task="' + t.id + '" aria-pressed="' + on + '"><i class="cb" aria-hidden="true">' + (on ? '✓' : '') + '</i>' + (on ? 'Done' : nudge ? 'Finished? Mark as done' : 'Mark as done') + '</button>';
+    return '<div class="task' + (on?' done':'') + (t.wide||t.consent?' wide':'') + '" id="task-' + t.id + '"><span class="tick" aria-hidden="true">' + (on?'✓':(k+1)) + '</span>' +
+      '<div><h3>' + esc(t.t) + (on ? ' <span class="donepill">Done</span>' : '') + '</h3><p>' + esc(t.p) + '</p></div>' + (act || mark ? '<div class="act">' + (on ? '' : act) + mark + (on && act ? '<span class="undo-note">Tap Done to undo</span>' : '') + '</div>' : '') + extra + (t.consent ? consentBox() : '') + '</div>';
   };
   const req = tasks.filter(t => t.due), opt = tasks.filter(t => !t.due);
   $('tasksReq').innerHTML = req.map(card).join(''); $('tasksOpt').innerHTML = opt.map(card).join('');
@@ -1417,7 +1434,7 @@ function asgHtml(k){
       (a.steps ? '<ol class="asg-steps">' + a.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') +
       (a.journal ? '<p class="asg-note"><b>AI Process Journal:</b> a simple log of each AI answer you used: the prompt, what AI gave, and your decision (Accept, Modify or Reject) with one line why. Put it in your template.</p>' : '') +
       (a.where === '#assignments' ? '<p class="asg-note">🔒 Remove real names and client details before you paste anything into an AI tool.</p>' : '') +
-      '<div class="act">' + btns + '<button class="btn ' + (sub ? 'alt' : '') + '" type="button" data-sub="' + a.id + '">' + (sub ? '✓ Marked as submitted' : 'I\'ve submitted this') + '</button></div><p class="kbd">Post it in ' + esc(a.where) + ' on Slack with your full name. The tick is just for your own tracking.</p></div></details>';
+      '<div class="act">' + btns + '<button class="mark' + (sub ? ' on' : '') + '" type="button" data-sub="' + a.id + '" aria-pressed="' + sub + '"><i class="cb" aria-hidden="true">' + (sub ? '✓' : '') + '</i>' + (sub ? 'Submitted' : 'I\'ve submitted this') + '</button></div><p class="kbd">Post it in ' + esc(a.where) + ' on Slack with your full name. The tick is just for your own tracking.</p></div></details>';
   }).join('') + '</section>';
 }
 function refHtml(k){
@@ -1544,11 +1561,12 @@ document.addEventListener('keydown', e => {
 $('progName').textContent = CONFIG.programmeName;
 $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
 $('homeLink').addEventListener('click', e => { e.preventDefault(); show('start'); });
+const nudged = new Set();
+$('tasks').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { nudged.add(g.dataset.go); setTimeout(() => { renderStart(); }, 400); } });
 $('tasks').addEventListener('change', e => { if (e.target.id === 'cBrief') $('consOk').disabled = !e.target.checked; });
 $('tasks').addEventListener('click', e => {
   if (e.target.id === 'consOk') { prog.consent = {brief:true, media:$('cMedia').checked, feature:$('cFeature').checked, at:new Date().toISOString()}; prog.tasks.consent = true; save(); renderStart(); renderJourney(); return; }
   if (e.target.id === 'consEdit') { prog.tasks.consent = false; save(); renderStart(); renderJourney(); const c = $('cBrief'); if (c) c.focus(); return; }
-  const b0 = e.target.closest('[data-task]'); if (b0 && b0.dataset.task === 'consent') { const c = $('cBrief'); if (c) { c.focus(); c.closest('.cons').scrollIntoView({block:'center',behavior:'smooth'}); } return; }
 });
 $('tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; const id = b.dataset.task; if (id === 'consent') return; prog.tasks[id] = !prog.tasks[id]; save(); renderStart(); renderJourney(); const nb = document.querySelector('[data-task="' + id + '"]'); if (nb) nb.focus(); });
 $('stops').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; show('course'); go(+b.dataset.s); });
