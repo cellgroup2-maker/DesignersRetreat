@@ -689,6 +689,20 @@ button.box.out:hover{border-color:var(--key)}
 .out-a{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:600}
 .outp .btn{margin-top:12px}
 @media(max-width:900px){.side .proj{display:none}}
+/* in-page player */
+.media{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--navy);box-shadow:6px 6px 0 var(--c)}
+.media-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;flex-wrap:wrap}
+.media-tabs{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}
+.media-tabs button{min-height:40px;padding:6px 16px;border-radius:9px;border:0;background:transparent;color:#cfe3ea;font-weight:800;font-size:14px;cursor:pointer}
+.media-tabs button.on{background:#fff;color:var(--navy)}
+.media-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.media-t{color:#cfe3ea;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.media-frame{position:relative;aspect-ratio:16/9;background:#000}
+.media-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media-empty{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.media-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#fff;font-size:13px;color:var(--muted)}
+.media-foot a{color:var(--key);font-weight:800}
+@media(max-width:600px){.media-t{max-width:100%}.media{box-shadow:none}}
 /* setup collapse */
 .setup{border:1.5px solid var(--hair);border-radius:16px;background:#fff;margin-bottom:8px}
 .setup>summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;min-height:64px}
@@ -1441,6 +1455,7 @@ function renderPlayer(){
     '<div class="linfo"><div><h3>In this session</h3><p>' + esc(s.h) + '</p><ul class="kv">' +
       '<li><span>This week</span><span>' + esc(w.th) + ' · ' + esc(w.how) + '</span></li><li><span>Assignments</span><span>Due 7 PM before the next class · #assignments</span></li><li><span>Also</span><span>' + esc(w.note) + '</span></li></ul></div>' +
     '<div class="outp"><div class="eyebrow">THE PROJECT · HDG</div><h4>Feature Wall or Corporate Lobby</h4><p>Every assignment builds on the brief you picked in Session 1.</p><a class="btn alt" href="' + esc(CONFIG.links.brief) + '" target="_blank" rel="noopener">HDG brief (PDF) ↗</a></div></div>';
+  if (st !== 'lock') { const sg = $('player').querySelector('.stage'); if (sg) { sg.outerHTML = mediaHtml(s); wireMedia(s); } }
   $('pPrev').onclick = () => go(cur-1); $('pNext').onclick = () => go(cur+1);
   $('pDone').onclick = () => { const k = cur, now = !prog.done[k]; prog.done[k] = now; save();
     if (now) { toast('Session ' + (k+1) + ' done ✓' + (doneN()===12 ? ' All 12 complete!' : '')); try { if (lastDeck() === k) localStorage.removeItem('dr_last'); } catch(e) {} if (k < 11 && state(k+1) !== 'lock') { cur = k+1; window.scrollTo({top:0}); } }
@@ -1448,6 +1463,27 @@ function renderPlayer(){
   const dl = $('deckLink'); if (dl) dl.onclick = () => { try { localStorage.setItem('dr_last', String(cur)); } catch(e) {} };
 }
 const linkOf = k => k.startsWith('deck:') ? deck(sessions[+k.slice(5)].id) : CONFIG.links[k];
+/* in-page player: Drive (or YouTube) recording + slides */
+const mediaTab = {};
+const embedOf = (kind, s) => {
+  if (kind === 'rec') { const r = s.rec || ''; if (r.startsWith('yt:')) return ['https://www.youtube-nocookie.com/embed/' + r.slice(3) + '?rel=0&modestbranding=1', 'https://youtu.be/' + r.slice(3)]; return ['https://drive.google.com/file/d/' + r + '/preview', 'https://drive.google.com/file/d/' + r + '/view']; }
+  return s.id ? ['https://drive.google.com/file/d/' + s.id + '/preview', deck(s.id)] : [null, deck(s.id)];
+};
+function mediaHtml(s){
+  const k = sessions.indexOf(s), has = {rec: !!s.rec, deck: !!s.id};
+  let tab = mediaTab[k] || (has.rec ? 'rec' : 'deck'); if (!has[tab]) tab = has.rec ? 'rec' : 'deck';
+  const [src, open] = embedOf(tab, s);
+  const tabs = (has.rec ? '<button type="button" role="tab" data-mt="rec" aria-selected="' + (tab==='rec') + '"' + (tab==='rec'?' class="on"':'') + '>▶ Recording</button>' : '') +
+    '<button type="button" role="tab" data-mt="deck" aria-selected="' + (tab==='deck') + '"' + (tab==='deck'?' class="on"':'') + '>Slides</button>';
+  return '<div class="media w-' + s.w + '"><div class="media-top"><div class="media-tabs" role="tablist" aria-label="Session media">' + tabs + '</div><span class="media-t">S' + String(k+1).padStart(2,'0') + ' · ' + esc(s.dt || s.t) + '</span></div>' +
+    '<div class="media-frame">' + (src ? '<iframe src="' + esc(src) + '" title="' + (tab==='rec' ? 'Session recording' : 'Lecture slides') + ': ' + esc(s.t) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '<div class="media-empty">Slides for this session are in the Lectures folder.</div>') + '</div>' +
+    '<div class="media-foot"><span>' + (tab==='rec' ? 'Recording of the live class' + (has.deck ? '. Switch to Slides for the deck.' : '.') : 'Use the arrows in the player, or full screen.') + '</span><a href="' + esc(open) + '" target="_blank" rel="noopener" id="deckLink">Not loading? Open in ' + ((s.rec||'').startsWith('yt:') && tab==='rec' ? 'YouTube' : 'Google Drive') + ' ↗</a></div></div>';
+}
+function wireMedia(s){
+  const k = sessions.indexOf(s);
+  try { localStorage.setItem('dr_last', String(k)); } catch(e) {}
+  $('player').querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { mediaTab[k] = b.dataset.mt; const m = $('player').querySelector('.media'); m.outerHTML = mediaHtml(s); wireMedia(s); });
+}
 function asgHtml(k){
   const list = dueNow.filter(a => a.s === k); if (!list.length) return '';
   return '<section class="asg" aria-label="Assignments from this session"><h3>Assignment' + (list.length>1?'s':'') + ' from this session</h3>' + list.map(a => {
