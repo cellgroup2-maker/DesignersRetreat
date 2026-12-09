@@ -45,7 +45,7 @@ p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor
 /* top bar */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
 .brand img{height:16px;width:auto;display:block}
 .brand span{font-family:var(--display);font-weight:700;font-size:14px;padding-left:12px;border-left:2px solid var(--hair);white-space:nowrap}
 .lg-w{display:none!important}
@@ -451,7 +451,8 @@ body:not(.locked) #login{display:none}
 .lz2{animation-delay:.25s}.lz3{animation-delay:.5s}.lz4{animation-delay:.75s}
 @keyframes lgzone{0%,30%{opacity:0}40%,86%{opacity:.26}100%{opacity:0}}
 .lg-tag{position:absolute;background:#fff;color:#0F2A41;border:2px solid #0F2A41;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.25;box-shadow:4px 4px 0 var(--c);animation:bob 5s ease-in-out infinite}
-.lg-tag b{display:block;font-family:var(--display);font-size:13px;color:var(--c)}
+.lg-tag b{display:block;font-family:var(--display);font-size:13px;color:var(--tc,var(--c))}
+.t2{--tc:#00735F}.t3{--tc:#8A5600}.t4{--tc:#B3204A}
 .t1{--c:#3D3FE8;left:2%;top:8%}.t2{--c:#00A98F;right:4%;top:2%;animation-delay:-1.2s}.t3{--c:#E8930C;left:6%;bottom:6%;animation-delay:-2.4s}.t4{--c:#F2466E;right:2%;bottom:12%;animation-delay:-3.6s}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
 .lg-panel{display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px);background:#fff}
@@ -550,7 +551,7 @@ button.ad-row{cursor:pointer}button.ad-row:hover{background:var(--soft)}
 .cons.done{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--keysoft)}
 .cons.done p{font-size:14px}
 .ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px;cursor:pointer}
-.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:#1F687C}
+.ck input{width:24px;height:24px;margin:1px 0 0;accent-color:#1F687C}
 .cons .btn{justify-self:start}
 .cons-note{font-size:12.5px;color:var(--muted)}
 .linkbtn{border:0;background:none;color:var(--key);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:36px}
@@ -670,6 +671,38 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
 .task.done p{opacity:.75}
 .undo-note{font-size:12.5px;color:var(--muted)}
 @media(max-width:600px){.task .act{grid-column:1/-1}.task .act .btn,.task .act .mark{flex:1 1 100%;justify-content:center}.undo-note{flex:1 1 100%;text-align:center}}
+/* ux-10 */
+.oa-strip{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;margin:0 0 18px;padding:12px 16px;border:1.5px solid #F0C98A;background:#FFFBF3;border-radius:14px;min-height:60px;cursor:pointer}
+.oa-strip:hover{border-color:#E8930C}
+.oa-ic{width:40px;height:40px;border-radius:10px;background:#FDF0DC;display:grid;place-items:center;font-size:18px}
+.oa-strip b{display:block;font-size:15px;color:var(--ink)}
+.oa-strip small{display:block;font-size:13px;color:#8A5600;font-weight:600}
+.oa-go{font-weight:800;color:#8A5600;white-space:nowrap}
+.live-now{color:#C41A00}
+.miss-i{border-color:var(--hair)!important;background:#fff!important;color:var(--key)!important}
+.miss-i:hover{border-color:var(--key)!important}
+.mi{background:#FDF0DC!important;color:#8A5600!important;font-size:15px!important}
+.mi.w-1,.mi.w-2,.mi.w-3,.mi.w-4{background:var(--c)!important;color:#fff!important}
+.mi.w-2,.mi.w-3{color:var(--navy)!important}
+button.box.out{text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
+button.box.out:hover{border-color:var(--key)}
+.out-a{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.outp .btn{margin-top:12px}
+@media(max-width:900px){.side .proj{display:none}}
+/* in-page player */
+.media{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--navy);box-shadow:6px 6px 0 var(--c)}
+.media-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;flex-wrap:wrap}
+.media-tabs{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}
+.media-tabs button{min-height:40px;padding:6px 16px;border-radius:9px;border:0;background:transparent;color:#cfe3ea;font-weight:800;font-size:14px;cursor:pointer}
+.media-tabs button.on{background:#fff;color:var(--navy)}
+.media-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.media-t{color:#cfe3ea;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.media-frame{position:relative;aspect-ratio:16/9;background:#000}
+.media-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media-empty{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.media-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#fff;font-size:13px;color:var(--muted)}
+.media-foot a{color:var(--key);font-weight:800}
+@media(max-width:600px){.media-t{max-width:100%}.media{box-shadow:none}}
 /* setup collapse */
 .setup{border:1.5px solid var(--hair);border-radius:16px;background:#fff;margin-bottom:8px}
 .setup>summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;min-height:64px}
@@ -693,7 +726,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.err{background:#B93815}
 /* course + journey markers */
-.nxtag{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:var(--point);padding:1px 7px;border-radius:999px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.nxtag{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#C41A00;padding:1px 7px;border-radius:999px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 .les.nx{box-shadow:inset 3px 0 0 var(--point)}
 .les.nx.on{box-shadow:inset 3px 0 0 var(--key)}
 .miss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -786,7 +819,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
 </section>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#" id="homeLink"><img class="lg-t" src="img/logo-teal.png" alt="UD IMPACT"><img class="lg-w" src="img/logo-white.png" alt="UD IMPACT"><span>The Designers Retreat</span></a>
+  <a class="brand" href="#" id="homeLink" aria-label="The Designers Retreat, Start here"><img class="lg-t" src="img/logo-teal.png" alt="UD IMPACT"><img class="lg-w" src="img/logo-white.png" alt="UD IMPACT"><span>The Designers Retreat</span></a>
   <nav id="nav" aria-label="Pages">
     <button data-v="start" class="on">Start here</button>
     <button data-v="course">Course</button>
@@ -795,7 +828,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
   </nav>
   <div class="acct" id="acct"></div>
 </div></header>
-<span id="content" tabindex="-1"></span>
+<main id="content" tabindex="-1">
 
 <!-- START HERE -->
 <div id="v-start">
@@ -851,7 +884,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
 
 
 <section class="rail"><div class="wrap">
-  <h3>Your journey<small id="railSub"></small></h3>
+  <h3 role="heading" aria-level="2">Your journey<small id="railSub"></small></h3>
   <div class="stops" id="stops"></div>
 </div></section>
 <div class="start-body"><div class="wrap">
@@ -865,7 +898,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
   </div>
   <div class="notice" id="linkNote"></div>
   <div id="tasks">
-    <div class="grp"><h3>Required</h3><span class="pill">Were due Tue 1 Dec</span><span id="reqCount"></span></div>
+    <div class="grp"><h3>Required</h3><span id="reqCount"></span></div>
     <div class="tasks" id="tasksReq"></div>
     <div class="grp"><h3>Also do</h3><span id="optCount"></span></div>
     <div class="tasks" id="tasksOpt"></div>
@@ -875,7 +908,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
   <section class="gtk" aria-labelledby="gtkH">
     <h3 id="gtkH">Good to know</h3>
     <div class="gtk-grid">
-      <a class="gtk-card" href="#how" data-goto="how"><span class="gtk-ic" aria-hidden="true">📐</span><span><b>How the programme works</b><small>Session format, weekly deadlines, teams, how the top 10 to 12 are chosen, Demo Day</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
+      <a class="gtk-card" href="#how" data-goto="how"><span class="gtk-ic" aria-hidden="true">📐</span><span><b>How the programme works</b><small>Session format, deadlines, teams, how the top 10 to 12 are chosen, Demo Day</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
       <a class="gtk-card" href="#people" data-goto="people"><span class="gtk-ic" aria-hidden="true">👥</span><span><b>Faculty, team and tools</b><small>Who teaches you, who to ask, and the tools you'll use</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -911,12 +944,12 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
       <div class="r"><small>SESSIONS COMPLETED</small><strong id="jPct"></strong><span id="jCount"></span></div></div>
     <div class="nrow">
       <div class="box item"><span class="lab">CONTINUE FROM HERE</span><h3 id="jNext" style="font-size:22px"></h3><p id="jNextSub"></p><div style="margin-top:6px"><button class="btn" id="jGo" type="button">Continue →</button></div></div>
-      <div class="box item"><span class="lab">OUTPUTS BUILT</span><strong id="jOut"></strong><p>of 12 session outputs</p></div>
+      <div class="box item"><span class="lab">ASSIGNMENTS</span><strong id="jOut"></strong><p>marked as submitted</p></div>
       <div class="box item"><span class="lab">CHECKLIST</span><strong id="jTasks"></strong><p>pre-programme steps done</p></div>
     </div>
-    <div class="sec hidden" id="missSec"><h2>Missed something?</h2><p>These are past their date and not ticked yet. Finish them, or tick them if they're already done.</p><div class="miss" id="miss"></div></div>
+    <div class="sec hidden" id="missSec"><h2>Your to-do list</h2><p>Open assignments, anything still pending, and sessions to catch up on.</p><div class="miss" id="miss"></div></div>
     <div class="sec"><h2>Your progress across the four weeks</h2><p>The highlighted week is where you are now.</p><div class="grid4" id="phases"></div></div>
-    <div class="sec"><h2>What you are building</h2><p>One output per session. Ticked ones are sessions you marked complete.</p><div class="outs" id="outs"></div></div>
+    <div class="sec"><h2>All 12 sessions</h2><p>Tap a session to open its deck and assignment.</p><div class="outs" id="outs"></div></div>
   </div>
 </div>
 
@@ -943,12 +976,12 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
   <section class="u-sec" id="how-goal"><div class="wrap">
     <h2 class="hl"><span>The goal.</span> Leave able to run a real project, not only draw it.</h2>
     <div class="u-grid g3">
-      <div class="u-block"><h4>Understand a brief</h4><p>Turn what the client says into a clear problem and measurable goals.</p></div>
-      <div class="u-block"><h4>Use AI well</h4><p>Research, create ideas and make visuals with AI, and check its mistakes.</p></div>
-      <div class="u-block"><h4>Plan the work</h4><p>Split the work into tasks, owners and dates, and keep a tracker.</p></div>
-      <div class="u-block"><h4>Manage the budget</h4><p>Price a design, compare vendor quotes and cut costs to fit.</p></div>
-      <div class="u-block"><h4>Work with experts</h4><p>Brief lighting and air-conditioning specialists, and track risks and changes.</p></div>
-      <div class="u-block"><h4>Present to a client</h4><p>Explain your decisions and handle a change on the spot.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Understand a brief</h4><p>Turn what the client says into a clear problem and measurable goals.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Use AI well</h4><p>Research, create ideas and make visuals with AI, and check its mistakes.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Plan the work</h4><p>Split the work into tasks, owners and dates, and keep a tracker.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Manage the budget</h4><p>Price a design, compare vendor quotes and cut costs to fit.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Work with experts</h4><p>Brief lighting and air-conditioning specialists, and track risks and changes.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Present to a client</h4><p>Explain your decisions and handle a change on the spot.</p></div>
     </div>
   </div></section>
 
@@ -995,9 +1028,9 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
       <div><small>Week 4</small><b>Top 10 to 12</b>The best students do their own final project. Everyone else finishes after Week 3.</div>
     </div>
     <div class="u-grid g3" style="margin-top:2px">
-      <div class="u-block"><h4>Design Twister</h4><p>A fun design game after Friday sessions. The rules change every 10 to 15 minutes. It isn't graded.</p></div>
-      <div class="u-block"><h4>AI Process Journal</h4><p>Note the prompts you used, what you kept and what you changed.</p></div>
-      <div class="u-block"><h4>Slack and tracker</h4><p>All work and questions go through Slack. Each team keeps a shared task tracker.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Design Twister</h4><p>A fun design game after Friday sessions. The rules change every 10 to 15 minutes. It isn't graded.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">AI Process Journal</h4><p>Note the prompts you used, what you kept and what you changed.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Slack and tracker</h4><p>All work and questions go through Slack. Each team keeps a shared task tracker.</p></div>
     </div>
   </div></section>
 
@@ -1005,9 +1038,9 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
     <h2 class="hl"><span>Selection.</span> Weeks 1 to 3 decide the top 10 to 12.</h2>
     <div class="u-tw"><table class="u-table"><thead><tr><th>What is scored</th><th style="width:18%">Scored as</th><th class="num" style="width:14%">Weight</th></tr></thead><tbody id="selRows"></tbody></table></div>
     <div class="u-grid g3" style="margin-top:22px">
-      <div class="u-block"><h4>Who scores</h4><p>Tutors score the weekly work. UD IMPACT scores work behaviour and the AI Journal.</p></div>
-      <div class="u-block"><h4>Certificate</h4><p>Meet the attendance rule and fill in the final survey and feedback form.</p></div>
-      <div class="u-block"><h4>Keep the brief private</h4><p>HDG's brief and materials are for learning only. Please don't share them outside the programme.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Who scores</h4><p>Tutors score the weekly work. UD IMPACT scores work behaviour and the AI Journal.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Certificate</h4><p>Meet the attendance rule and fill in the final survey and feedback form.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Keep the brief private</h4><p>HDG's brief and materials are for learning only. Please don't share them outside the programme.</p></div>
     </div>
   </div></section>
 
@@ -1025,11 +1058,11 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
     <h2 class="hl"><span>Measuring growth.</span> Five work habits, checked before and after.</h2>
     <p class="u-p">You take the ACT-PRENEUR diagnosis at the start and at the end. It isn't graded. It shows how you grew.</p>
     <div class="u-grid g5">
-      <div class="u-block"><h4>Goal setting</h4><p>Sets clear goals and checks progress.</p></div>
-      <div class="u-block"><h4>Environmental awareness</h4><p>Checks users and facts before deciding.</p></div>
-      <div class="u-block"><h4>Problem structuring</h4><p>Breaks a messy situation into a clear problem.</p></div>
-      <div class="u-block"><h4>Execution</h4><p>Finishes small pieces of work every week.</p></div>
-      <div class="u-block"><h4>Routinization</h4><p>Works in a steady rhythm, with tools and templates.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Goal setting</h4><p>Sets clear goals and checks progress.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Environmental awareness</h4><p>Checks users and facts before deciding.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Problem structuring</h4><p>Breaks a messy situation into a clear problem.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Execution</h4><p>Finishes small pieces of work every week.</p></div>
+      <div class="u-block"><h4 role="heading" aria-level="3">Routinization</h4><p>Works in a steady rhythm, with tools and templates.</p></div>
     </div>
   </div></section>
 </div>
@@ -1096,6 +1129,7 @@ body.compact .start-body{padding-top:clamp(28px,4vw,48px)}
 
 <div id="pdlg" class="shade hidden" role="dialog" aria-modal="true" aria-labelledby="pdTitle"><div class="cm-dlg" id="pdlgIn"></div></div>
 
+</main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer><div class="wrap">
   <img class="lg-t" src="img/logo-teal.png" alt="UD IMPACT"><img class="lg-w" src="img/logo-white.png" alt="UD IMPACT">
@@ -1163,7 +1197,7 @@ const weeks = [
   {n:1,th:'Understand the brief',how:'Alone',due:'7 PM before the next class',out:'Brief and research (individual)',note:'Teams of about 5 announced. Design Twister round 1.'},
   {n:2,th:'Concept and plan',how:'In teams',due:'7 PM before the next class',out:'Concepts and project plan (team)',note:'Design Twister round 2.'},
   {n:3,th:'Cost, check and manage',how:'In teams',due:'7 PM before the next class',out:'Final team proposal with costs, status, risks and changes',note:'Last week for everyone. Design Twister finale with small prizes.'},
-  {n:4,th:'Final project',how:'Top 10 to 12 only',due:'Before Demo Day',out:'Final pitch deck',note:'Demo Day in January 2027, offline in Delhi NCR.'}
+  {n:4,th:'Final project',how:'Top 10 to 12 only',due:'before Demo Day',out:'Final pitch deck',note:'Demo Day in January 2027, offline in Delhi NCR.'}
 ];
 const sessions = [
   {w:1,d:'2026-12-02',t:'Design thinking for interiors',h:'HDG shares the real brief. A coach plays the client: ask questions, then fill in a one-page brief with goal, users, limits, budget and deadline.',o:'Brief (draft)',id:'1hUVu0VYlNcsQ-9SFBt2hUbcmoQQyVNpW',rec:'1MMdPrl9BHhIdHJ7yxcHZR3iN2hkMmfb9',dt:'Introduction to Design Thinking for Interior Design'},
@@ -1312,6 +1346,8 @@ const nextIdx = () => sessions.findIndex(s => !ended(s));
 const doneN = () => sessions.filter((_,k)=>prog.done[k]).length;
 const firstOpen = () => { for (let k=0;k<12;k++) if (!prog.done[k]) return k; return 11; };
 let cur = Math.max(0, nextIdx());
+const openAsg = () => dueNow.filter(a => IST(a.due).getTime() > Date.now() && !prog.tasks['sub_'+a.id]).sort((x,y) => IST(x.due) - IST(y.due));
+const courseStart = () => { const a = openAsg()[0]; return a ? a.s : Math.max(0, nextIdx()); };
 const rel = t => { const ms = t - Date.now(); if (ms <= 0) return 'now'; const hrs = ms/36e5; if (hrs < 1) return 'in ' + Math.max(1,Math.round(ms/6e4)) + ' min'; if (hrs < 24) return 'in ' + Math.round(hrs) + ' h';
   const a = IST(new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), b = IST(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), d = Math.round((a-b)/864e5); return d===1 ? 'tomorrow' : 'in ' + d + ' days'; };
 const deadlines = [['Pre-programme steps','2026-12-01T23:59:00'], ...dueNow.map(x => [x.t.split(':')[0], x.due])].sort((x,y) => IST(x[1]) - IST(y[1]));
@@ -1407,16 +1443,19 @@ function renderSide(){
 function renderPlayer(){
   if ($('briefBtn')) $('briefBtn').href = CONFIG.links.brief;
   const s = sessions[cur], w = weeks[s.w-1], st = state(cur);
-  $('player').innerHTML =
+  const oa = openAsg().filter(a => a.s !== cur);
+  const strip = oa.length ? '<button class="oa-strip" type="button" data-oa="' + oa[0].s + '"><span class="oa-ic" aria-hidden="true">📝</span><span><b>' + esc(oa[0].t.split(':')[0]) + ' is open</b><small>Due ' + esc(whenTxt(IST(oa[0].due).getTime())) + ' · from Session ' + (oa[0].s+1) + (oa.length>1 ? ' · +' + (oa.length-1) + ' more' : '') + '</small></span><span class="oa-go">Open →</span></button>' : '';
+  $('player').innerHTML = strip +
     '<div class="lhead"><div><div class="eyebrow">WEEK ' + s.w + ' · SESSION ' + (cur+1) + ' OF 12</div><h1>' + esc(s.t) + '</h1><p>' + esc(fmt(s.d)) + ', 7:30 to 9:00 PM IST' + (s.w===4?' · top 10 to 12 only':'') + '</p></div><span class="chip w-' + s.w + '"><i class="wdot"></i>' + esc(w.th) + '</span></div>' +
     '<div class="stage w-' + s.w + '"><div><div class="no">S' + String(cur+1).padStart(2,'0') + '</div><h2>' + esc(s.dt || 'Lecture deck') + '</h2>' +
-      (st==='lock' ? '<p>Read \'In this session\' below to prepare. Decks open one by one, after each session.</p><span class="lockmsg">🔒 Opens ' + esc(whenTxt(IST(s.d+'T21:00:00').getTime())) + ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')</span><br><span class="when">Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime())) + '</span>' + (cur===nextIdx() && CONFIG.links.meet ? '<br><a class="btn" style="margin-top:12px" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">Join on Google Meet ↗</a>' : '') : '<p>' + (st==='done'?'You marked this session complete.':'Open now. Go through the deck' + (s.rec ? ' or watch the recording' : '') + ', then mark it complete.') + '</p><div class="stage-act"><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>' + (s.rec ? '<a class="btn alt" href="https://drive.google.com/file/d/' + s.rec + '/view" target="_blank" rel="noopener">▶ Watch recording</a>' : '') + '</div>') + '</div></div>' +
+      (st==='lock' ? '<p>Read \'In this session\' below to prepare. Decks open one by one, after each session.</p><span class="lockmsg">🔒 Opens ' + esc(whenTxt(IST(s.d+'T21:00:00').getTime())) + (/^(Today|Tomorrow)/.test(whenTxt(IST(s.d+'T21:00:00').getTime())) ? '' : ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')') + '</span><br><span class="when">' + (Date.now() >= IST(s.d+'T19:30:00').getTime() ? '<b class="live-now">● Live now</b> · ends 9 PM' : 'Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime()))) + '</span>' + (cur===nextIdx() && CONFIG.links.meet ? '<br><a class="btn" style="margin-top:12px" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">Join on Google Meet ↗</a>' : '') : '<p>' + (st==='done'?'You marked this session complete.':'Open now. Go through the deck' + (s.rec ? ' or watch the recording' : '') + ', then mark it complete.') + '</p><div class="stage-act"><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>' + (s.rec ? '<a class="btn alt" href="https://drive.google.com/file/d/' + s.rec + '/view" target="_blank" rel="noopener">▶ Watch recording</a>' : '') + '</div>') + '</div></div>' +
     '<div class="ctrls"><div><button class="btn alt" id="pPrev" type="button"' + (cur===0?' disabled':'') + '>← Previous</button><button class="btn alt" id="pNext" type="button"' + (cur===11?' disabled':'') + '>Next →</button></div>' +
       '<button class="btn" id="pDone" type="button"' + (st==='lock'?' disabled title="Available after the session"':'') + '>' + (prog.done[cur] ? 'Completed ✓' : 'Mark complete') + '</button></div><p class="kbd" style="margin-top:8px">Tip: use the ← → keys to move between sessions.</p>' +
     asgHtml(cur) + refHtml(cur) +
     '<div class="linfo"><div><h3>In this session</h3><p>' + esc(s.h) + '</p><ul class="kv">' +
-      '<li><span>This week</span><span>' + esc(w.th) + ' · ' + esc(w.how) + '</span></li><li><span>Week ' + s.w + ' work</span><span>' + esc(w.out) + '</span></li><li><span>Assignments</span><span>Due 7 PM before the next class · #assignments</span></li><li><span>Also</span><span>' + esc(w.note) + '</span></li></ul></div>' +
-    '<div class="outp"><div class="eyebrow">YOUR OUTPUT</div><h4>' + esc(s.o) + '</h4><p>Bring this out of the 40-minute hands-on part and add it to your week\'s work.</p><div class="note">Log the prompts you used in your AI Process Journal: prompt, what AI gave, and Accept, Modify or Reject with a reason.</div></div></div>';
+      '<li><span>This week</span><span>' + esc(w.th) + ' · ' + esc(w.how) + '</span></li><li><span>Assignments</span><span>Due 7 PM before the next class · #assignments</span></li><li><span>Also</span><span>' + esc(w.note) + '</span></li></ul></div>' +
+    '<div class="outp"><div class="eyebrow">THE PROJECT · HDG</div><h4>Feature Wall or Corporate Lobby</h4><p>Every assignment builds on the brief you picked in Session 1.</p><a class="btn alt" href="' + esc(CONFIG.links.brief) + '" target="_blank" rel="noopener">HDG brief (PDF) ↗</a></div></div>';
+  if (st !== 'lock') { const sg = $('player').querySelector('.stage'); if (sg) { sg.outerHTML = mediaHtml(s); wireMedia(s); } }
   $('pPrev').onclick = () => go(cur-1); $('pNext').onclick = () => go(cur+1);
   $('pDone').onclick = () => { const k = cur, now = !prog.done[k]; prog.done[k] = now; save();
     if (now) { toast('Session ' + (k+1) + ' done ✓' + (doneN()===12 ? ' All 12 complete!' : '')); try { if (lastDeck() === k) localStorage.removeItem('dr_last'); } catch(e) {} if (k < 11 && state(k+1) !== 'lock') { cur = k+1; window.scrollTo({top:0}); } }
@@ -1424,6 +1463,27 @@ function renderPlayer(){
   const dl = $('deckLink'); if (dl) dl.onclick = () => { try { localStorage.setItem('dr_last', String(cur)); } catch(e) {} };
 }
 const linkOf = k => k.startsWith('deck:') ? deck(sessions[+k.slice(5)].id) : CONFIG.links[k];
+/* in-page player: Drive (or YouTube) recording + slides */
+const mediaTab = {};
+const embedOf = (kind, s) => {
+  if (kind === 'rec') { const r = s.rec || ''; if (r.startsWith('yt:')) return ['https://www.youtube-nocookie.com/embed/' + r.slice(3) + '?rel=0&modestbranding=1', 'https://youtu.be/' + r.slice(3)]; return ['https://drive.google.com/file/d/' + r + '/preview', 'https://drive.google.com/file/d/' + r + '/view']; }
+  return s.id ? ['https://drive.google.com/file/d/' + s.id + '/preview', deck(s.id)] : [null, deck(s.id)];
+};
+function mediaHtml(s){
+  const k = sessions.indexOf(s), has = {rec: !!s.rec, deck: !!s.id};
+  let tab = mediaTab[k] || (has.rec ? 'rec' : 'deck'); if (!has[tab]) tab = has.rec ? 'rec' : 'deck';
+  const [src, open] = embedOf(tab, s);
+  const tabs = (has.rec ? '<button type="button" role="tab" data-mt="rec" aria-selected="' + (tab==='rec') + '"' + (tab==='rec'?' class="on"':'') + '>▶ Recording</button>' : '') +
+    '<button type="button" role="tab" data-mt="deck" aria-selected="' + (tab==='deck') + '"' + (tab==='deck'?' class="on"':'') + '>Slides</button>';
+  return '<div class="media w-' + s.w + '"><div class="media-top"><div class="media-tabs" role="tablist" aria-label="Session media">' + tabs + '</div><span class="media-t">S' + String(k+1).padStart(2,'0') + ' · ' + esc(s.dt || s.t) + '</span></div>' +
+    '<div class="media-frame">' + (src ? '<iframe src="' + esc(src) + '" title="' + (tab==='rec' ? 'Session recording' : 'Lecture slides') + ': ' + esc(s.t) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '<div class="media-empty">Slides for this session are in the Lectures folder.</div>') + '</div>' +
+    '<div class="media-foot"><span>' + (tab==='rec' ? 'Recording of the live class' + (has.deck ? '. Switch to Slides for the deck.' : '.') : 'Use the arrows in the player, or full screen.') + '</span><a href="' + esc(open) + '" target="_blank" rel="noopener" id="deckLink">Not loading? Open in ' + ((s.rec||'').startsWith('yt:') && tab==='rec' ? 'YouTube' : 'Google Drive') + ' ↗</a></div></div>';
+}
+function wireMedia(s){
+  const k = sessions.indexOf(s);
+  try { localStorage.setItem('dr_last', String(k)); } catch(e) {}
+  $('player').querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { mediaTab[k] = b.dataset.mt; const m = $('player').querySelector('.media'); m.outerHTML = mediaHtml(s); wireMedia(s); });
+}
 function asgHtml(k){
   const list = dueNow.filter(a => a.s === k); if (!list.length) return '';
   return '<section class="asg" aria-label="Assignments from this session"><h3>Assignment' + (list.length>1?'s':'') + ' from this session</h3>' + list.map(a => {
@@ -1440,8 +1500,8 @@ function asgHtml(k){
 function refHtml(k){
   if (k < 1) return '';
   return '<details class="ref"><summary><b>Quick reference: AI prompts and checks</b><small>The 6 prompt parts and the 5 checks from Lecture 2</small></summary><div class="ref-b">' +
-    '<div><h4>Build the prompt: 6 parts</h4><ol><li><b>Role</b>: who the AI should act as</li><li><b>Context</b>: the brief, the client, the space</li><li><b>Material</b>: your needs and empathy map, each line marked observed, interviewed or inferred</li><li><b>Task</b>: exactly what you want it to do</li><li><b>Format</b>: how the answer should look</li><li><b>Limits</b>: what to avoid, length, budget</li></ol></div>' +
-    '<div><h4>Check every answer: 5 questions</h4><ol><li><b>Source</b>: where does this come from?</li><li><b>Context</b>: does it fit this brief and these users?</li><li><b>Evidence</b>: what backs it up?</li><li><b>Specificity</b>: is it specific, or generic filler?</li><li><b>Decision</b>: Accept, Modify or Reject, and why</li></ol></div>' +
+    '<div><h4 role="heading" aria-level="3">Build the prompt: 6 parts</h4><ol><li><b>Role</b>: who the AI should act as</li><li><b>Context</b>: the brief, the client, the space</li><li><b>Material</b>: your needs and empathy map, each line marked observed, interviewed or inferred</li><li><b>Task</b>: exactly what you want it to do</li><li><b>Format</b>: how the answer should look</li><li><b>Limits</b>: what to avoid, length, budget</li></ol></div>' +
+    '<div><h4 role="heading" aria-level="3">Check every answer: 5 questions</h4><ol><li><b>Source</b>: where does this come from?</li><li><b>Context</b>: does it fit this brief and these users?</li><li><b>Evidence</b>: what backs it up?</li><li><b>Specificity</b>: is it specific, or generic filler?</li><li><b>Decision</b>: Accept, Modify or Reject, and why</li></ol></div>' +
     '<p class="asg-note" style="grid-column:1/-1">🔒 Remove real names and client details before you paste anything into an AI tool.</p></div></details>';
 }
 function go(i){ if (i<0||i>11) return; cur = i; renderSide(); renderPlayer(); $('side').classList.remove('open'); window.scrollTo({top:0}); }
@@ -1455,15 +1515,17 @@ function renderJourney(){
   $('jPct').textContent = Math.round(d/12*100) + '%'; $('jCount').textContent = d + ' of 12 sessions complete';
   $('jNext').textContent = nx<0 ? 'Course complete' : 'S' + (nx+1) + ' · ' + sessions[nx].t;
   $('jNextSub').textContent = nx<0 ? 'See you at Demo Day.' : 'Week ' + sessions[nx].w + ' · ' + fmt(sessions[nx].d);
-  $('jOut').textContent = d; $('jTasks').textContent = n + '/' + tasks.length;
+  $('jOut').textContent = dueNow.filter(a => prog.tasks['sub_'+a.id]).length + '/' + dueNow.length; $('jTasks').textContent = n + '/' + tasks.length;
   const ms = [];
-  if (Date.now() > IST('2026-12-01T23:59:00').getTime()) tasks.filter(t => t.due && !prog.tasks[t.id]).forEach(t => ms.push('<button class="miss-i" type="button" data-goto="start"><span class="mi">!</span><span><b>' + esc(t.t) + '</b><small>Setup step · was due Tue 1 Dec</small></span><span aria-hidden="true">→</span></button>'));
-  sessions.forEach((s,k) => { if (ended(s) && !prog.done[k] && k !== nextIdx()) ms.push('<button class="miss-i" type="button" data-open="' + k + '"><span class="mi w-' + s.w + '">S' + (k+1) + '</span><span><b>' + esc(s.t) + '</b><small>Held ' + esc(fmt(s.d)) + ' · go through the deck, then mark it complete</small></span><span aria-hidden="true">→</span></button>'); });
-  $('missSec').classList.toggle('hidden', !ms.length); $('miss').innerHTML = ms.join('');
+  const missT = tasks.filter(t => t.due && !prog.tasks[t.id]);
+  if (missT.length && Date.now() > IST('2026-12-01T23:59:00').getTime()) ms.push('<button class="miss-i" type="button" data-goto="start"><span class="mi">' + missT.length + '</span><span><b>' + missT.length + ' setup step' + (missT.length>1?'s':'') + ' left</b><small>' + esc(missT.map(t => t.t).join(', ')) + '</small></span><span aria-hidden="true">→</span></button>');
+  openAsg().concat(dueNow.filter(a => IST(a.due).getTime() <= Date.now() && !prog.tasks['sub_'+a.id])).forEach(a => { const late = IST(a.due).getTime() <= Date.now(); ms.push('<button class="miss-i" type="button" data-oa="' + a.s + '" data-goto="course"><span class="mi">📝</span><span><b>' + esc(a.t.split(':')[0]) + '</b><small>' + (late ? 'Was due ' : 'Due ') + esc(whenTxt(IST(a.due).getTime())) + (late ? ' · late, −10% per day' : '') + '</small></span><span aria-hidden="true">→</span></button>'); });
+  sessions.forEach((s,k) => { if (ended(s) && !prog.done[k] && k !== nextIdx()) ms.push('<button class="miss-i" type="button" data-open="' + k + '"><span class="mi w-' + s.w + '">S' + (k+1) + '</span><span><b>' + esc(s.t) + '</b><small>Held ' + esc(fmt(s.d)) + ' · watch the deck or recording</small></span><span aria-hidden="true">→</span></button>'); });
+  $('missSec').classList.toggle('hidden', !ms.length); $('missSec').querySelector('h2').textContent = ms.length ? 'Your to-do list' : ''; $('miss').innerHTML = ms.join('');
   const nowW = nextIdx()<0 ? 4 : sessions[nextIdx()].w;
   $('phases').innerHTML = weeks.map(w => { const idx = sessions.map((s,k)=>k).filter(k=>sessions[k].w===w.n), c = idx.filter(k=>prog.done[k]).length;
     return '<div class="box phase w-' + w.n + (w.n===nowW?' now':'') + '"><div><div class="t">Week ' + w.n + ' · ' + esc(w.th) + (w.n===nowW ? ' <em class="nxtag">Now</em>' : '') + '</div><div class="s">' + esc(w.how) + ' · due ' + esc(w.due) + '</div></div><div class="pc">' + c + ' / ' + idx.length + '</div><div class="mini"><i style="width:' + (c/idx.length*100) + '%"></i></div></div>'; }).join('');
-  $('outs').innerHTML = sessions.map((s,k) => '<div class="box out' + (prog.done[k]?' done':'') + '"><div class="top2"><span><i class="wdot w-' + s.w + '" style="width:8px;height:8px"></i> S' + (k+1) + ' · Week ' + s.w + '</span><em>' + (prog.done[k]?'Complete ✓':'Upcoming') + '</em></div><b>' + esc(s.o) + '</b></div>').join('');
+  $('outs').innerHTML = sessions.map((s,k) => { const st = state(k), a = dueNow.filter(x => x.s === k && x.id !== 'selfintro'); return '<button type="button" data-open="' + k + '" class="box out' + (prog.done[k]?' done':'') + '"><div class="top2"><span><i class="wdot w-' + s.w + '" style="width:8px;height:8px"></i> S' + (k+1) + ' · ' + esc(fmt(s.d)) + '</span><em>' + (prog.done[k] ? 'Complete ✓' : st==='open' ? 'Open' : 'Upcoming') + '</em></div><b>' + esc(s.t) + '</b>' + (a.length ? '<small class="out-a">' + esc(a[0].t.split(':')[0]) + (prog.tasks['sub_'+a[0].id] ? ' · submitted ✓' : '') + '</small>' : '') + '</button>'; }).join('');
 }
 
 
@@ -1541,6 +1603,7 @@ function closePerson(){ $('pdlg').classList.add('hidden'); }
 
 function renderAll(){ renderStart(); renderSide(); renderPlayer(); renderJourney(); }
 let view = 'start';
+let courseJump = false;
 function show(v, fromHash){
   if (!VIEWS.includes(v) || (v === 'admin' && !isAdmin())) v = 'start';
   if (v === 'admin' && !adLoaded) loadAdmin();
@@ -1548,6 +1611,8 @@ function show(v, fromHash){
   VIEWS.forEach(x => $('v-'+x).classList.toggle('hidden', x!==v));
   document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.v===v); if (b.dataset.v===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   if (!fromHash && location.hash.slice(1) !== v) { try { history.pushState(null,'','#'+v); } catch(e) {} }
+  if (v === 'course' && !fromHash && !courseJump) go(courseStart());
+  courseJump = false;
   window.scrollTo({top:0});
 }
 window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
@@ -1569,11 +1634,11 @@ $('tasks').addEventListener('click', e => {
   if (e.target.id === 'consEdit') { prog.tasks.consent = false; save(); renderStart(); renderJourney(); const c = $('cBrief'); if (c) c.focus(); return; }
 });
 $('tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; const id = b.dataset.task; if (id === 'consent') return; prog.tasks[id] = !prog.tasks[id]; save(); renderStart(); renderJourney(); const nb = document.querySelector('[data-task="' + id + '"]'); if (nb) nb.focus(); });
-$('stops').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; show('course'); go(+b.dataset.s); });
-$('nextCard').addEventListener('click', () => { show('course'); go(Math.max(0,nextIdx())); });
+$('stops').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; courseJump = true; show('course'); go(+b.dataset.s); });
+$('nextCard').addEventListener('click', () => { courseJump = true; show('course'); go(Math.max(0,nextIdx())); });
 $('mods').addEventListener('click', e => { const l = e.target.closest('[data-s]'); if (l) { go(+l.dataset.s); return; } const m = e.target.closest('[data-mod]'); if (m) m.parentElement.classList.toggle('open'); });
 $('outlineBtn').addEventListener('click', () => { const sd = $('side'); sd.classList.toggle('open'); $('outlineChev').textContent = sd.classList.contains('open') ? '⌃' : '⌄'; });
-$('jGo').addEventListener('click', () => { show('course'); go(firstOpen()); });
+$('jGo').addEventListener('click', () => { courseJump = true; show('course'); go(firstOpen()); });
 $('pFilters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; document.querySelectorAll('#pFilters button').forEach(x => x.classList.toggle('on', x===b)); document.querySelectorAll('.pc').forEach(c => c.classList.toggle('gone', b.dataset.f!=='all' && c.dataset.g!==b.dataset.f)); });
 $('people').addEventListener('click', e => { const c = e.target.closest('[data-p]'); if (c) openPerson(+c.dataset.p); });
 $('pdlg').addEventListener('click', e => { if (e.target === $('pdlg')) closePerson(); });
@@ -1583,8 +1648,9 @@ if ('IntersectionObserver' in window) { const lk = [...document.querySelectorAll
 $('lgGoogle').querySelector('.gicon').outerHTML = G;
 $('lgGoogle').addEventListener('click', signIn);
 document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (!g) return; e.preventDefault(); show(g.dataset.goto); });
-document.addEventListener('click', e => { const sb = e.target.closest('[data-sub]'); if (sb) { e.preventDefault(); const key = 'sub_' + sb.dataset.sub; prog.tasks[key] = !prog.tasks[key]; save(); if (prog.tasks[key]) toast('Marked as submitted ✓'); renderAll(); return; }
-  const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); show('course'); go(+o.dataset.open); return; }
+document.addEventListener('click', e => { const oa = e.target.closest('[data-oa]'); if (oa) { go(+oa.dataset.oa); setTimeout(() => { const el = document.querySelector('.asg'); if (el) el.scrollIntoView({block:'start'}); }, 50); return; }
+  const sb = e.target.closest('[data-sub]'); if (sb) { e.preventDefault(); const key = 'sub_' + sb.dataset.sub; prog.tasks[key] = !prog.tasks[key]; { const a = dueNow.find(x => x.id === sb.dataset.sub); if (a && prog.tasks[key] && a.id !== 'selfintro' && state(a.s) !== 'lock') prog.done[a.s] = true; } save(); if (prog.tasks[key]) toast('Marked as submitted ✓'); renderAll(); return; }
+  const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); courseJump = true; show('course'); go(+o.dataset.open); return; }
   const j = e.target.closest('[data-jumpto]'); if (j) { e.preventDefault(); const t = $(j.dataset.jumpto); if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); } });
 $('lgGuest').addEventListener('click', () => { guest = true; try { sessionStorage.setItem('dr_guest','1'); } catch(e) {} gate(); show('start'); });
 $('adRefresh').addEventListener('click', loadAdmin);
