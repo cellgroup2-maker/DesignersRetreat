@@ -1034,7 +1034,7 @@ body.locked .livebar{display:none}
       <div class="key"><time>Tue 1 Dec</time>Pre-programme steps done</div>
       <div><time>Thu 3 Dec, 7 PM</time>Assignment 1 due</div><div><time>Wed 9 Dec, 7 PM</time>Assignment 2 due</div>
       <div><time>Every session</time>New assignment, due 7 PM before the next class</div>
-      <div><time>Wed 16 Dec</time>No class. Session 6 moved to Fri 18 Dec, later sessions one slot later</div><div><time>Thu 24 Dec</time>Session 9 (Christmas week: Thursday instead of Friday)</div><div><time>Fri 1 Jan</time>Session 12</div>
+      <div><time>Wed 16 Dec</time>No class. Session 6 moved to Fri 18 Dec, later sessions one slot later</div><div><time>January</time>Sessions 10 to 12, dates to be confirmed</div>
       <div class="dd"><time>January 2027</time>Demo Day, offline</div>
     </div>
   </div></section>
@@ -1233,11 +1233,11 @@ const sessions = [
   {w:2,d:'2026-12-14',t:'AI-augmented interior ideation',h:'See 3 to 4 free AI tools. Rebuild one concept with them and save the prompts that worked. Use AI for the tracker, meeting notes and a client update too.',o:'Concept visuals and a prompt list',id:'1L62SxK82y5nQEdKFCxf5tut_xyozcLFd',dt:'AI-Augmented Interior Design Ideation'},
   {w:2,d:'2026-12-18',t:'Spatial design',h:'Mark the zones on the HDG floor plan. Then make the team plan: tasks, owners and dates.',o:'Zone sketch and project plan',id:'1uakt_kpA2SvhxTrnhKO1SNm7tbuCYqPs',dt:'Translating Concepts into Spatial Design'},
   {w:3,d:'2026-12-21',t:'Visualisation and prototyping',h:'Make 2 AI visuals of the chosen concept and check they can be built. Write a one-page brief for a lighting or air-conditioning specialist.',o:'Visuals and specialist brief',id:'1QPYVg1BbUahOizXN69ZMXZPqQFGKDg8B',dt:'AI-Augmented Visualisation and Prototyping'},
-  {w:3,d:'2026-12-23',t:'Sustainable design',h:'Make a cost list (bill of quantities) against the budget. Compare 3 vendor quotes for one item, make 2 cost cuts and mark the green choices.',o:'Cost list with savings',id:'19ek8I_3bsT08fustnmz7ocFxca5xWNG7',dt:'Sustainable AI-Augmented Interior Design'},
-  {w:3,d:'2026-12-24',t:'Testing and critique',h:'The "client" cuts the budget by 20%. You have 30 minutes to update the plan, costs and change list, then review another team\'s answer.',o:'Status report, risks and changes',id:'1F4M8HJmkhO6RXV3CixTzrlpQ1hlGtDvl',dt:'Testing, Critique and Iterative Design'},
-  {w:4,d:'2026-12-28',t:'Professional design development',h:'Briefing on the final project and Demo Day. Plan your week and make a first AI concept.',o:'Plan and first concept',id:'1LOgrGcPEOdW5X04NdJktVE3Z7I0Ly8Dx',dt:'AI-Augmented Professional Design Development'},
-  {w:4,d:'2026-12-30',t:'Client communication',h:'Show progress to a coach playing the client and handle one change. Check with a partner that all numbers and images match.',o:'Draft proposal',id:'1NKzZjDczp9USic1wK8L1aKoSPTvTod7-',dt:'Client Communication and Design Storytelling'},
-  {w:4,d:'2027-01-01',t:'Final jury and Demo Day prep',h:'Practice jury: pitch for 6 minutes and get 4 minutes of feedback. 3 rooms, one faculty member each.',o:'Final pitch deck',id:'1TlmhrLY-hy51q2vFL4CRmXqo96dxvenW',dt:'Final Jury, Reflection and Demo Day Preparation'}
+  {w:3,d:'2026-12-21',t:'Sustainable design',h:'Make a cost list (bill of quantities) against the budget. Compare 3 vendor quotes for one item, make 2 cost cuts and mark the green choices.',o:'Cost list with savings',id:'19ek8I_3bsT08fustnmz7ocFxca5xWNG7',rec:'17vmqz8ohvJ9SRhcrFmHxEXHM7ARTzdYD',dt:'Sustainable AI-Augmented Interior Design'},
+  {w:3,d:'2026-12-23',t:'Testing and critique',h:'The "client" cuts the budget by 20%. You have 30 minutes to update the plan, costs and change list, then review another team\'s answer.',o:'Status report, risks and changes',id:'1F4M8HJmkhO6RXV3CixTzrlpQ1hlGtDvl',rec:'1wwKeM5Ajyy51-etGOT5B1AwAfJdLG8iA',dt:'Testing, Critique and Iterative Design'},
+  {w:4,d:'2027-01-31',tbd:1,t:'Professional design development',h:'Briefing on the final project and Demo Day. Plan your week and make a first AI concept.',o:'Plan and first concept',id:'1LOgrGcPEOdW5X04NdJktVE3Z7I0Ly8Dx',dt:'AI-Augmented Professional Design Development'},
+  {w:4,d:'2027-01-31',tbd:1,t:'Client communication',h:'Show progress to a coach playing the client and handle one change. Check with a partner that all numbers and images match.',o:'Draft proposal',id:'1NKzZjDczp9USic1wK8L1aKoSPTvTod7-',dt:'Client Communication and Design Storytelling'},
+  {w:4,d:'2027-01-31',tbd:1,t:'Final jury and Demo Day prep',h:'Practice jury: pitch for 6 minutes and get 4 minutes of feedback. 3 rooms, one faculty member each.',o:'Final pitch deck',id:'1TlmhrLY-hy51q2vFL4CRmXqo96dxvenW',dt:'Final Jury, Reflection and Demo Day Preparation'}
 ];
 const people = [
   {g:'faculty',n:'Deepshikha',org:'Jamia Millia Islamia',r:'Faculty lead',p:'Leads the faculty and reviews every lecture.',d:['Leads the faculty team and reviews the lecture decks','Teaches design thinking for interiors (Session 1)','Judges Demo Day'],photo:''},
@@ -1362,6 +1362,7 @@ function renderAccount(){
     $('siTop').onclick = signIn; $('siMain').onclick = signIn;
   }
 }
+const sdate = s => s.tbd ? 'January, date TBC' : fmt(s.d);
 const fmt = d => IST(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
 const short = d => IST(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
 const url = x => x.href || (x.link ? CONFIG.links[x.link] : '');
@@ -1394,6 +1395,7 @@ function renderWeek(){
   $('wkKick').textContent = 'Week ' + wn + ' · ' + w.th;
   $('wkH').textContent = (fn ? 'Hi ' + fn + ', here' : 'Here') + '\u2019s your week.';
   if (i < 0) $('wkNext').innerHTML = '<small>NEXT</small><b class="big2">Demo Day</b><p>All 12 sessions are done. Details come on Slack.</p>';
+  else if (sessions[i].tbd) $('wkNext').innerHTML = '<small>NEXT · S' + (i+1) + '</small><b class="big2">January</b><p class="wk-t">' + esc(sessions[i].t) + '</p><p>The last three sessions happen in January. Dates will be shared on Slack and here.</p>';
   else { const s = sessions[i], st = IST(s.d+'T19:30:00').getTime(), live = Date.now() >= st;
     $('wkNext').innerHTML = '<small>' + (live ? 'LIVE NOW' : 'NEXT SESSION') + ' · S' + (i+1) + '</small><b class="big2">' + esc(whenTxt(st)) + '</b><p class="wk-t">' + esc(s.t) + '</p>' +
       '<span class="countdown' + (live ? ' live' : '') + '">' + (live ? 'Live now · ends 9 PM' : 'Starts ' + esc(rel(st))) + '</span>' + (s.w===4 ? '<p class="wk-s">Week 4 is for the top 10 to 12 only.</p>' : '') +
@@ -1419,6 +1421,7 @@ function renderSetup(){
 function renderLive(){
   const i = nextIdx(), bar = $('livebar'), nl = $('nextLive'), meet = CONFIG.links.meet;
   if (i < 0 || !meet) { bar.classList.add('hidden'); if (nl) nl.innerHTML = ''; return; }
+  if (sessions[i].tbd) { bar.classList.add('hidden'); document.body.classList.remove('live-on'); if (nl) nl.innerHTML = '<div class="eyebrow">NEXT LIVE CLASS · S' + (i+1) + '</div><b>January, date TBC</b><p>' + esc(sessions[i].t) + '</p><small>Dates will be shared on Slack. Same Meet link as before.</small>'; return; }
   const s = sessions[i], st = IST(s.d+'T19:30:00').getTime(), en = IST(s.d+'T21:00:00').getTime(), now = Date.now();
   const live = now >= st && now < en, soon = !live && st - now <= 60*60000 && st > now;
   bar.classList.toggle('hidden', !(live || soon));
@@ -1433,7 +1436,8 @@ function renderStart(){
   $('nav').querySelector('[data-v=course]').classList.toggle('has-dot', dueNow.some(a => IST(a.due).getTime() > Date.now() && !prog.tasks['sub_'+a.id]));
   const i = nextIdx(), c = $('nextCard');
   if (i < 0) c.innerHTML = '<small>All 12 sessions done</small><b>See you at Demo Day</b>';
-  else { const s = sessions[i], t = IST(s.d+'T19:30:00').getTime(); c.innerHTML = '<span class="big">' + IST(s.d+'T12:00:00').toLocaleDateString('en-IN',{day:'2-digit',timeZone:'Asia/Kolkata'}) + '</span><small>Next · Session ' + (i+1) + ' · ' + esc(fmt(s.d)) + ', 7:30 PM</small><b>' + esc(s.t) + '</b><span>' + (s.w===4 ? 'Week 4 · top 10 to 12 only' : 'Link on Slack on the day') + '</span><br><span class="countdown">' + (Date.now() > t ? 'Live now' : 'Starts ' + esc(rel(t))) + '</span>'; }
+  else if (sessions[i].tbd) c.innerHTML = '<span class="big">Jan</span><small>Next · Session ' + (i+1) + ' · date to be confirmed</small><b>' + esc(sessions[i].t) + '</b><span>Dates will be shared on Slack</span>';
+  else { const s = sessions[i], t = IST(s.d+'T19:30:00').getTime(); c.innerHTML = '<span class="big">' + IST(s.d+'T12:00:00').toLocaleDateString('en-IN',{day:'2-digit',timeZone:'Asia/Kolkata'}) + '</span><small>Next · Session ' + (i+1) + ' · ' + esc(sdate(s)) + ', 7:30 PM</small><b>' + esc(s.t) + '</b><span>' + (s.w===4 ? 'Week 4 · top 10 to 12 only' : 'Link on Slack on the day') + '</span><br><span class="countdown">' + (Date.now() > t ? 'Live now' : 'Starts ' + esc(rel(t))) + '</span>'; }
   const nd = deadlines.find(x => IST(x[1]).getTime() > Date.now());
   $('dlbar').innerHTML = (nd ? '<div><b>' + esc(nd[0]) + '</b>due ' + esc(rel(IST(nd[1]).getTime())) + ' · ' + esc(fmt(nd[1].slice(0,10))) + '</div>' : '') + '<div><b>Sessions</b>Mon, Wed and Fri, 7:30 PM IST</div><div><b>Questions</b>#questions on Slack</div>';
   $('railSub').textContent = doneN() + ' of 12 sessions completed';
@@ -1475,7 +1479,7 @@ function renderSide(){
   $('mods').innerHTML = weeks.map(w => {
     const idx = sessions.map((s,k)=>k).filter(k=>sessions[k].w===w.n), c = idx.filter(k=>prog.done[k]).length;
     return '<section class="mod w-' + w.n + (w.n===openW?' open':'') + '"><button class="mod-h" data-mod="' + w.n + '" type="button"><i class="wdot"></i><span><b>Week ' + w.n + ' · ' + esc(w.th) + '</b><small>' + esc(w.how) + (w.n===nxW ? ' · <em class="nxtag">You are here</em>' : '') + (dueNow.some(a => a.w===w.n && IST(a.due).getTime() > Date.now() && !prog.tasks['sub_'+a.id]) ? ' · <em class="asgtag">Assignment open</em>' : '') + '</small></span><span class="cnt">' + c + ' / ' + idx.length + ' ⌄</span></button><div class="mod-l">' +
-      idx.map(k => { const s = sessions[k], st = state(k), nx = k===nextIdx(); return '<button class="les ' + st + (k===cur?' on':'') + (nx?' nx':'') + '" data-s="' + k + '" type="button"' + (k===cur?' aria-current="true"':'') + '><span class="ic">' + (st==='done'?'✓':st==='open'?'▶':'🔒') + '</span><span><b>S' + (k+1) + ' · ' + esc(s.t) + '</b><small>' + esc(fmt(s.d)) + (nx ? ' <em class="nxtag">Next live</em>' : '') + '</small></span></button>'; }).join('') + '</div></section>';
+      idx.map(k => { const s = sessions[k], st = state(k), nx = k===nextIdx(); return '<button class="les ' + st + (k===cur?' on':'') + (nx?' nx':'') + '" data-s="' + k + '" type="button"' + (k===cur?' aria-current="true"':'') + '><span class="ic">' + (st==='done'?'✓':st==='open'?'▶':'🔒') + '</span><span><b>S' + (k+1) + ' · ' + esc(s.t) + '</b><small>' + esc(sdate(s)) + (nx ? ' <em class="nxtag">Next live</em>' : '') + '</small></span></button>'; }).join('') + '</div></section>';
   }).join('');
 }
 function renderPlayer(){
@@ -1484,9 +1488,9 @@ function renderPlayer(){
   const oa = openAsg().filter(a => a.s !== cur);
   const strip = oa.length ? '<button class="oa-strip" type="button" data-oa="' + oa[0].s + '"><span class="oa-ic" aria-hidden="true">📝</span><span><b>' + esc(oa[0].t.split(':')[0]) + ' is open</b><small>Due ' + esc(whenTxt(IST(oa[0].due).getTime())) + ' · from Session ' + (oa[0].s+1) + (oa.length>1 ? ' · +' + (oa.length-1) + ' more' : '') + '</small></span><span class="oa-go">Open →</span></button>' : '';
   $('player').innerHTML = strip +
-    '<div class="lhead"><div><div class="eyebrow">WEEK ' + s.w + ' · SESSION ' + (cur+1) + ' OF 12</div><h1>' + esc(s.t) + '</h1><p>' + esc(fmt(s.d)) + ', 7:30 to 9:00 PM IST' + (s.w===4?' · top 10 to 12 only':'') + '</p></div><span class="chip w-' + s.w + '"><i class="wdot"></i>' + esc(w.th) + '</span></div>' +
+    '<div class="lhead"><div><div class="eyebrow">WEEK ' + s.w + ' · SESSION ' + (cur+1) + ' OF 12</div><h1>' + esc(s.t) + '</h1><p>' + esc(sdate(s)) + ', 7:30 to 9:00 PM IST' + (s.w===4?' · top 10 to 12 only':'') + '</p></div><span class="chip w-' + s.w + '"><i class="wdot"></i>' + esc(w.th) + '</span></div>' +
     '<div class="stage w-' + s.w + '"><div><div class="no">S' + String(cur+1).padStart(2,'0') + '</div><h2>' + esc(s.dt || 'Lecture deck') + '</h2>' +
-      (st==='lock' ? '<p>Read \'In this session\' below to prepare. Decks open one by one, after each session.</p><span class="lockmsg">🔒 Opens ' + esc(whenTxt(IST(s.d+'T21:00:00').getTime())) + (/^(Today|Tomorrow)/.test(whenTxt(IST(s.d+'T21:00:00').getTime())) ? '' : ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')') + '</span><br><span class="when">' + (Date.now() >= IST(s.d+'T19:30:00').getTime() ? '<b class="live-now">● Live now</b> · ends 9 PM' : 'Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime()))) + '</span>' + (cur===nextIdx() && CONFIG.links.meet ? '<br><a class="btn" style="margin-top:12px" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">Join on Google Meet ↗</a>' : '') : '<p>' + (st==='done'?'You marked this session complete.':'Open now. Go through the deck' + (s.rec ? ' or watch the recording' : '') + ', then mark it complete.') + '</p><div class="stage-act"><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>' + (s.rec ? '<a class="btn alt" href="https://drive.google.com/file/d/' + s.rec + '/view" target="_blank" rel="noopener">▶ Watch recording</a>' : '') + '</div>') + '</div></div>' +
+      (st==='lock' ? '<p>Read \'In this session\' below to prepare. Decks open one by one, after each session.</p><span class="lockmsg">🔒 Opens ' + (s.tbd ? 'after the class (January)' : esc(whenTxt(IST(s.d+'T21:00:00').getTime()))) + (s.tbd || /^(Today|Tomorrow)/.test(whenTxt(IST(s.d+'T21:00:00').getTime())) ? '' : ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')') + '</span><br><span class="when">' + (Date.now() >= IST(s.d+'T19:30:00').getTime() ? '<b class="live-now">● Live now</b> · ends 9 PM' : (s.tbd ? 'Date to be confirmed' : 'Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime())))) + '</span>' + (cur===nextIdx() && CONFIG.links.meet ? '<br><a class="btn" style="margin-top:12px" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">Join on Google Meet ↗</a>' : '') : '<p>' + (st==='done'?'You marked this session complete.':'Open now. Go through the deck' + (s.rec ? ' or watch the recording' : '') + ', then mark it complete.') + '</p><div class="stage-act"><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>' + (s.rec ? '<a class="btn alt" href="https://drive.google.com/file/d/' + s.rec + '/view" target="_blank" rel="noopener">▶ Watch recording</a>' : '') + '</div>') + '</div></div>' +
     '<div class="ctrls"><div><button class="btn alt" id="pPrev" type="button"' + (cur===0?' disabled':'') + '>← Previous</button><button class="btn alt" id="pNext" type="button"' + (cur===11?' disabled':'') + '>Next →</button></div>' +
       '<button class="btn" id="pDone" type="button"' + (st==='lock'?' disabled title="Available after the session"':'') + '>' + (prog.done[cur] ? 'Completed ✓' : 'Mark complete') + '</button></div><p class="kbd" style="margin-top:8px">Tip: use the ← → keys to move between sessions.</p>' +
     asgHtml(cur) + refHtml(cur) +
@@ -1552,18 +1556,18 @@ function renderJourney(){
   $('jTitle').textContent = d===0 ? (started ? (fn ? fn + ', open your first deck to get going.' : 'Open your first deck to get going.') : (fn ? fn + ', your journey starts on Wed 2 Dec.' : 'Your journey starts on Wed 2 Dec.')) : d===12 ? 'All 12 sessions done' + (fn ? ', ' + fn : '') + '.' : 'Keep going' + (fn ? ', ' + fn : '') + ': ' + d + ' down, ' + (12-d) + ' to go.';
   $('jPct').textContent = Math.round(d/12*100) + '%'; $('jCount').textContent = d + ' of 12 sessions complete';
   $('jNext').textContent = nx<0 ? 'Course complete' : 'S' + (nx+1) + ' · ' + sessions[nx].t;
-  $('jNextSub').textContent = nx<0 ? 'See you at Demo Day.' : 'Week ' + sessions[nx].w + ' · ' + fmt(sessions[nx].d);
+  $('jNextSub').textContent = nx<0 ? 'See you at Demo Day.' : 'Week ' + sessions[nx].w + ' · ' + sdate(sessions[nx]);
   $('jOut').textContent = dueNow.filter(a => prog.tasks['sub_'+a.id]).length + '/' + dueNow.length; $('jTasks').textContent = n + '/' + tasks.length;
   const ms = [];
   const missT = tasks.filter(t => t.due && !prog.tasks[t.id]);
   if (missT.length && Date.now() > IST('2026-12-01T23:59:00').getTime()) ms.push('<button class="miss-i" type="button" data-goto="start"><span class="mi">' + missT.length + '</span><span><b>' + missT.length + ' setup step' + (missT.length>1?'s':'') + ' left</b><small>' + esc(missT.map(t => t.t).join(', ')) + '</small></span><span aria-hidden="true">→</span></button>');
   openAsg().concat(dueNow.filter(a => IST(a.due).getTime() <= Date.now() && !prog.tasks['sub_'+a.id])).forEach(a => { const late = IST(a.due).getTime() <= Date.now(); ms.push('<button class="miss-i" type="button" data-oa="' + a.s + '" data-goto="course"><span class="mi">📝</span><span><b>' + esc(a.t.split(':')[0]) + '</b><small>' + (late ? 'Was due ' : 'Due ') + esc(whenTxt(IST(a.due).getTime())) + (late ? ' · late, −10% per day' : '') + '</small></span><span aria-hidden="true">→</span></button>'); });
-  sessions.forEach((s,k) => { if (ended(s) && !prog.done[k] && k !== nextIdx()) ms.push('<button class="miss-i" type="button" data-open="' + k + '"><span class="mi w-' + s.w + '">S' + (k+1) + '</span><span><b>' + esc(s.t) + '</b><small>Held ' + esc(fmt(s.d)) + ' · watch the deck or recording</small></span><span aria-hidden="true">→</span></button>'); });
+  sessions.forEach((s,k) => { if (ended(s) && !prog.done[k] && k !== nextIdx()) ms.push('<button class="miss-i" type="button" data-open="' + k + '"><span class="mi w-' + s.w + '">S' + (k+1) + '</span><span><b>' + esc(s.t) + '</b><small>Held ' + esc(sdate(s)) + ' · watch the deck or recording</small></span><span aria-hidden="true">→</span></button>'); });
   $('missSec').classList.toggle('hidden', !ms.length); $('missSec').querySelector('h2').textContent = ms.length ? 'Your to-do list' : ''; $('miss').innerHTML = ms.join('');
   const nowW = nextIdx()<0 ? 4 : sessions[nextIdx()].w;
   $('phases').innerHTML = weeks.map(w => { const idx = sessions.map((s,k)=>k).filter(k=>sessions[k].w===w.n), c = idx.filter(k=>prog.done[k]).length;
     return '<div class="box phase w-' + w.n + (w.n===nowW?' now':'') + '"><div><div class="t">Week ' + w.n + ' · ' + esc(w.th) + (w.n===nowW ? ' <em class="nxtag">Now</em>' : '') + '</div><div class="s">' + esc(w.how) + ' · due ' + esc(w.due) + '</div></div><div class="pc">' + c + ' / ' + idx.length + '</div><div class="mini"><i style="width:' + (c/idx.length*100) + '%"></i></div></div>'; }).join('');
-  $('outs').innerHTML = sessions.map((s,k) => { const st = state(k), a = dueNow.filter(x => x.s === k && x.id !== 'selfintro'); return '<button type="button" data-open="' + k + '" class="box out' + (prog.done[k]?' done':'') + '"><div class="top2"><span><i class="wdot w-' + s.w + '" style="width:8px;height:8px"></i> S' + (k+1) + ' · ' + esc(fmt(s.d)) + '</span><em>' + (prog.done[k] ? 'Complete ✓' : st==='open' ? 'Open' : 'Upcoming') + '</em></div><b>' + esc(s.t) + '</b>' + (a.length ? '<small class="out-a">' + esc(a[0].t.split(':')[0]) + (prog.tasks['sub_'+a[0].id] ? ' · submitted ✓' : '') + '</small>' : '') + '</button>'; }).join('');
+  $('outs').innerHTML = sessions.map((s,k) => { const st = state(k), a = dueNow.filter(x => x.s === k && x.id !== 'selfintro'); return '<button type="button" data-open="' + k + '" class="box out' + (prog.done[k]?' done':'') + '"><div class="top2"><span><i class="wdot w-' + s.w + '" style="width:8px;height:8px"></i> S' + (k+1) + ' · ' + esc(sdate(s)) + '</span><em>' + (prog.done[k] ? 'Complete ✓' : st==='open' ? 'Open' : 'Upcoming') + '</em></div><b>' + esc(s.t) + '</b>' + (a.length ? '<small class="out-a">' + esc(a[0].t.split(':')[0]) + (prog.tasks['sub_'+a[0].id] ? ' · submitted ✓' : '') + '</small>' : '') + '</button>'; }).join('');
 }
 
 
