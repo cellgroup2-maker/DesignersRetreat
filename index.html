@@ -1119,7 +1119,7 @@ body.locked .livebar{display:none}
 <!-- ADMIN -->
 <div id="v-admin" class="hidden">
   <div class="phead"><div class="wrap"><div><div class="eyebrow">ADMIN · UD IMPACT TEAM ONLY</div><h1>Student progress</h1><p>Everyone who has signed in to the hub, what they've finished and when they were last active.</p></div>
-    <div class="ad-actions"><button class="btn alt" type="button" id="adRefresh">↻ Refresh</button><button class="btn alt" type="button" id="adCopy">Copy emails</button><button class="btn" type="button" id="adCsv">Download CSV</button></div></div></div>
+    <div class="ad-actions"><button class="btn alt" type="button" id="adRefresh">↻ Refresh</button><button class="btn alt" type="button" id="adImp">Import records</button><input type="file" id="adFile" accept=".csv,text/csv" multiple hidden><button class="btn alt" type="button" id="adCopy">Copy emails</button><button class="btn" type="button" id="adCsv">Download CSV</button></div></div></div>
   <div class="wrap page">
     <div class="ad-stats" id="adStats"></div>
     <div class="ad-bar">
@@ -1176,6 +1176,7 @@ const CONFIG = {
     messagingSenderId: "452359169112",
     appId: "1:452359169112:web:96931f453b8f601893962d"
   },
+  records: 'designers_retreat_records',   // ticks added by UD IMPACT admins, one document per student email
   collection: 'designers_retreat',   // one document per student, id = Google user id
   // Admin accounts: can open the Admin tab and see every student's progress.
   // Keep this list the same as the admin list in firestore.rules.
@@ -1312,6 +1313,13 @@ async function pullRemote(){
   try { const s = await fdb.collection(CONFIG.collection).doc(user.uid).get(); const d = s.exists ? s.data() : null; return d ? {tasks:d.tasks||{}, done:d.done||{}, consent:d.consent||null} : blank(); }
   catch(e) { console.warn('Load failed', e); setSync('Could not load from your account', true); return blank(); }
 }
+// Ticks the team has confirmed (attendance, submissions, surveys). Added to the student's own ticks at sign-in.
+async function pullRecord(){
+  if (!user || !user.email) return blank();
+  try { const s = await fdb.collection(CONFIG.records).doc(user.email.toLowerCase()).get(); const d = s.exists ? s.data() : null; return d ? {tasks:d.tasks||{}, done:d.done||{}, consent:null} : blank(); }
+  catch(e) { console.warn('Records not loaded', e.code || e); return blank(); }
+}
+const tickCount = p => Object.values(p.tasks||{}).filter(Boolean).length + Object.values(p.done||{}).filter(Boolean).length;
 function initFirebase(){
   try {
     if (!window.firebase || !CONFIG.firebase) return false;
@@ -1322,10 +1330,10 @@ function initFirebase(){
       document.body.classList.remove('booting'); lgMsg('');
       if (u) {
         user = u; setSync('Loading your progress…'); renderAccount();
-        const guest = readLocal('dr_hub'), cached = readLocal(localKey()), remote = await pullRemote();
-        prog = merge(merge(remote, cached), guest); setupInit = false; if (document.body.classList.contains('locked')) cur = courseStart();
+        const guest = readLocal('dr_hub'), cached = readLocal(localKey()), [remote, rec] = await Promise.all([pullRemote(), pullRecord()]);
+        const own = merge(merge(remote, cached), guest); prog = merge(own, rec); const added = tickCount(prog) - tickCount(own); setupInit = false; if (document.body.classList.contains('locked')) cur = courseStart();
         writeLocal(localKey(), prog); writeLocal('dr_hub', blank());
-        renderAll(); await pushRemote();
+        renderAll(); await pushRemote(); if (added > 0) toast('We ticked ' + added + ' thing' + (added>1?'s':'') + ' you\u2019ve already done ✓');
       } else {
         user = null; prog = readLocal('dr_hub'); setSync(''); renderAll();
       }
@@ -1591,7 +1599,7 @@ function renderJourney(){
 }
 
 /* ===== admin dashboard ===== */
-let adRows = [], adLoaded = false;
+let adRows = [], adLoaded = false, adRecOk = true;
 const req = () => tasks.filter(t => t.due);
 const tsOf = d => d.lastActive && d.lastActive.toDate ? d.lastActive.toDate() : (d.updatedAt ? new Date(d.updatedAt) : null);
 const ago = t => { if (!t) return 'Never'; const m = (Date.now() - t.getTime())/6e4; if (m < 2) return 'Just now'; if (m < 60) return Math.round(m) + ' min ago'; if (m < 1440) return Math.round(m/60) + ' h ago'; return Math.round(m/1440) + ' days ago'; };
@@ -1600,8 +1608,10 @@ async function loadAdmin(){
   $('adMsg').classList.remove('err'); $('adMsg').textContent = 'Loading students…';
   try {
     const snap = await fdb.collection(CONFIG.collection).get();
+    let recs = {}; adRecOk = true;
+    try { (await fdb.collection(CONFIG.records).get()).docs.forEach(d => { recs[d.id] = d.data(); }); } catch(e) { adRecOk = false; console.warn('Records', e.code || e); }
     const adm = CONFIG.admins.map(x=>x.toLowerCase());
-    adRows = snap.docs.filter(d => !adm.includes(String(d.data().email||'').toLowerCase())).map(d => { const x = d.data(); x.tasks = x.tasks||{}; x.done = x.done||{}; x._t = tsOf(x);
+    adRows = snap.docs.filter(d => !adm.includes(String(d.data().email||'').toLowerCase())).map(d => { const x = d.data(), rc = recs[String(x.email||'').toLowerCase()] || {}; const m = merge({tasks:x.tasks||{},done:x.done||{},consent:x.consent||null}, {tasks:rc.tasks||{},done:rc.done||{},consent:null}); x.tasks = m.tasks; x.done = m.done; x._t = tsOf(x);
       x._req = req().filter(t => x.tasks[t.id]).length; x._chk = tasks.filter(t => x.tasks[t.id]).length; x._ses = sessions.filter((_,k) => x.done[k]).length; return x; });
     adLoaded = true; $('adMsg').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}) + ' · ' + adRows.length + ' students';
     renderAdmin();
@@ -1635,11 +1645,67 @@ function openStudent(k){
   $('pdlgIn').className = 'ad-detail';
   $('pdlgIn').innerHTML = '<button class="x" id="pdX" type="button" aria-label="Close">×</button><span class="eyebrow">STUDENT</span><h2 id="pdTitle">' + esc(x.name||'(no name)') + '</h2><p class="muted" style="font-size:14px">' + esc(x.email||'') + ' · last active ' + esc(ago(x._t)) + '</p>' +
     '<h3>Pre-programme checklist · ' + x._chk + ' / ' + tasks.length + '</h3><ul>' + tasks.map(t => '<li><i class="' + (x.tasks[t.id]?'y':'') + '">' + (x.tasks[t.id]?'✓':'') + '</i>' + esc(t.t) + (t.due ? ' <span class="pill todo" style="font-size:10px">Required</span>' : '') + '</li>').join('') + '</ul>' +
-    '<h3>Assignments marked submitted (self-reported)</h3><ul>' + dueNow.map(a => '<li><i class="' + (x.tasks['sub_'+a.id]?'y':'') + '">' + (x.tasks['sub_'+a.id]?'✓':'') + '</i>' + esc(a.t) + '</li>').join('') + '</ul>' +
+    '<h3>Assignments marked submitted</h3><ul>' + dueNow.map(a => '<li><i class="' + (x.tasks['sub_'+a.id]?'y':'') + '">' + (x.tasks['sub_'+a.id]?'✓':'') + '</i>' + esc(a.t) + '</li>').join('') + '</ul>' +
     '<h3>Consent</h3><p style="font-size:14.5px">' + (x.consent && x.consent.brief ? 'Agreed ' + esc(new Date(x.consent.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})) + ' · Photos and videos: ' + (x.consent.media?'yes':'no') + ' · Feature work: ' + (x.consent.feature?'yes':'no') : 'Not given yet') + '</p>' +
     '<h3>Sessions marked complete · ' + x._ses + ' / 12</h3><div class="ad-sess">' + sessions.map((s,i) => '<span class="' + (x.done[i]?'y':'') + '" title="' + esc(s.t) + '">S' + (i+1) + '</span>').join('') + '</div>' +
-    '<p class="muted" style="font-size:12.5px;margin-top:16px">Ticks are self-reported by the student. Check the forms and Slack submissions for the official record.</p>';
+    '<p class="muted" style="font-size:12.5px;margin-top:16px">Ticks come from the student or from imported records. Check the forms and Slack for the official record.</p>';
   $('pdlg').classList.remove('hidden'); $('pdX').focus(); $('pdX').onclick = closePerson;
+}
+/* Import records: reads CSV files in the browser and saves ticks by email. Accepts
+   1) the tick sheet (email, name, slack, pre, act, S1-S9, A1-A9, with 1 = done)
+   2) the pre-survey responses CSV   3) the ACT-PRENEUR responses CSV   4) the Slack member list CSV */
+function parseCsv(txt){
+  const out = []; let row = [], c = '', q = false; txt = txt.replace(/^\uFEFF/, '');
+  for (let i=0;i<txt.length;i++) { const ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i+1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { row.push(c); c = ''; } else if (ch === '\n') { row.push(c); out.push(row); row = []; c = ''; } else if (ch !== '\r') c += ch; }
+  if (c || row.length) { row.push(c); out.push(row); }
+  return out.filter(r => r.some(x => x.trim()));
+}
+const nm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+function readRecords(txt){
+  const rows = parseCsv(txt), h = (rows[0]||[]).map(x => x.trim()), low = h.map(x => x.toLowerCase());
+  const col = f => low.findIndex(f), em = Math.max(col(x => x === 'email'), -1) >= 0 ? col(x => x === 'email') : col(x => /e-?mail/.test(x)), na = col(x => /^(full |your |real)?\s*name|fullname/.test(x));
+  if (em < 0) return {kind:null};
+  const kind = low.includes('slack') && low.includes('s1') ? 'tick sheet' : low.some(x => x.startsWith('dogs')) ? 'ACT-PRENEUR responses' : low.includes('billing-active') || (low.includes('username') && low.includes('status')) ? 'Slack member list' : low.includes('timestamp') ? 'pre-survey responses' : null;
+  if (!kind) return {kind:null};
+  const sub = col(x => x === 'submitted at'), stat = col(x => x === 'status'), list = [];
+  rows.slice(1).forEach(r => {
+    const e = (r[em]||'').trim().toLowerCase(); if (!/^[^\s@\/]+@[^\s@\/]+$/.test(e)) return;
+    const o = {email:e, name:na < 0 ? '' : (r[na]||'').trim(), tasks:{}, done:{}};
+    if (kind === 'tick sheet') low.forEach((k,i) => { if ((r[i]||'').trim() !== '1') return; if (['slack','pre','act'].includes(k)) o.tasks[k] = true; const s = /^s([1-9])$/.exec(k), a = /^a([1-9])$/.exec(k); if (s) o.done[s[1]-1] = true; if (a) o.tasks['sub_a'+a[1]] = true; });
+    else if (kind === 'ACT-PRENEUR responses') { if (!(r[sub]||'').trim()) return; o.tasks.act = true; }
+    else if (kind === 'Slack member list') { if (/deactivated|bot/i.test(r[stat]||'')) return; o.tasks.slack = true; }
+    else o.tasks.pre = true;
+    if (tickCount(o)) list.push(o);
+  });
+  return {kind, list};
+}
+async function importFiles(files){
+  const all = {}, info = [];
+  for (const f of files) { const x = readRecords(await f.text()); if (!x.kind) { info.push([f.name, 'not recognised. It needs an email column.']); continue; }
+    info.push([f.name, x.kind + ', ' + x.list.length + ' students']);
+    x.list.forEach(o => { const p = all[o.email]; all[o.email] = p ? Object.assign(merge(p,o), {email:o.email, name:p.name||o.name}) : o; }); }
+  const list = Object.values(all), hub = adRows.map(x => String(x.email||'').toLowerCase()), hit = list.filter(o => hub.includes(o.email));
+  const pairs = adRows.filter(x => !all[String(x.email||'').toLowerCase()] && nm(x.name)).map(x => { const c = list.filter(o => nm(o.name) === nm(x.name) && !hub.includes(o.email)); return c.length === 1 ? [x, c[0]] : null; }).filter(Boolean);
+  const cnt = f => list.filter(f).length;
+  $('pdlgIn').className = 'ad-detail';
+  $('pdlgIn').innerHTML = '<button class="x" id="pdX" type="button" aria-label="Close">×</button><span class="eyebrow">IMPORT RECORDS</span><h2 id="pdTitle">' + (list.length ? 'Ticks for ' + list.length + ' students' : 'Nothing to import') + '</h2>' +
+    '<ul>' + info.map(x => '<li><b>' + esc(x[0]) + '</b>&nbsp;' + esc(x[1]) + '</li>').join('') + '</ul>' + (list.length ?
+    '<h3>What will be ticked</h3><p>Slack ' + cnt(o=>o.tasks.slack) + ' · Pre-survey ' + cnt(o=>o.tasks.pre) + ' · ACT-PRENEUR ' + cnt(o=>o.tasks.act) + ' · Sessions ' + list.reduce((n,o)=>n+Object.keys(o.done).length,0) + ' · Assignments ' + list.reduce((n,o)=>n+Object.keys(o.tasks).filter(k=>k.startsWith('sub_')).length,0) + '</p>' +
+    '<p class="muted" style="font-size:14px;margin-top:8px">' + hit.length + ' already have a hub account. The rest get their ticks when they first sign in with this email. Nothing already ticked is removed.</p>' +
+    (pairs.length ? '<h3>Same name, different email</h3><p class="muted" style="font-size:14px">Tick the ones you know are the same person.</p>' + pairs.map((p,i) => '<label class="ck" style="margin-top:8px"><input type="checkbox" data-pair="' + i + '"><span><b>' + esc(p[0].name) + '</b><br>Hub: ' + esc(p[0].email) + '<br>Record: ' + esc(p[1].email) + '</span></label>').join('') : '') +
+    '<p style="margin-top:18px"><button class="btn" type="button" id="impGo">Save ticks</button></p><p class="ad-msg" id="impMsg"></p>' : '');
+  $('pdlg').classList.remove('hidden'); $('pdX').onclick = closePerson; $('pdX').focus();
+  if (!list.length) return;
+  $('impGo').onclick = async () => {
+    $('impGo').disabled = true; $('impMsg').classList.remove('err'); $('impMsg').textContent = 'Saving…';
+    const out = list.slice(); document.querySelectorAll('[data-pair]').forEach(b => { if (b.checked) { const p = pairs[+b.dataset.pair]; out.push(Object.assign({}, p[1], {email:p[0].email.toLowerCase()})); } });
+    try {
+      for (let i=0;i<out.length;i+=400) { const b = fdb.batch(); out.slice(i,i+400).forEach(o => b.set(fdb.collection(CONFIG.records).doc(o.email), {tasks:o.tasks, done:o.done, updatedAt:new Date().toISOString(), updatedBy:user.email}, {merge:true})); await b.commit(); }
+      closePerson(); toast('Ticks saved for ' + out.length + ' students ✓'); await loadAdmin();
+    } catch(e) { console.warn(e); $('impGo').disabled = false; $('impMsg').classList.add('err'); $('impMsg').textContent = e.code === 'permission-denied' ? 'Not allowed yet. Publish the new firestore.rules in the Firebase console, then try again.' : 'Could not save. Check your internet and try again.'; }
+  };
 }
 function adCsv(){
   const rows = [['Name','Email',...tasks.map(t=>t.t),'Consent: photos and videos','Consent: feature work','Consent given at','Checklist done','Required done','Sessions done',...sessions.map((_,i)=>'S'+(i+1)),...dueNow.map(a=>a.t.split(':')[0]+' submitted'),'Last active']];
@@ -1714,6 +1780,8 @@ document.addEventListener('click', e => { const oa = e.target.closest('[data-oa]
   const j = e.target.closest('[data-jumpto]'); if (j) { e.preventDefault(); const t = $(j.dataset.jumpto); if (t && t.id === 'setup') t.open = true; if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); } });
 $('lgGuest').addEventListener('click', () => { guest = true; try { sessionStorage.setItem('dr_guest','1'); } catch(e) {} gate(); show('start'); });
 $('adRefresh').addEventListener('click', loadAdmin);
+$('adImp').addEventListener('click', () => $('adFile').click());
+$('adFile').addEventListener('change', async e => { const f = [...e.target.files]; e.target.value = ''; if (!f.length) return; if (!adLoaded) await loadAdmin(); importFiles(f); });
 $('adCsv').addEventListener('click', adCsv);
 $('adCopy').addEventListener('click', async () => { const em = adFiltered().map(x => x.email).filter(Boolean); if (!em.length) { toast('No emails in this list', true); return; } try { await navigator.clipboard.writeText(em.join(', ')); toast(em.length + ' email' + (em.length>1?'s':'') + ' copied. Paste them in BCC.'); } catch(e) { prompt('Copy these emails', em.join(', ')); } });
 ['adQ','adF','adS'].forEach(id => $(id).addEventListener('input', renderAdmin));
