@@ -46,3 +46,9 @@ One-time setup in the Firebase console (project `udlms-d1426`):
 ## Publishing on GitHub Pages
 
 Settings → Pages → Deploy from a branch → `main` / root. The site will be at `https://cellgroup2-maker.github.io/DesignersRetreat/`.
+
+## Post-test and "mark as done"
+
+- The post-test link is `CONFIG.links.postTest`. It shows on Start here and at the end of Week 3 in My journey until the student marks it done. To tick it from the form instead, export the responses as CSV, keep the word "Post" in the file name, and use Admin > Import records.
+- Marking a session done asks for one line in the student's own words (saved as `learn` in their progress document). Sessions ticked as live by the team skip this. Admin shows the lines per student, has a filter for ticks without a line, and adds them to the CSV.
+- Ticking an assignment as submitted does not tick the session.

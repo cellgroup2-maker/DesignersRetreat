@@ -919,6 +919,21 @@ button.rw:hover,a.rw:hover{background:#fff;color:var(--navy)}button.rw:hover spa
   .cm-dlg .ph{min-height:0;flex-direction:row;align-items:flex-end;padding:20px}.cm-dlg .ph b{font-size:84px}}
 @media(prefers-reduced-motion:reduce){.mo{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+/* post-test card and the one-line box */
+.pt{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;background:#fff;color:var(--ink);padding:16px 20px}
+.pt-t{flex:1 1 300px}.pt-t b{display:block;font-family:var(--display);font-size:19px;line-height:1.25}.pt-t small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.pt-b{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wk-lo .pt{border-radius:4px;box-shadow:0 0 0 4px #fff;margin-bottom:20px}
+.pw .pt{border:2px solid var(--ink);border-radius:16px;grid-column:2}@media(max-width:1000px){.pw .pt{grid-column:1}}.pw .pt.on{border:1.5px solid var(--hair);background:var(--keysoft)}
+.pt.on .pt-t b{font-size:16px;color:var(--key)}
+.qk.on{cursor:pointer}.qk u{margin-left:8px;font-weight:700;color:#8A5600;text-underline-offset:3px}
+.ln{max-width:560px}.ln .ln-s{font-weight:700;font-size:14px;color:var(--muted);padding-right:44px}.ln h2{margin:6px 0 8px}.ln .ln-p{font-size:15px;color:var(--muted)}
+.ln textarea{width:100%;margin-top:14px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;font:16px/1.5 var(--body);color:var(--ink);resize:vertical;min-height:92px}
+.ln textarea::placeholder{color:#5b6f7c}.ln .ln-h{font-size:14px;font-weight:600;color:var(--muted);margin-top:6px;min-height:1.5em}
+.ln-b{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:12px}.ln-b .btn[disabled]{opacity:.5;cursor:not-allowed}
+.nl,.ad-num small b.nl{color:#8A5600;font-weight:700;font-size:inherit;font-family:inherit}.ad-ln li{align-items:flex-start}.ad-ln li b{flex:none;min-width:30px}.ad-ln small{color:var(--muted);white-space:nowrap}
+.ad-stats{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.ad-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pt-b,.pt-b .btn,.pt-b .mark,.ln-b .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body class="locked booting">
@@ -999,6 +1014,7 @@ button.rw:hover,a.rw:hover{background:#fff;color:var(--navy)}button.rw:hover spa
 </div>
 <div class="elev-w" id="scene"><div id="sceneIn" aria-hidden="true"></div><button class="mo" id="motion" type="button"></button></div>
 <div class="wrap wk-lo">
+  <div id="postBar"></div>
   <div class="wk-grid">
     <div class="wk-card" id="wkNext"></div>
     <div class="wk-card" id="wkCont"></div>
@@ -1169,7 +1185,7 @@ button.rw:hover,a.rw:hover{background:#fff;color:var(--navy)}button.rw:hover spa
     <div class="ad-stats" id="adStats"></div>
     <div class="ad-bar">
       <label class="ad-search"><span class="sr">Search</span><input id="adQ" type="search" placeholder="Search name or email" autocomplete="off"></label>
-      <select id="adF" aria-label="Filter"><option value="all">Everyone</option><option value="todo">Required steps not done</option><option value="done">Required steps done</option><option value="behind">Who's behind (steps or sessions)</option><option value="idle">Not active in 3 days</option></select>
+      <select id="adF" aria-label="Filter"><option value="all">Everyone</option><option value="todo">Required steps not done</option><option value="done">Required steps done</option><option value="behind">Who's behind (steps or sessions)</option><option value="nopost">Post-test not done</option><option value="noline">Session ticked, no line written</option><option value="idle">Not active in 3 days</option></select>
       <select id="adS" aria-label="Sort"><option value="active">Last active</option><option value="name">Name A–Z</option><option value="low">Least progress first</option><option value="high">Most progress first</option></select>
     </div>
     <p class="ad-msg" id="adMsg"></p>
@@ -1193,7 +1209,7 @@ button.rw:hover,a.rw:hover{background:#fff;color:var(--navy)}button.rw:hover spa
 /* ===== SETTINGS: fill links when ready ===== */
 const CONFIG = {
   programmeName: 'The Designers Retreat',
-  links: { consent:'', preSurvey:'https://docs.google.com/forms/d/e/1FAIpQLSd0zh3doK4LNZFE8GfPYB0nOHb9a40G8Iw3LCRGaV3Y8Wn0TA/viewform', actpreneur:'https://campus.act-preneur.ai/check/r5fyhs7qaauq', videoFolder:'', slack:'https://join.slack.com/t/designersretreat/shared_invite/zt-4ikz6r8cl-AVwLE0KMy8pEIQXsaBEMGg', designTwister:'', warmups:'', journal:'',
+  links: { postTest:'https://docs.google.com/forms/d/e/1FAIpQLSea95R0Cgm6UXueD8U4C2k-ufjOLBWKZhzCQsqM3GurLpSeLw/viewform', consent:'', preSurvey:'https://docs.google.com/forms/d/e/1FAIpQLSd0zh3doK4LNZFE8GfPYB0nOHb9a40G8Iw3LCRGaV3Y8Wn0TA/viewform', actpreneur:'https://campus.act-preneur.ai/check/r5fyhs7qaauq', videoFolder:'', slack:'https://join.slack.com/t/designersretreat/shared_invite/zt-4ikz6r8cl-AVwLE0KMy8pEIQXsaBEMGg', designTwister:'', warmups:'', journal:'',
     // Participant Drive folder: set it to 'Anyone with the link · Viewer' or these won't open for students
     files:'https://drive.google.com/drive/folders/1DnS5rpV3EL4feYNFz5oRcAFnrcAvVpCZ',
     lectures:'https://drive.google.com/drive/folders/1sJb2RsgwBQTqraTjx-DT_cGaRb7UZM4a',
@@ -1254,6 +1270,8 @@ const tasks = [
   {id:'act',t:'ACT-PRENEUR diagnosis',p:'10 to 15 minutes. It shows how you grow.',link:'actpreneur',cta:'Take diagnosis',due:1},
   {id:'ready',t:'Check your setup',p:'Laptop and stable internet for live classes.'}
 ];
+// The post-test is not part of the setup steps: it gets its own card on Start here and at the end of Week 3 in My journey.
+const post = {id:'post',t:'Take the post-test',p:'7 questions, about 5 minutes. Not graded. Use the name and email you registered with.',link:'postTest',cta:'Open the post-test'};
 const themes = [
   ['A space I\'d fix','Film a space you use every day: a college office, canteen, bank or clinic.'],
   ['Ask AI, then challenge it','Ask a free AI tool a design question and screen-record its answer.'],
@@ -1329,14 +1347,15 @@ const sel = [['Week 1: brief and research','Individual',15],['Week 2: concepts a
 /* ===== state ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank = () => ({tasks:{},done:{},consent:null});
+// learn = the one line a student writes when marking a session done: {sessionIndex:{t:text, at:ISO time}}
+const blank = () => ({tasks:{},done:{},learn:{},consent:null});
 const readLocal = k => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? Object.assign(blank(), v) : blank(); } catch(e) { return blank(); } };
 const writeLocal = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
 let user = null, fdb = null, fauth = null, syncState = '', syncTimer = null, userSave = false, toastT = null;
 function toast(t, err){ const el = $('toast'); el.textContent = t; el.classList.toggle('err', !!err); el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
 const localKey = () => user ? 'dr_hub_' + user.uid : 'dr_hub';
 let prog = readLocal('dr_hub');
-const merge = (a,b) => { const m = blank(); const ca = a.consent, cb = b.consent; m.consent = ca && cb ? ((ca.at||'') >= (cb.at||'') ? ca : cb) : (ca || cb || null); for (const k of ['tasks','done']) { const ks = new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]); ks.forEach(x => { if ((a[k]||{})[x] || (b[k]||{})[x]) m[k][x] = true; }); } return m; };
+const merge = (a,b) => { const m = blank(); const ca = a.consent, cb = b.consent; m.consent = ca && cb ? ((ca.at||'') >= (cb.at||'') ? ca : cb) : (ca || cb || null); for (const k of ['tasks','done']) { const ks = new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]); ks.forEach(x => { if ((a[k]||{})[x] || (b[k]||{})[x]) m[k][x] = true; }); } for (const o of [a.learn||{}, b.learn||{}]) for (const x of Object.keys(o)) if (o[x] && o[x].t && (!m.learn[x] || (o[x].at||'') > (m.learn[x].at||''))) m.learn[x] = o[x]; return m; };
 function save(){ writeLocal(localKey(), prog); userSave = true; if (!user) toast('Saved on this device'); if (user && fdb) { clearTimeout(syncTimer); setSync('Saving…'); syncTimer = setTimeout(pushRemote, 600); } }
 function setSync(s, err){ syncState = s; const el = $('syncTxt'); if (el) { el.textContent = s; el.classList.toggle('err', !!err); } }
 async function pushRemote(){
@@ -1345,7 +1364,7 @@ async function pushRemote(){
   try {
     await fdb.collection(CONFIG.collection).doc(user.uid).set({
       uid:user.uid, name:user.displayName||'', email:user.email||'', photoURL:user.photoURL||'',
-      programme:'designers-retreat-2026', tasks:prog.tasks, done:prog.done, consent:prog.consent||null,
+      programme:'designers-retreat-2026', tasks:prog.tasks, done:prog.done, learn:prog.learn||{}, consent:prog.consent||null,
       checklistDone:tDone, checklistTotal:tasks.length, sessionsDone:sDone, progressPercent:Math.round(sDone/12*100),
       updatedAt:new Date().toISOString(), lastActive:firebase.firestore.FieldValue.serverTimestamp()
     }, {merge:true});
@@ -1353,7 +1372,7 @@ async function pushRemote(){
   } catch(e) { console.warn('Sync failed', e); setSync('Saved on this device only (sync failed)', true); if (userSave) toast('Saved on this device only. Check your internet.', true); userSave = false; }
 }
 async function pullRemote(){
-  try { const s = await fdb.collection(CONFIG.collection).doc(user.uid).get(); const d = s.exists ? s.data() : null; return d ? {tasks:d.tasks||{}, done:d.done||{}, consent:d.consent||null} : blank(); }
+  try { const s = await fdb.collection(CONFIG.collection).doc(user.uid).get(); const d = s.exists ? s.data() : null; return d ? {tasks:d.tasks||{}, done:d.done||{}, learn:d.learn||{}, consent:d.consent||null} : blank(); }
   catch(e) { console.warn('Load failed', e); setSync('Could not load from your account', true); return blank(); }
 }
 // Ticks the team has confirmed (attendance, submissions, surveys). Added to the student's own ticks at sign-in.
@@ -1361,6 +1380,7 @@ async function pullRemote(){
 let live = null;
 const how = (k, lv) => !lv ? '' : lv[k] ? 'L' : 'R';
 const howTxt = (k, lv) => ({L:'<i class="lr l">L</i>Live class', R:'<i class="lr r">R</i>' + (sessions[k].rec || sessions[k].recSoon ? 'Recording' : 'Slides')})[how(k, lv)] || '✓ Done';
+const noLine = (i, done, lrn, lv) => !!done[i] && how(i, lv) !== 'L' && !((lrn||{})[i] && lrn[i].t);
 async function pullRecord(){
   live = null; if (!user || !user.email) return blank();
   try { const s = await fdb.collection(CONFIG.records).doc(user.email.toLowerCase()).get(); const d = s.exists ? s.data() : null; if (d && d.live) live = d.live; return d ? {tasks:d.tasks||{}, done:d.done||{}, consent:null} : blank(); }
@@ -1465,11 +1485,16 @@ const seenKey = 'dr_seen';
 let seen = false; try { seen = localStorage.getItem(seenKey) === '1'; } catch(e) {}
 let setupInit = false;
 const whenTxt = t => { const d = new Date(t), today = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}), day = d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}), tm = d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).toUpperCase().replace(':00',''); const tmr = new Date(Date.now()+864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); return (day===today ? 'Today' : day===tmr ? 'Tomorrow' : d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'})) + ', ' + tm; };
+let postNudge = false;
+const postOn = () => !!prog.tasks.post;
+const postHtml = () => postOn() ? '<div class="pt on"><span class="pt-t"><b>✓ Post-test done</b><small>Thank you for taking it.</small></span><button type="button" class="linkbtn" data-post="undo">Undo</button></div>' :
+  '<div class="pt"><span class="pt-t"><b>' + post.t + '</b><small>' + post.p + '</small></span><span class="pt-b"><a class="btn" data-post="go" href="' + esc(url(post)) + '" target="_blank" rel="noopener">' + post.cta + ' ↗</a><button type="button" class="mark' + (postNudge ? ' nudge' : '') + '" data-post="done"><i class="cb" aria-hidden="true"></i>' + (postNudge ? 'Sent it? Mark as done' : 'Mark as done') + '</button></span></div>';
 function nextAct(){
   const miss = tasks.filter(t => t.due && !prog.tasks[t.id]), oa = openAsg()[0], o = toDo()[0], n = nextIdx();
   if (miss.length) return {t: miss.length + ' setup step' + (miss.length>1?'s':'') + ' left', p: miss.map(t => t.t).join(', ') + '. A few minutes each.', b:'Finish setup →', attr:'data-goto="start" data-jumpto="setup"'};
   if (oa) return {t: oa.t, p:'Due ' + whenTxt(IST(oa.due).getTime()) + '.', b:'Open assignment →', attr:'data-goto="course" data-oa="' + oa.s + '"'};
   if (o !== undefined) return {t:'S' + (o+1) + ' · ' + sessions[o].t, p: sessions[o].rec ? 'Watch the recording or read the 5 key points.' : 'Read the 5 key points, then see the slides.', b:'Open S' + (o+1) + ' →', attr:'data-open="' + o + '"', k:o};
+  if (!postOn()) return {t:post.t, p:post.p, b:post.cta + ' ↗', attr:'data-post="open"', post:1};
   if (n < 0) return {t:'All 12 sessions done', p:'See you at Demo Day.', b:'See my journey →', attr:'data-goto="journey"', calm:1};
   return {t:'You\u2019re all caught up ✓', p: sessions[n].tbd ? 'Next sessions are in January. Dates will be on Slack.' : 'Next class: ' + whenTxt(IST(sessions[n].d+'T19:30:00').getTime()) + '.', b:'See my journey →', attr:'data-goto="journey"', calm:1};
 }
@@ -1563,6 +1588,7 @@ function renderWeek(){
   const a = nextAct();
   const c = '<small>DO THIS NEXT</small><b class="wk-b">' + esc(a.t) + '</b><p>' + esc(a.p) + '</p><div class="wk-act"><button class="btn' + (a.calm ? ' ghost' : '') + '" type="button" ' + a.attr + '>' + esc(a.b) + '</button></div>';
   $('wkCont').innerHTML = c;
+  $('postBar').innerHTML = a.post || postOn() ? '' : postHtml();
 }
 function renderSetup(){
   const reqT = tasks.filter(t => t.due), rd = reqT.filter(t => prog.tasks[t.id]).length, miss = reqT.length - rd, past = Date.now() > IST('2026-12-01T23:59:00').getTime();
@@ -1646,14 +1672,38 @@ function renderPlayer(){
     '<div class="stage w-' + s.w + '"><div class="tag"><div class="no">S' + String(cur+1).padStart(2,'0') + '</div><h2>' + esc(s.dt || 'Lecture deck') + '</h2>' +
       (st==='lock' ? '<span class="lockmsg">🔒 Opens ' + (s.tbd ? 'after the class' : esc(whenTxt(IST(s.d+'T21:00:00').getTime()))) + (s.tbd || /^(Today|Tomorrow)/.test(whenTxt(IST(s.d+'T21:00:00').getTime())) ? '' : ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')') + '</span><br><span class="when">' + (Date.now() >= IST(s.d+'T19:30:00').getTime() ? '<b class="live-now">● Live now</b> · ends 9 PM' : (s.tbd ? 'In January. Dates will be on Slack.' : 'Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime())))) + '</span>' + (cur===nextIdx() && !s.tbd && CONFIG.links.meet ? '<br><a class="btn" style="margin-top:12px" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">Join on Google Meet ↗</a>' : '') : '<p>' + (st==='done'?'You marked this session complete.':'Open now. Go through the deck' + (s.rec ? ' or watch the recording' : '') + ', then mark it complete.') + '</p><div class="stage-act"><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>' + (s.rec ? '<a class="btn alt" href="https://drive.google.com/file/d/' + s.rec + '/view" target="_blank" rel="noopener">▶ Watch recording</a>' : '') + '</div>') + '</div></div>' +
     '<div class="ctrls"><div><button class="btn alt" id="pPrev" type="button"' + (cur===0?' disabled':'') + '>← Previous</button><button class="btn alt" id="pNext" type="button"' + (cur===11?' disabled':'') + '>Next →</button></div>' +
-      '<button class="btn" id="pDone" type="button"' + (st==='lock'?' disabled title="Available after the session"':'') + '>' + (prog.done[cur] ? 'Done ✓' : 'Mark as done') + '</button></div>' +
+      '<button class="btn" id="pDone" type="button"' + (st==='lock'?' disabled title="Available after the session"':'') + '>' + (prog.done[cur] ? 'Done ✓' + (how(cur, live) === 'L' ? ' Live class' : how(cur, live) === 'R' && noLine(cur, prog.done, prog.learn, live) ? ' · Add your line' : '') : 'Mark as done') + '</button></div>' +
     asgHtml(cur) + refHtml(cur) + (st !== 'lock' ? '' :
     '<div class="linfo one"><div><h3>What we\u2019ll do</h3><p>' + esc(s.h) + '</p></div></div>');
   if (st !== 'lock') { const sg = $('player').querySelector('.stage'); if (sg) { sg.outerHTML = mediaHtml(s); wireMedia(s); } }
   $('pPrev').onclick = () => go(cur-1); $('pNext').onclick = () => go(cur+1);
-  $('pDone').onclick = () => { const k = cur, now = !prog.done[k]; prog.done[k] = now; save();
-    if (now) { toast('Session ' + (k+1) + ' done ✓' + (doneN()===12 ? ' All 12 complete!' : '')); if (k < 11 && state(k+1) !== 'lock') { cur = k+1; window.scrollTo({top:0}); } }
-    renderAll(); };
+  $('pDone').onclick = () => openLine(cur, true);
+}
+/* Marking a session done: one line in the student's own words, so the team can see the recording was really watched */
+const LINE_MIN = 5, lineDraft = {};
+const words = t => (t.match(/[\p{L}\p{N}\u2019'-]+/gu) || []).length;
+function openLine(k, fromCourse){
+  const on = !!prog.done[k];
+  if (on && how(k, live) === 'L') { toast('You were in the live class. Already counted ✓'); return; }
+  const had = (prog.learn[k]||{}).t || '', here = fromCourse && cur === k, back = document.activeElement;
+  $('pdlgIn').className = 'ad-detail ln';
+  $('pdlgIn').innerHTML = '<button class="x" id="pdX" type="button" aria-label="Close">×</button><p class="ln-s">Session ' + (k+1) + ' · ' + esc(sessions[k].t) + '</p><h2 id="pdTitle">What\u2019s one thing you took from it?</h2>' +
+    '<p class="ln-p">One line in your own words is enough. Your team reads it, so we know you\u2019ve seen the session.</p>' +
+    '<textarea id="lnT" rows="3" maxlength="300" aria-labelledby="pdTitle" aria-describedby="lnH" placeholder="Write it here">' + esc(lineDraft[k] || had) + '</textarea><p class="ln-h" id="lnH" aria-live="polite"></p>' +
+    '<div class="ln-b"><button class="btn" type="button" id="lnOk">' + (on ? 'Save' : 'Mark as done') + '</button>' + (on ? '<button class="linkbtn" type="button" id="lnUn">Mark as not done</button>' : here ? '' : '<button class="linkbtn" type="button" id="lnGo">Open the session first</button>') + '</div>';
+  $('pdlg').classList.remove('hidden');
+  const T = $('lnT'), flat = t => String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(), same = t => sessions.findIndex((_,j) => j !== k && flat(t) && flat((prog.learn[j]||{}).t) === flat(t));
+  const check = () => { const t = T.value.trim(), n = words(t), d = same(t); lineDraft[k] = T.value; $('lnOk').disabled = n < LINE_MIN || d >= 0;
+    $('lnH').textContent = d >= 0 ? 'You wrote this for Session ' + (d+1) + '. Write a new line for this one.' : n >= LINE_MIN ? 'Looks good.' : n ? (LINE_MIN-n) + ' more word' + (LINE_MIN-n > 1 ? 's' : '') + ' to go.' : 'At least ' + LINE_MIN + ' words.'; };
+  const close = () => { closePerson(); if (back && back.isConnected) back.focus({preventScroll:true}); else { const f = document.querySelector('.ps [data-q="' + k + '"]'); if (f) f.focus({preventScroll:true}); } };
+  T.oninput = check; check(); T.focus(); T.setSelectionRange(T.value.length, T.value.length);
+  $('pdX').onclick = close;
+  if ($('lnGo')) $('lnGo').onclick = () => { closePerson(); courseJump = true; show('course'); go(k); };
+  if ($('lnUn')) $('lnUn').onclick = () => { prog.done[k] = false; save(); toast('Session ' + (k+1) + ' is back on your list'); renderAll(); close(); };
+  $('lnOk').onclick = () => { prog.done[k] = true; prog.learn[k] = {t:T.value.trim(), at:new Date().toISOString()}; delete lineDraft[k]; save();
+    toast('Session ' + (k+1) + ' done ✓' + (doneN()===12 ? ' All 12 complete!' : ''));
+    if (here && !on && k < 11 && state(k+1) !== 'lock') { cur = k+1; window.scrollTo({top:0}); }
+    renderAll(); close(); };
 }
 const FINAL_DUE = '2026-12-28T23:59:00';
 const finalOpen = () => Date.now() < IST(FINAL_DUE).getTime();
@@ -1704,8 +1754,8 @@ function refHtml(k){
 function go(i){ if (i<0||i>11) return; cur = i; renderSide(); renderPlayer(); $('side').classList.remove('open'); window.scrollTo({top:0}); }
 
 /* ===== journey ===== */
-// one-tap done on a session card; tap again to undo
-const quick = k => { const on = !!prog.done[k]; return '<button type="button" class="qk' + (on ? ' on' : '') + '" data-q="' + k + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Done, tap to undo' : 'Mark as done') + ': Session ' + (k+1) + '">' + (on ? howTxt(k, live) : '<i class="cb" aria-hidden="true"></i>Mark as done') + '</button>'; };
+// done button on a session card: opens the one-line box (live classes are ticked by the team, so they skip it)
+const quick = k => { const on = !!prog.done[k]; return '<button type="button" class="qk' + (on ? ' on' : '') + '" data-q="' + k + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Done, tap to see or change your line' : 'Mark as done') + ': Session ' + (k+1) + '">' + (on ? howTxt(k, live) + (how(k, live) === 'R' && noLine(k, prog.done, prog.learn, live) ? '<u>add your line</u>' : '') : '<i class="cb" aria-hidden="true"></i>Mark as done') + '</button>'; };
 function renderJourney(){
   const d = doneN(), held = sessions.filter(ended).length, fn = user && user.displayName ? user.displayName.split(' ')[0] : '';
   $('jTitle').textContent = (fn ? fn + ', your' : 'Your') + ' journey so far';
@@ -1717,12 +1767,13 @@ function renderJourney(){
     const idx = sessions.map((_,k)=>k).filter(k => sessions[k].w === w.n), c = idx.filter(k => prog.done[k]).length, full = c === idx.length;
     return '<section class="pw w-' + w.n + (full ? ' full' : '') + '"><div class="pw-h"><i>' + (full ? '✓' : w.n) + '</i><div><h3>' + esc(w.th) + '</h3><small>Week ' + w.n + (full ? ' complete' : w.n === 4 ? ' · top 10 to 12' : ' · ' + c + ' of ' + idx.length) + '</small></div></div><div class="pw-l">' +
       idx.map(k => { const s = sessions[k], st = state(k), as = dueNow.find(x => x.s === k && x.id !== 'selfintro'), sub = as && prog.tasks['sub_'+as.id];
-        return '<div class="ps ' + st + '"><button type="button" class="ps-o" data-open="' + k + '">' + cover(k) + '<span class="ps-b"><small>S' + (k+1) + ' · ' + (s.tbd ? 'Date TBC' : esc(short(s.d))) + '</small><b>' + esc(s.t) + '</b></span></button><span class="ps-t">' + (st==='lock' ? '<em>Locked</em>' : st==='done' && how(k, live)==='L' ? '<em class="done">' + howTxt(k, live) + '</em>' : quick(k)) + (sub ? '<em class="done">✓ Assignment ' + as.id.slice(1) + '</em>' : '') + '</span></div>'; }).join('') + '</div></section>'; }).join('');
+        return '<div class="ps ' + st + '"><button type="button" class="ps-o" data-open="' + k + '">' + cover(k) + '<span class="ps-b"><small>S' + (k+1) + ' · ' + (s.tbd ? 'Date TBC' : esc(short(s.d))) + '</small><b>' + esc(s.t) + '</b></span></button><span class="ps-t">' + (st==='lock' ? '<em>Locked</em>' : st==='done' && how(k, live)==='L' ? '<em class="done">' + howTxt(k, live) + '</em>' : quick(k)) + (sub ? '<em class="done">✓ Assignment ' + as.id.slice(1) + '</em>' : '') + '</span></div>'; }).join('') + '</div>' + (w.n === 3 ? postHtml() : '') + '</section>'; }).join('');
 }
 
 /* ===== admin dashboard ===== */
 let adRows = [], adLoaded = false, adRecOk = true;
 const req = () => tasks.filter(t => t.due);
+const gaps = x => sessions.map((_,i) => i).filter(i => noLine(i, x.done, x.learn, x._live));
 const tsOf = d => d.lastActive && d.lastActive.toDate ? d.lastActive.toDate() : (d.updatedAt ? new Date(d.updatedAt) : null);
 const ago = t => { if (!t) return 'Never'; const m = (Date.now() - t.getTime())/6e4; if (m < 2) return 'Just now'; if (m < 60) return Math.round(m) + ' min ago'; if (m < 1440) return Math.round(m/60) + ' h ago'; return Math.round(m/1440) + ' days ago'; };
 async function loadAdmin(){
@@ -1744,6 +1795,7 @@ function adFiltered(){
   let r = adRows.filter(x => !q || (x.name||'').toLowerCase().includes(q) || (x.email||'').toLowerCase().includes(q));
   if (f === 'todo') r = r.filter(x => x._req < R); if (f === 'done') r = r.filter(x => x._req === R);
   if (f === 'idle') r = r.filter(x => !x._t || Date.now() - x._t.getTime() > 3*864e5);
+  if (f === 'nopost') r = r.filter(x => !x.tasks.post); if (f === 'noline') r = r.filter(x => gaps(x).length);
   if (f === 'behind') { const held = sessions.filter(ended).length; r = r.filter(x => x._req < R || x._ses < held - 1); }
   const score = x => x._chk + x._ses*2;
   r.sort(s === 'name' ? (a,b) => (a.name||'').localeCompare(b.name||'') : s === 'low' ? (a,b) => score(a)-score(b) : s === 'high' ? (a,b) => score(b)-score(a) : (a,b) => (b._t||0)-(a._t||0));
@@ -1752,30 +1804,32 @@ function adFiltered(){
 function renderAdmin(){
   if (!adLoaded) return;
   const R = req().length, n = adRows.length, allReq = adRows.filter(x => x._req === R).length, act = adRows.filter(x => x._t && Date.now() - x._t.getTime() < 864e5).length, avg = n ? (adRows.reduce((a,x)=>a+x._ses,0)/n).toFixed(1) : '0';
-  $('adStats').innerHTML = [['SIGNED IN', n, 'students with an account'],['REQUIRED STEPS DONE', allReq, 'of ' + n + ' finished all ' + R],['ACTIVE TODAY', act, 'in the last 24 hours'],['AVG SESSIONS', avg, 'of 12 marked complete']].map(s => '<div class="ad-stat"><small>' + s[0] + '</small><b>' + s[1] + '</b><span>' + s[2] + '</span></div>').join('');
+  $('adStats').innerHTML = [['SIGNED IN', n, 'students with an account'],['REQUIRED STEPS DONE', allReq, 'of ' + n + ' finished all ' + R],['ACTIVE TODAY', act, 'in the last 24 hours'],['AVG SESSIONS', avg, 'of 12 marked complete'],['POST-TEST DONE', adRows.filter(x => x.tasks.post).length, 'of ' + n + ' ticked it']].map(s => '<div class="ad-stat"><small>' + s[0] + '</small><b>' + s[1] + '</b><span>' + s[2] + '</span></div>').join('');
   const r = adFiltered();
   const head = '<div class="ad-row head"><span>Student</span><span>Required steps</span><span>Checklist</span><span>Sessions</span><span>Last active</span></div>';
   $('adTable').innerHTML = head + (r.length ? r.map(x => { const k = adRows.indexOf(x), idle = !x._t || Date.now() - x._t.getTime() > 3*864e5;
     return '<button class="ad-row" type="button" data-k="' + k + '"><span class="ad-who">' + (x.photoURL ? '<img src="' + esc(x.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ini">' + esc(initials(x.name||x.email||'?')) + '</span>') + '<span><b>' + esc(x.name||'(no name)') + '</b><small>' + esc(x.email||'') + '</small></span></span>' +
       '<span class="ad-dots">' + req().map((t,j) => '<i class="' + (x.tasks[t.id]?'y':'') + '" title="' + esc(t.t) + '">' + (x.tasks[t.id]?'✓':(j+1)) + '</i>').join('') + '</span>' +
       '<span class="ad-num"><b>' + x._chk + '</b><small> / ' + tasks.length + '</small><div class="ad-bar2"><i style="width:' + (x._chk/tasks.length*100) + '%"></i></div></span>' +
-      '<span class="ad-num"><b>' + x._ses + '</b><small> / 12' + (x._live ? ' · ' + sessions.filter((_,i)=>x.done[i]&&x._live[i]).length + ' L, ' + sessions.filter((_,i)=>x.done[i]&&!x._live[i]).length + ' R' : '') + '</small><div class="ad-bar2"><i style="width:' + (x._ses/12*100) + '%"></i></div></span>' +
+      '<span class="ad-num"><b>' + x._ses + '</b><small> / 12' + (x._live ? ' · ' + sessions.filter((_,i)=>x.done[i]&&x._live[i]).length + ' L, ' + sessions.filter((_,i)=>x.done[i]&&!x._live[i]).length + ' R' : '') + (gaps(x).length ? ' · <b class="nl">' + gaps(x).length + ' no line</b>' : '') + '</small><div class="ad-bar2"><i style="width:' + (x._ses/12*100) + '%"></i></div></span>' +
       '<span class="ad-when">' + esc(ago(x._t)) + '<br><span class="pill ' + (x._req===R?'ok':idle?'idle':'todo') + '">' + (x._req===R?'Ready':idle?'Inactive':'Steps pending') + '</span></span></button>'; }).join('') : '<div class="ad-empty">' + (n ? 'No students match this filter.' : 'No students have signed in yet. Share the hub link and they will appear here.') + '</div>');
 }
 function openStudent(k){
   const x = adRows[k];
   $('pdlgIn').className = 'ad-detail';
   $('pdlgIn').innerHTML = '<button class="x" id="pdX" type="button" aria-label="Close">×</button><span class="eyebrow">STUDENT</span><h2 id="pdTitle">' + esc(x.name||'(no name)') + '</h2><p class="muted" style="font-size:14px">' + esc(x.email||'') + ' · last active ' + esc(ago(x._t)) + '</p>' +
-    '<h3>Pre-programme checklist · ' + x._chk + ' / ' + tasks.length + '</h3><ul>' + tasks.map(t => '<li><i class="' + (x.tasks[t.id]?'y':'') + '">' + (x.tasks[t.id]?'✓':'') + '</i>' + esc(t.t) + (t.due ? ' <span class="pill todo" style="font-size:10px">Required</span>' : '') + '</li>').join('') + '</ul>' +
+    '<h3>Pre-programme checklist · ' + x._chk + ' / ' + tasks.length + '</h3><ul>' + tasks.map(t => '<li><i class="' + (x.tasks[t.id]?'y':'') + '">' + (x.tasks[t.id]?'✓':'') + '</i>' + esc(t.t) + (t.due ? ' <span class="pill todo" style="font-size:10px">Required</span>' : '') + '</li>').join('') + '<li><i class="' + (x.tasks.post?'y':'') + '">' + (x.tasks.post?'✓':'') + '</i>Post-test</li></ul>' +
     '<h3>Assignments marked submitted</h3><ul>' + dueNow.map(a => '<li><i class="' + (x.tasks['sub_'+a.id]?'y':'') + '">' + (x.tasks['sub_'+a.id]?'✓':'') + '</i>' + esc(a.t) + '</li>').join('') + '</ul>' +
     '<h3>Consent</h3><p style="font-size:14.5px">' + (x.consent && x.consent.brief ? 'Agreed ' + esc(new Date(x.consent.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})) + ' · Photos and videos: ' + (x.consent.media?'yes':'no') + ' · Feature work: ' + (x.consent.feature?'yes':'no') : 'Not given yet') + '</p>' +
     '<h3>Sessions marked complete · ' + x._ses + ' / 12</h3><div class="ad-sess">' + sessions.map((s,i) => '<span class="' + (x.done[i] ? 'y' + (how(i, x._live) === 'R' ? ' rr' : '') : '') + '" title="' + esc(s.t) + '">S' + (i+1) + (x.done[i] && x._live ? ' · ' + how(i, x._live) : '') + '</span>').join('') + '</div>' +
+    (x._ses ? '<h3>What they wrote when marking done</h3><ul class="ad-ln">' + sessions.map((_,i) => !x.done[i] || how(i, x._live) === 'L' && !((x.learn||{})[i]) ? '' : '<li><b>S' + (i+1) + '</b>' + ((x.learn||{})[i] && x.learn[i].t ? '<span>' + esc(x.learn[i].t) + ' <small>' + esc(new Date(x.learn[i].at).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'})) + '</small></span>' : '<span class="nl">No line yet</span>') + '</li>').join('') + '</ul>' : '') +
     '<p class="muted" style="font-size:12.5px;margin-top:16px">L = attended the live class, R = caught up later. Ticks come from the student or from imported records. Check the forms and Slack for the official record.</p>';
   $('pdlg').classList.remove('hidden'); $('pdX').focus(); $('pdX').onclick = closePerson;
 }
 /* Import records: reads CSV files in the browser and saves ticks by email. Accepts
    1) the tick sheet (email, name, slack, pre, act, A1-A9 with 1 = done, S1-S9 with L = attended live, R = recording)
-   2) the pre-survey responses CSV   3) the ACT-PRENEUR responses CSV   4) the Slack member list CSV */
+   2) the pre-survey responses CSV   3) the ACT-PRENEUR responses CSV   4) the Slack member list CSV
+   5) the post-test responses CSV (keep the word "Post" in the file name, that is how it is told apart from the pre-survey) */
 function parseCsv(txt){
   const out = []; let row = [], c = '', q = false; txt = txt.replace(/^\uFEFF/, '');
   for (let i=0;i<txt.length;i++) { const ch = txt[i];
@@ -1785,11 +1839,11 @@ function parseCsv(txt){
   return out.filter(r => r.some(x => x.trim()));
 }
 const nm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
-function readRecords(txt){
+function readRecords(txt, file){
   const rows = parseCsv(txt), h = (rows[0]||[]).map(x => x.trim()), low = h.map(x => x.toLowerCase());
   const col = f => low.findIndex(f), em = Math.max(col(x => x === 'email'), -1) >= 0 ? col(x => x === 'email') : col(x => /e-?mail/.test(x)), na = col(x => /^(full |your |real)?\s*name|fullname/.test(x));
   if (em < 0) return {kind:null};
-  const kind = low.includes('slack') && low.includes('s1') ? 'tick sheet' : low.some(x => x.startsWith('dogs')) ? 'ACT-PRENEUR responses' : low.includes('billing-active') || (low.includes('username') && low.includes('status')) ? 'Slack member list' : low.includes('timestamp') ? 'pre-survey responses' : null;
+  const kind = low.includes('slack') && low.includes('s1') ? 'tick sheet' : low.some(x => x.startsWith('dogs')) ? 'ACT-PRENEUR responses' : low.includes('billing-active') || (low.includes('username') && low.includes('status')) ? 'Slack member list' : low.includes('timestamp') ? (/\bpost\b/i.test(String(file||'').replace(/_/g,' ')) ? 'post-test responses' : 'pre-survey responses') : null;
   if (!kind) return {kind:null};
   const sub = col(x => x === 'submitted at'), stat = col(x => x === 'status'), list = [];
   rows.slice(1).forEach(r => {
@@ -1798,6 +1852,7 @@ function readRecords(txt){
     if (kind === 'tick sheet') low.forEach((k,i) => { const v = (r[i]||'').trim().toUpperCase(); if (!['1','L','R'].includes(v)) return; if (['slack','pre','act'].includes(k)) o.tasks[k] = true; const s = /^s([1-9])$/.exec(k), a = /^a([1-9])$/.exec(k); if (s) { o.done[s[1]-1] = true; if (v !== 'R') o.live[s[1]-1] = true; } if (a) o.tasks['sub_a'+a[1]] = true; });
     else if (kind === 'ACT-PRENEUR responses') { if (!(r[sub]||'').trim()) return; o.tasks.act = true; }
     else if (kind === 'Slack member list') { if (/deactivated|bot/i.test(r[stat]||'')) return; o.tasks.slack = true; }
+    else if (kind === 'post-test responses') o.tasks.post = true;
     else o.tasks.pre = true;
     if (tickCount(o)) list.push(o);
   });
@@ -1805,7 +1860,7 @@ function readRecords(txt){
 }
 async function importFiles(files){
   const all = {}, info = [];
-  for (const f of files) { const x = readRecords(await f.text()); if (!x.kind) { info.push([f.name, 'not recognised. It needs an email column.']); continue; }
+  for (const f of files) { const x = readRecords(await f.text(), f.name); if (!x.kind) { info.push([f.name, 'not recognised. It needs an email column.']); continue; }
     info.push([f.name, x.kind + ', ' + x.list.length + ' students']);
     x.list.forEach(o => { const p = all[o.email]; all[o.email] = p ? Object.assign(merge(p,o), {email:o.email, name:p.name||o.name}, p.live || o.live ? {live:Object.assign({}, p.live, o.live)} : {}) : o; }); }
   const list = Object.values(all), hub = adRows.map(x => String(x.email||'').toLowerCase()), hit = list.filter(o => hub.includes(o.email));
@@ -1814,7 +1869,7 @@ async function importFiles(files){
   $('pdlgIn').className = 'ad-detail';
   $('pdlgIn').innerHTML = '<button class="x" id="pdX" type="button" aria-label="Close">×</button><span class="eyebrow">IMPORT RECORDS</span><h2 id="pdTitle">' + (list.length ? 'Ticks for ' + list.length + ' students' : 'Nothing to import') + '</h2>' +
     '<ul>' + info.map(x => '<li><b>' + esc(x[0]) + '</b>&nbsp;' + esc(x[1]) + '</li>').join('') + '</ul>' + (list.length ?
-    '<h3>What will be ticked</h3><p>Slack ' + cnt(o=>o.tasks.slack) + ' · Pre-survey ' + cnt(o=>o.tasks.pre) + ' · ACT-PRENEUR ' + cnt(o=>o.tasks.act) + ' · Live (L) ' + list.reduce((n,o)=>n+Object.keys(o.live||{}).length,0) + ' · Recording (R) ' + list.reduce((n,o)=>n+Object.keys(o.done).filter(k=>!(o.live||{})[k]).length,0) + ' · Assignments ' + list.reduce((n,o)=>n+Object.keys(o.tasks).filter(k=>k.startsWith('sub_')).length,0) + '</p>' +
+    '<h3>What will be ticked</h3><p>Slack ' + cnt(o=>o.tasks.slack) + ' · Pre-survey ' + cnt(o=>o.tasks.pre) + ' · ACT-PRENEUR ' + cnt(o=>o.tasks.act) + ' · Post-test ' + cnt(o=>o.tasks.post) + ' · Live (L) ' + list.reduce((n,o)=>n+Object.keys(o.live||{}).length,0) + ' · Recording (R) ' + list.reduce((n,o)=>n+Object.keys(o.done).filter(k=>!(o.live||{})[k]).length,0) + ' · Assignments ' + list.reduce((n,o)=>n+Object.keys(o.tasks).filter(k=>k.startsWith('sub_')).length,0) + '</p>' +
     '<p class="muted" style="font-size:14px;margin-top:8px">' + hit.length + ' already have a hub account. The rest get their ticks when they first sign in with this email. Nothing already ticked is removed.</p>' +
     (pairs.length ? '<h3>Same name, different email</h3><p class="muted" style="font-size:14px">Tick the ones you know are the same person.</p>' + pairs.map((p,i) => '<label class="ck" style="margin-top:8px"><input type="checkbox" data-pair="' + i + '"><span><b>' + esc(p[0].name) + '</b><br>Hub: ' + esc(p[0].email) + '<br>Record: ' + esc(p[1].email) + '</span></label>').join('') : '') +
     '<p style="margin-top:18px"><button class="btn" type="button" id="impGo">Save ticks</button></p><p class="ad-msg" id="impMsg"></p>' : '');
@@ -1830,8 +1885,8 @@ async function importFiles(files){
   };
 }
 function adCsv(){
-  const rows = [['Name','Email',...tasks.map(t=>t.t),'Consent: photos and videos','Consent: feature work','Consent given at','Checklist done','Required done','Sessions done',...sessions.map((_,i)=>'S'+(i+1)),...dueNow.map(a=>a.t.split(':')[0]+' submitted'),'Last active']];
-  adFiltered().forEach(x => rows.push([x.name||'', x.email||'', ...tasks.map(t => x.tasks[t.id]?'Yes':''), x.consent ? (x.consent.media?'Yes':'No') : '', x.consent ? (x.consent.feature?'Yes':'No') : '', x.consent ? x.consent.at : '', x._chk, x._req, x._ses, ...sessions.map((_,i)=>x.done[i] ? (how(i, x._live) || 'Yes') : ''), ...dueNow.map(a=>x.tasks['sub_'+a.id]?'Yes':''), x._t ? x._t.toISOString() : '']));
+  const rows = [['Name','Email',...tasks.map(t=>t.t),'Post-test','Consent: photos and videos','Consent: feature work','Consent given at','Checklist done','Required done','Sessions done',...sessions.map((_,i)=>'S'+(i+1)),...dueNow.map(a=>a.t.split(':')[0]+' submitted'),...sessions.slice(0,9).map((_,i)=>'S'+(i+1)+' one line'),'Last active']];
+  adFiltered().forEach(x => rows.push([x.name||'', x.email||'', ...tasks.map(t => x.tasks[t.id]?'Yes':''), x.tasks.post?'Yes':'', x.consent ? (x.consent.media?'Yes':'No') : '', x.consent ? (x.consent.feature?'Yes':'No') : '', x.consent ? x.consent.at : '', x._chk, x._req, x._ses, ...sessions.map((_,i)=>x.done[i] ? (how(i, x._live) || 'Yes') : ''), ...dueNow.map(a=>x.tasks['sub_'+a.id]?'Yes':''), ...sessions.slice(0,9).map((_,i)=>((x.learn||{})[i]||{}).t || (noLine(i, x.done, x.learn, x._live) ? '(no line yet)' : '')), x._t ? x._t.toISOString() : '']));
   const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'designers-retreat-progress-' + new Date().toISOString().slice(0,10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -1887,9 +1942,7 @@ $('tasks').addEventListener('click', e => {
   if (e.target.id === 'consEdit') { prog.tasks.consent = false; save(); renderStart(); renderJourney(); const c = $('cBrief'); if (c) c.focus(); return; }
 });
 $('tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; const id = b.dataset.task; if (id === 'consent') return; prog.tasks[id] = !prog.tasks[id]; save(); renderStart(); renderJourney(); const nb = document.querySelector('[data-task="' + id + '"]'); if (nb) nb.focus(); });
-$('v-journey').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const k = +b.dataset.q, card = !!b.closest('.ps'), now = !prog.done[k];
-  prog.done[k] = now; save(); toast(now ? 'Session ' + (k+1) + ' done ✓' : 'Session ' + (k+1) + ' is back on your list'); renderAll();
-  const f = card ? document.querySelector('.ps [data-q="' + k + '"]') : document.querySelector('.jnext button'); if (f) f.focus({preventScroll:true}); });
+$('v-journey').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; openLine(+b.dataset.q); });
 $('stops').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; courseJump = true; show('course'); go(+b.dataset.s); });
 $('nextCard').addEventListener('click', () => { courseJump = true; show('course'); go(nextIdx() < 0 ? 11 : nextIdx()); });
 $('mods').addEventListener('click', e => { const l = e.target.closest('[data-s]'); if (l) { go(+l.dataset.s); return; } const m = e.target.closest('[data-mod]'); if (m) m.parentElement.classList.toggle('open'); });
@@ -1902,8 +1955,11 @@ if ('IntersectionObserver' in window) { const lk = [...document.querySelectorAll
 $('lgGoogle').querySelector('.gicon').outerHTML = G;
 $('lgGoogle').addEventListener('click', signIn);
 document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (!g) return; e.preventDefault(); show(g.dataset.goto); });
+document.addEventListener('click', e => { const p = e.target.closest('[data-post]'); if (!p) return; const m = p.dataset.post;
+  if (m === 'go' || m === 'open') { if (m === 'open') window.open(url(post), '_blank', 'noopener'); postNudge = true; setTimeout(() => { renderStart(); renderJourney(); }, 400); return; }
+  prog.tasks.post = m === 'done'; postNudge = false; save(); toast(m === 'done' ? 'Post-test done ✓ Thank you!' : 'Post-test is back on your list'); renderStart(); renderJourney(); });
 document.addEventListener('click', e => { const oa = e.target.closest('[data-oa]'); if (oa) { go(+oa.dataset.oa); setTimeout(() => { const el = document.querySelector('.asg'); if (el) el.scrollIntoView({block:'start'}); }, 50); return; }
-  const sb = e.target.closest('[data-sub]'); if (sb) { e.preventDefault(); const key = 'sub_' + sb.dataset.sub; prog.tasks[key] = !prog.tasks[key]; { const a = dueNow.find(x => x.id === sb.dataset.sub); if (a && prog.tasks[key] && a.id !== 'selfintro' && state(a.s) !== 'lock') prog.done[a.s] = true; } save(); if (prog.tasks[key]) toast('Marked as submitted ✓'); renderAll(); return; }
+  const sb = e.target.closest('[data-sub]'); if (sb) { e.preventDefault(); const key = 'sub_' + sb.dataset.sub; prog.tasks[key] = !prog.tasks[key]; save(); if (prog.tasks[key]) toast('Marked as submitted ✓'); renderAll(); return; }
   const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); courseJump = true; show('course'); go(+o.dataset.open); return; }
   const j = e.target.closest('[data-jumpto]'); if (j) { e.preventDefault(); const t = $(j.dataset.jumpto); if (t && t.id === 'setup') t.open = true; if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); } });
 $('lgGuest').addEventListener('click', () => { guest = true; try { sessionStorage.setItem('dr_guest','1'); } catch(e) {} gate(); show('start'); });
