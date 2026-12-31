@@ -806,6 +806,12 @@ body.locked .livebar{display:none}
 .pw-h h3{font-size:17px}.pw-h small{font-size:13px;color:var(--muted);font-weight:600}
 .pw-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ps{border:1.5px solid var(--hair);border-radius:16px;background:#fff;padding:8px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s var(--ease)}
+.ps-o{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px;flex:1}
+.ps>.ps-t{align-items:center;margin:0;padding:0 6px 6px}.ps .ps-b{padding-bottom:0}
+.qk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:2px dashed var(--key);border-radius:12px;background:#fff;color:var(--key);font-weight:800;font-size:14px}
+.qk .cb{width:18px;height:18px;border:2px solid var(--key);border-radius:5px;display:inline-block}.qk:hover{background:var(--keysoft)}
+.qk.on{border:0;background:var(--keysoft);padding:6px 12px;gap:0}.qk .lr{margin-right:6px}
+.jn-b{display:flex;gap:10px;flex-wrap:wrap}.jnext .btn.ghosty{background:transparent;color:#fff;border-color:#AED5E5}
 .ps:hover{border-color:var(--key);transform:translateY(-2px)}
 .ps .cv{aspect-ratio:16/8}.ps.lock .cv{filter:grayscale(1);opacity:.65}
 .ps-b{display:grid;gap:3px;padding:0 6px 6px}.ps-b small{font-size:13px;color:var(--muted);font-weight:600}.ps-b b{font-size:15px;line-height:1.3}
@@ -824,7 +830,7 @@ body.locked .livebar{display:none}
 .ch{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ch div{border:1.5px solid var(--hair);border-radius:14px;padding:14px 16px}.ch dt{font-weight:800;color:var(--key)}.ch dd{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
 @media(max-width:1000px){.pw{grid-template-columns:1fr;gap:14px;padding-left:0}.pw:before{display:none}}
 @media(max-width:760px){.wk-grid{grid-template-columns:1fr}
-  .pw-l{grid-template-columns:1fr;gap:8px}.ps{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center}.ps .cv{aspect-ratio:3/2}.ps-b{padding:0}
+  .pw-l{grid-template-columns:1fr;gap:8px}.ps-o{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;flex:none}.ps>.ps-t{padding:0 0 2px 102px}.jn-b{width:100%}.jn-b .btn{flex:1}.ps .cv{aspect-ratio:3/2}.ps-b{padding:0}
   .wk.is-tbd #wkCont{order:-1}#v-journey .page{padding-top:18px}.side.is-tbd .nextlive{display:none}
   .jnext{flex-wrap:wrap}.jnext .cv{display:none}.jnext>div{flex:1 1 100%}.jnext .btn{width:100%}
   .jring{width:84px;height:84px}.jring b{font-size:25px}.jtop p{font-size:15.5px}
@@ -1588,18 +1594,20 @@ function refHtml(k){
 function go(i){ if (i<0||i>11) return; cur = i; renderSide(); renderPlayer(); $('side').classList.remove('open'); window.scrollTo({top:0}); }
 
 /* ===== journey ===== */
+// one-tap done on a session card; tap again to undo
+const quick = k => { const on = !!prog.done[k]; return '<button type="button" class="qk' + (on ? ' on' : '') + '" data-q="' + k + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Done, tap to undo' : 'Mark as done') + ': Session ' + (k+1) + '">' + (on ? howTxt(k, live) : '<i class="cb" aria-hidden="true"></i>Mark as done') + '</button>'; };
 function renderJourney(){
   const d = doneN(), held = sessions.filter(ended).length, fn = user && user.displayName ? user.displayName.split(' ')[0] : '';
   $('jTitle').textContent = (fn ? fn + ', your' : 'Your') + ' journey so far';
   $('jSub').textContent = d === 0 ? 'Open your first session to get going.' : d >= held ? 'You\u2019ve finished everything that\u2019s open. Nice work.' : (held-d) + ' open session' + (held-d>1?'s':'') + ' left to finish.';
   $('jRing').style.setProperty('--p', d/12); $('jCount').innerHTML = d + '<small>of 12</small>';
   const a = nextAct();
-  $('jNext').innerHTML = (a.k !== undefined ? cover(a.k) : '') + '<div><small>DO THIS NEXT</small><h2>' + esc(a.t) + '</h2><p>' + esc(a.p) + '</p></div>' + (a.calm ? '' : '<button class="btn" type="button" ' + a.attr + '>' + esc(a.b) + '</button>');
+  $('jNext').innerHTML = (a.k !== undefined ? cover(a.k) : '') + '<div><small>DO THIS NEXT</small><h2>' + esc(a.t) + '</h2><p>' + esc(a.p) + '</p></div>' + (a.calm ? '' : '<span class="jn-b">' + (a.k !== undefined ? '<button class="btn ghosty" type="button" data-q="' + a.k + '">Mark as done</button>' : '') + '<button class="btn" type="button" ' + a.attr + '>' + esc(a.b) + '</button></span>');
   $('path').innerHTML = weeks.map(w => {
     const idx = sessions.map((_,k)=>k).filter(k => sessions[k].w === w.n), c = idx.filter(k => prog.done[k]).length, full = c === idx.length;
     return '<section class="pw w-' + w.n + (full ? ' full' : '') + '"><div class="pw-h"><i>' + (full ? '✓' : w.n) + '</i><div><h3>' + esc(w.th) + '</h3><small>Week ' + w.n + (full ? ' complete' : w.n === 4 ? ' · top 10 to 12' : ' · ' + c + ' of ' + idx.length) + '</small></div></div><div class="pw-l">' +
       idx.map(k => { const s = sessions[k], st = state(k), as = dueNow.find(x => x.s === k && x.id !== 'selfintro'), sub = as && prog.tasks['sub_'+as.id];
-        return '<button type="button" class="ps ' + st + '" data-open="' + k + '">' + cover(k) + '<span class="ps-b"><small>S' + (k+1) + ' · ' + (s.tbd ? 'Date TBC' : esc(short(s.d))) + '</small><b>' + esc(s.t) + '</b><span class="ps-t"><em class="' + st + '">' + (st==='done' ? howTxt(k, live) : st==='open' ? 'To do' : 'Locked') + '</em>' + (sub ? '<em class="done">✓ Assignment ' + as.id.slice(1) + '</em>' : '') + '</span></span></button>'; }).join('') + '</div></section>'; }).join('');
+        return '<div class="ps ' + st + '"><button type="button" class="ps-o" data-open="' + k + '">' + cover(k) + '<span class="ps-b"><small>S' + (k+1) + ' · ' + (s.tbd ? 'Date TBC' : esc(short(s.d))) + '</small><b>' + esc(s.t) + '</b></span></button><span class="ps-t">' + (st==='lock' ? '<em>Locked</em>' : st==='done' && how(k, live)==='L' ? '<em class="done">' + howTxt(k, live) + '</em>' : quick(k)) + (sub ? '<em class="done">✓ Assignment ' + as.id.slice(1) + '</em>' : '') + '</span></div>'; }).join('') + '</div></section>'; }).join('');
 }
 
 /* ===== admin dashboard ===== */
@@ -1765,6 +1773,9 @@ $('tasks').addEventListener('click', e => {
   if (e.target.id === 'consEdit') { prog.tasks.consent = false; save(); renderStart(); renderJourney(); const c = $('cBrief'); if (c) c.focus(); return; }
 });
 $('tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; const id = b.dataset.task; if (id === 'consent') return; prog.tasks[id] = !prog.tasks[id]; save(); renderStart(); renderJourney(); const nb = document.querySelector('[data-task="' + id + '"]'); if (nb) nb.focus(); });
+$('v-journey').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const k = +b.dataset.q, card = !!b.closest('.ps'), now = !prog.done[k];
+  prog.done[k] = now; save(); toast(now ? 'Session ' + (k+1) + ' done ✓' : 'Session ' + (k+1) + ' is back on your list'); renderAll();
+  const f = card ? document.querySelector('.ps [data-q="' + k + '"]') : document.querySelector('.jnext button'); if (f) f.focus({preventScroll:true}); });
 $('stops').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; courseJump = true; show('course'); go(+b.dataset.s); });
 $('nextCard').addEventListener('click', () => { courseJump = true; show('course'); go(nextIdx() < 0 ? 11 : nextIdx()); });
 $('mods').addEventListener('click', e => { const l = e.target.closest('[data-s]'); if (l) { go(+l.dataset.s); return; } const m = e.target.closest('[data-mod]'); if (m) m.parentElement.classList.toggle('open'); });
