@@ -31,5 +31,27 @@ service cloud.firestore {
         ];
     }
 
+    // Ticks added by UD IMPACT admins (attendance, submissions, surveys).
+    // One document per student, id = email in lower case. No names are stored.
+    match /designers_retreat_records/{email} {
+      // a student can read only their own record
+      allow read:
+        if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == email;
+
+      // admins can read and write all records
+      allow read, write:
+        if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'prashant@udimpact.ai',
+          'harshitraj@udimpact.ai',
+          'sahil@udimpact.ai',
+          'thlee@udimpact.ai',
+          'riya@udimpact.ai'
+        ];
+    }
+
   }
 }
