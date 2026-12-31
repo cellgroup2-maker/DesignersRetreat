@@ -565,7 +565,7 @@ button.ad-row{cursor:pointer}button.ad-row:hover{background:var(--soft)}
 .gtk-card b{display:block;font-size:15.5px}
 .gtk-card small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
 .gtk-ar{font-size:20px;color:var(--key);font-weight:800}
-.back{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:700;color:var(--key);text-decoration:none;margin-bottom:10px}
+.back{display:flex;width:fit-content;align-items:center;min-height:40px;font-size:14px;font-weight:700;color:var(--key);text-decoration:none;margin-bottom:10px}
 .back.light{color:#AED5E5}
 .back:hover{text-decoration:underline;text-underline-offset:3px}
 .flinks{display:flex;gap:18px;flex-wrap:wrap}
@@ -774,6 +774,61 @@ body.locked .livebar{display:none}
   .wk-top h1{margin:6px 0 14px}
   .me button{min-height:40px}
 }
+/* lighter hub: covers, key points, path */
+.cv{display:block;border-radius:12px;overflow:hidden;background-color:color-mix(in srgb,var(--c) 13%,#fff);background-image:linear-gradient(rgba(15,42,65,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,42,65,.05) 1px,transparent 1px);background-size:14px 14px}
+.cv svg{display:block;width:100%;height:100%;fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kp{background:#fff;padding:clamp(18px,3vw,30px)}
+.kp-h{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px}
+.kp-h small{font-size:13px;font-weight:800;color:var(--key)}
+.kp-h b{display:block;font-family:var(--display);font-size:clamp(20px,2.6vw,28px);line-height:1.18}
+.kp ol{list-style:none;margin:0;padding:0;counter-reset:k;display:grid;gap:12px}
+.kp li{counter-increment:k;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5;max-width:72ch}
+.kp li:before{content:counter(k);width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--navy);font-weight:800;font-size:14px;display:grid;place-items:center}
+.linfo.one{grid-template-columns:1fr;border-bottom:0}.linfo.one>div:first-child{border:0}
+.jtop{background-color:var(--soft);border-bottom:1.5px solid var(--hair)}
+.jtop .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(22px,3.4vw,40px)}
+.jtop h1{font-size:clamp(28px,4vw,44px);font-weight:800}.jtop p{color:var(--muted);margin-top:8px;font-size:17px}
+.jring{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 78%,transparent 80%),conic-gradient(var(--key) calc(var(--p)*1turn),var(--hair) 0)}
+.jring b{font-family:var(--display);font-size:32px;line-height:1;text-align:center}.jring small{display:block;font:700 13px var(--body);color:var(--muted);margin-top:4px}
+.jnext{display:flex;align-items:center;gap:20px;padding:18px 20px;border-radius:18px;background:var(--navy);color:#fff}
+.jnext>div{flex:1}.jnext .cv{width:132px;flex:none}
+.jnext small{font-size:13px;font-weight:800;color:#AED5E5}.jnext h2{font-size:clamp(20px,2.4vw,26px);margin:4px 0}.jnext p{color:#cfe3ea}
+.jnext .btn{background:#fff;color:var(--navy);border-color:#fff;box-shadow:none}
+.path{margin-top:30px;display:grid}
+.pw{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;padding-bottom:28px;position:relative}
+.pw:not(:last-child):before{content:"";position:absolute;left:21px;top:44px;bottom:0;border-left:3px dashed var(--hair)}
+.pw.full:not(:last-child):before{border-left:3px solid var(--c)}
+.pw-h{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.pw-h i{width:44px;height:44px;border-radius:50%;border:3px solid var(--c);background:#fff;font:800 18px var(--display);display:grid;place-items:center;position:relative}
+.pw.full .pw-h i{background:var(--c);color:#fff}.pw.full.w-2 .pw-h i,.pw.full.w-3 .pw-h i{color:var(--navy)}
+.pw-h h3{font-size:17px}.pw-h small{font-size:13px;color:var(--muted);font-weight:600}
+.pw-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ps{border:1.5px solid var(--hair);border-radius:16px;background:#fff;padding:8px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s var(--ease)}
+.ps:hover{border-color:var(--key);transform:translateY(-2px)}
+.ps .cv{aspect-ratio:16/8}.ps.lock .cv{filter:grayscale(1);opacity:.65}
+.ps-b{display:grid;gap:3px;padding:0 6px 6px}.ps-b small{font-size:13px;color:var(--muted);font-weight:600}.ps-b b{font-size:15px;line-height:1.3}
+.ps-t{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.ps-t em{font-style:normal;font-weight:700;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--bg2);color:var(--muted)}
+.ps-t em.done{background:var(--keysoft);color:var(--key)}.ps-t em.open{background:#FDF0DC;color:#8A5600}
+.wk-grid{grid-template-columns:1fr 1fr}
+.stop small,.les small,.nxtag{font-size:12px}
+.u-steps5{display:flex;gap:8px;margin-bottom:22px}
+.u-steps5 div{flex:1;border:1.5px solid var(--hair);border-radius:14px;padding:14px;font-weight:700;background:#fff}.u-steps5 .big{flex:1.8;background:var(--key);border-color:var(--key);color:#fff}
+.u-steps5 b{font:800 30px/1 var(--display)}.u-steps5 small{display:inline-block;margin-left:4px;font-size:13px}.u-steps5 span{display:block;margin-top:6px}
+.bars{display:grid;gap:14px;margin-bottom:20px}
+.bars div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 52px;gap:16px;align-items:center;font-weight:700}
+.bars small{display:block;font-weight:500;color:var(--muted);font-size:13px}.bars i{height:12px}.bars u{display:block;height:100%;background:var(--key);border-radius:9px}.bars b{text-align:right}
+.ch-h{margin:30px 0 12px;font-size:20px}
+.ch{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ch div{border:1.5px solid var(--hair);border-radius:14px;padding:14px 16px}.ch dt{font-weight:800;color:var(--key)}.ch dd{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+@media(max-width:1000px){.pw{grid-template-columns:1fr;gap:14px;padding-left:0}.pw:before{display:none}}
+@media(max-width:760px){.wk-grid{grid-template-columns:1fr}
+  .pw-l{grid-template-columns:1fr;gap:8px}.ps{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center}.ps .cv{aspect-ratio:3/2}.ps-b{padding:0}
+  .wk.is-tbd #wkCont{order:-1}#v-journey .page{padding-top:18px}.side.is-tbd .nextlive{display:none}
+  .jnext{flex-wrap:wrap}.jnext .cv{display:none}.jnext>div{flex:1 1 100%}.jnext .btn{width:100%}
+  .jring{width:84px;height:84px}.jring b{font-size:25px}.jtop p{font-size:15.5px}
+  .kp-h{grid-template-columns:84px minmax(0,1fr);gap:14px}.media-tabs{width:100%}.media-tabs button{flex:1;padding:6px 8px;white-space:nowrap}
+  .u-steps5{flex-wrap:wrap}.u-steps5 div{flex:1 1 40%}.u-steps5 .big{flex:1 1 100%}.ch{grid-template-columns:1fr 1fr}.ch div{padding:12px}.ch dt{font-size:14px;overflow-wrap:anywhere}
+  .bars div{grid-template-columns:minmax(0,1fr) 48px}.bars i{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
@@ -911,7 +966,7 @@ body.locked .livebar{display:none}
   <summary id="setupSum"></summary>
   <div class="setup-in">
   <div class="cl-head">
-    <div><h2>Getting started</h2><p>The setup steps from before Session 1. If you missed any, please finish them now. None of the surveys are graded. Press <b>Mark as done</b> after each one.</p></div>
+    <div><h2>Getting started</h2><p>Press <b>Mark as done</b> after each step.</p></div>
     <div class="ring" id="ring"><b id="ringTxt"></b></div>
   </div>
   <div class="notice" id="linkNote"></div>
@@ -926,8 +981,8 @@ body.locked .livebar{display:none}
   <section class="gtk" aria-labelledby="gtkH">
     <h3 id="gtkH">Good to know</h3>
     <div class="gtk-grid">
-      <a class="gtk-card" href="#how" data-goto="how"><span class="gtk-ic" aria-hidden="true">📐</span><span><b>How the programme works</b><small>Session format, deadlines, teams, how the top 10 to 12 are chosen, Demo Day</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
-      <a class="gtk-card" href="#people" data-goto="people"><span class="gtk-ic" aria-hidden="true">👥</span><span><b>Faculty, team and tools</b><small>Who teaches you, who to ask, and the tools you'll use</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
+      <a class="gtk-card" href="#how" data-goto="how"><span class="gtk-ic" aria-hidden="true">📐</span><span><b>How the programme works</b><small>Format, selection and Demo Day</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
+      <a class="gtk-card" href="#people" data-goto="people"><span class="gtk-ic" aria-hidden="true">👥</span><span><b>Faculty, team and tools</b><small>Who to ask, and where</small></span><span class="gtk-ar" aria-hidden="true">→</span></a>
     </div>
   </section>
 </div></div>
@@ -944,8 +999,8 @@ body.locked .livebar{display:none}
       <div class="nextlive" id="nextLive"></div>
       <div class="proj">
         <div class="eyebrow">THE PROJECT · HDG</div>
-        <p>Pick one real brief and stay with it:</p>
-        <ul><li>Feature Wall</li><li>Reimagining the Corporate Lobby</li></ul>
+        
+        <ul><li>Feature Wall</li><li>Corporate Lobby</li></ul>
         <a class="btn alt" id="briefBtn" href="#" target="_blank" rel="noopener">HDG brief (PDF) ↗</a>
       </div>
     </div>
@@ -957,18 +1012,10 @@ body.locked .livebar{display:none}
 
 <!-- MY JOURNEY -->
 <div id="v-journey" class="hidden">
-  <div class="phead"><div class="wrap"><div><div class="eyebrow">MY JOURNEY</div><h1>Your progress record</h1><p>Every session should leave you with one clear piece of work. This page keeps track of it.</p></div></div></div>
+  <div class="jtop"><div class="wrap"><div><h1 id="jTitle"></h1><p id="jSub"></p></div><div class="jring" id="jRing"><b id="jCount"></b></div></div></div>
   <div class="wrap page">
-    <div class="jhero"><div class="l"><div class="eyebrow">THE DESIGNERS RETREAT</div><h2 id="jTitle"></h2><p>From understanding the brief to pitching it: one real project, built up week by week.</p></div>
-      <div class="r"><small>SESSIONS COMPLETED</small><strong id="jPct"></strong><span id="jCount"></span></div></div>
-    <div class="nrow">
-      <div class="box item"><span class="lab">CONTINUE FROM HERE</span><h3 id="jNext" style="font-size:22px"></h3><p id="jNextSub"></p><div style="margin-top:6px"><button class="btn" id="jGo" type="button">Continue →</button></div></div>
-      <div class="box item"><span class="lab">ASSIGNMENTS</span><strong id="jOut"></strong><p>marked as submitted</p></div>
-      <div class="box item"><span class="lab">CHECKLIST</span><strong id="jTasks"></strong><p>pre-programme steps done</p></div>
-    </div>
-    <div class="sec hidden" id="missSec"><h2>Your to-do list</h2><p>Open assignments, anything still pending, and sessions to catch up on.</p><div class="miss" id="miss"></div></div>
-    <div class="sec"><h2>Your progress across the four weeks</h2><p>The highlighted week is where you are now.</p><div class="grid4" id="phases"></div></div>
-    <div class="sec"><h2>All 12 sessions</h2><p>Tap a session to open its deck and assignment.</p><div class="outs" id="outs"></div></div>
+    <div class="jnext" id="jNext"></div>
+    <div class="path" id="path"></div>
   </div>
 </div>
 
@@ -979,109 +1026,51 @@ body.locked .livebar{display:none}
     <p class="u-pre">The Designers Retreat · HDG × UD IMPACT</p>
     <h1>How it works</h1>
     <p class="u-sub">Run an interior project with AI tools, like a project associate.</p>
-    <p class="u-lead">One faculty lecture and 40 minutes of hands-on work every session, on the same real HDG brief. Here is how the programme runs, how you're scored and what happens at Demo Day.</p>
+    
     <div class="u-specs">
       <div><b>4 weeks</b><span>3 for everyone, a 4th for the top 10 to 12</span></div>
       <div><b>12 sessions</b><span>90 minutes, Mon, Wed and Fri, 7:30 PM IST</span></div>
-      <div><b>1 real brief</b><span>An HDG government-office case</span></div>
+      <div><b>1 real brief</b><span>Feature Wall or Corporate Lobby</span></div>
       <div><b>7 PM</b><span>Each assignment due before the next class</span></div>
       <div><b>Demo Day</b><span>January 2027, offline in Delhi NCR</span></div>
     </div>
   </div></header>
-  <nav class="u-local" aria-label="Sections"><div class="wrap">
-    <a href="#how-goal" data-jump>Goal</a><a href="#how-session" data-jump>Each session</a><a href="#how-week" data-jump>Each week</a><a href="#how-teams" data-jump>Teams</a><a href="#how-score" data-jump>Selection</a><a href="#how-demo" data-jump>Demo Day</a><a href="#how-growth" data-jump>Growth</a>
-  </div></nav>
+  
 
-  <section class="u-sec" id="how-goal"><div class="wrap">
-    <h2 class="hl"><span>The goal.</span> Leave able to run a real project, not only draw it.</h2>
-    <div class="u-grid g3">
-      <div class="u-block"><h4 role="heading" aria-level="3">Understand a brief</h4><p>Turn what the client says into a clear problem and measurable goals.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Use AI well</h4><p>Research, create ideas and make visuals with AI, and check its mistakes.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Plan the work</h4><p>Split the work into tasks, owners and dates, and keep a tracker.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Manage the budget</h4><p>Price a design, compare vendor quotes and cut costs to fit.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Work with experts</h4><p>Brief lighting and air-conditioning specialists, and track risks and changes.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Present to a client</h4><p>Explain your decisions and handle a change on the spot.</p></div>
-    </div>
-  </div></section>
-
-  <section class="u-sec tint" id="how-session"><div class="wrap">
-    <h2 class="hl"><span>Each session.</span> The same 90-minute format every time.</h2>
-    <div class="u-seg" role="img" aria-label="5 minutes check-in, 25 minutes lecture, 10 minutes AI demo, 40 minutes hands-on work, 10 minutes share">
-      <div style="flex:5;background:#536667"></div><div style="flex:25;background:#D2E1E5;color:#0F2A41">Lecture</div><div class="s3" style="flex:10;background:#E9F0F2;color:#0F2A41">AI demo</div><div style="flex:40;background:#1F687C;color:#fff">Hands-on work</div><div class="s5" style="flex:10;background:#0F2A41;color:#fff">Share</div>
-    </div>
-    <div class="u-ticks" aria-hidden="true"><span style="flex:5">0</span><span style="flex:25">5</span><span style="flex:10">30</span><span style="flex:40">40</span><span style="flex:10;display:flex;justify-content:space-between"><span>80</span><span>90</span></span></div>
-    <div class="u-legend">
-      <div><b><i style="background:#536667"></i>5 min check-in</b>A short Slack post. It also counts as attendance.</div>
-      <div><b><i style="background:#D2E1E5"></i>25 min lecture</b>The faculty's lecture.</div>
-      <div><b><i style="background:#E9F0F2"></i>10 min AI demo</b>The idea shown live on the HDG brief.</div>
-      <div><b><i style="background:#1F687C"></i>40 min hands-on</b>Work on the brief with tutors in breakout rooms. Tool links are in #tools.</div>
-      <div><b><i style="background:#0F2A41"></i>10 min share</b>Two or three of you show your work.</div>
-    </div>
-  </div></section>
-
-  <section class="u-sec" id="how-week"><div class="wrap">
-    <h2 class="hl"><span>Each week.</span> Three sessions. Each one sets an assignment, due 7 PM before the next class.</h2>
-    <div class="u-week7">
-      <div class="live"><span class="d">Mon, 7:30 PM</span><b>Session</b> + new assignment</div>
-      <div><span class="d">Tue</span>Work on the assignment</div>
-      <div class="u-due"><span class="d">Wed, 7 PM</span>Assignment due in #assignments</div>
-      <div class="live"><span class="d">Wed, 7:30 PM</span><b>Session</b> + new assignment</div>
-      <div><span class="d">Thu</span>Work on the assignment</div>
-      <div class="u-due"><span class="d">Fri, 7 PM → 7:30</span>Assignment due, then <b>Session</b></div>
-      <div><span class="d">Sat · Sun</span>Finish Friday's assignment for Monday 7 PM. Late: −10% per day</div>
+  <section class="u-sec" id="how-session"><div class="wrap">
+    <h2 class="hl"><span>Each session.</span> 90 minutes, same format.</h2>
+    <div class="u-steps5">
+      <div><b>5</b><small>min</small><span>Check-in</span></div><div><b>25</b><small>min</small><span>Lecture</span></div><div><b>10</b><small>min</small><span>AI demo</span></div><div class="big"><b>40</b><small>min</small><span>Hands-on</span></div><div><b>10</b><small>min</small><span>Share</span></div>
     </div>
     <div class="u-dates">
-      <div class="key"><time>Tue 1 Dec</time>Pre-programme steps done</div>
-      <div><time>Thu 3 Dec, 7 PM</time>Assignment 1 due</div><div><time>Wed 9 Dec, 7 PM</time>Assignment 2 due</div>
-      <div><time>Every session</time>New assignment, due 7 PM before the next class</div>
-      <div><time>Wed 16 Dec</time>No class. Session 6 moved to Fri 18 Dec, later sessions one slot later</div><div><time>Before Mon 28 Dec</time>Final deadline for all pending work, Assignments 1 to 9</div><div><time>January</time>Sessions 10 to 12, dates to be confirmed</div>
-      <div class="dd"><time>January 2027</time>Demo Day, offline</div>
+      <div class="key"><time>2 to 23 Dec</time>Sessions 1 to 9, done</div>
+      <div><time>28 Dec</time>Final deadline, Assignments 1 to 9</div>
+      <div><time>January, TBC</time>Sessions 10 to 12</div>
+      <div class="dd"><time>January, TBC</time>Demo Day, Delhi NCR</div>
     </div>
   </div></section>
 
   <section class="u-sec tint" id="how-teams"><div class="wrap">
     <h2 class="hl"><span>How you work.</span> Alone first, then in teams.</h2>
     <div class="u-steps3">
-      <div><small>Week 1</small><b>Alone</b>You work on the brief on your own. Teams of about 5 are announced at the end of the week.</div>
-      <div><small>Weeks 2 and 3</small><b>In teams</b>A different student leads the team in each session, so everyone leads at least once.</div>
-      <div><small>Week 4</small><b>Top 10 to 12</b>The best students do their own final project. Everyone else finishes after Week 3.</div>
-    </div>
-    <div class="u-grid g3" style="margin-top:2px">
-      <div class="u-block"><h4 role="heading" aria-level="3">Design Twister</h4><p>A fun design game after Friday sessions. The rules change every 10 to 15 minutes. It isn't graded.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">AI Process Journal</h4><p>Note the prompts you used, what you kept and what you changed.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Slack and tracker</h4><p>All work and questions go through Slack. Each team keeps a shared task tracker.</p></div>
+      <div><small>Week 1</small><b>Alone</b>You study the brief yourself.</div>
+      <div><small>Weeks 2 and 3</small><b>In teams</b>Everyone leads at least once.</div>
+      <div><small>Week 4</small><b>Top 10 to 12</b>Your own final project.</div>
     </div>
   </div></section>
 
   <section class="u-sec" id="how-score"><div class="wrap">
     <h2 class="hl"><span>Selection.</span> Weeks 1 to 3 decide the top 10 to 12.</h2>
-    <div class="u-tw"><table class="u-table"><thead><tr><th>What is scored</th><th style="width:18%">Scored as</th><th class="num" style="width:14%">Weight</th></tr></thead><tbody id="selRows"></tbody></table></div>
-    <div class="u-grid g3" style="margin-top:22px">
-      <div class="u-block"><h4 role="heading" aria-level="3">Who scores</h4><p>Tutors score the weekly work. UD IMPACT scores work behaviour and the AI Journal.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Certificate</h4><p>Meet the attendance rule and fill in the final survey and feedback form.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Keep the brief private</h4><p>HDG's brief and materials are for learning only. Please don't share them outside the programme.</p></div>
-    </div>
+    <div class="bars" id="selRows"></div>
+    <p class="u-p">Everyone who meets the attendance rule and fills in the final survey gets a certificate. Please keep HDG's brief private.</p>
   </div></section>
 
   <section class="u-sec tint" id="how-demo"><div class="wrap">
-    <h2 class="hl"><span>Demo Day.</span> January 2027, offline in Delhi NCR.</h2>
-    <p class="u-p">Each of the top 10 to 12 presents their own final project. The faculty and HDG judge, and invited companies attend. Date and venue will be shared on Slack.</p>
+    <h2 class="hl"><span>Demo Day.</span> Pitch to HDG and the faculty.</h2>
     <div class="u-flow">
-      <div><span class="big">8 min</span><b>Pitch</b><p>The brief, your decisions, cost and timeline, top risks, and how you used AI.</p></div>
-      <div><span class="big">4 min</span><b>Live change and questions</b><p>The panel gives one change, and you respond on the spot.</p></div>
-      <div><span class="big">5 things</span><b>Scored on</b><p>The client story, a realistic cost and timeline, handling the change, good use of AI, and clear communication.</p></div>
-    </div>
-  </div></section>
-
-  <section class="u-sec" id="how-growth"><div class="wrap">
-    <h2 class="hl"><span>Measuring growth.</span> Five work habits, checked before and after.</h2>
-    <p class="u-p">You take the ACT-PRENEUR diagnosis at the start and at the end. It isn't graded. It shows how you grew.</p>
-    <div class="u-grid g5">
-      <div class="u-block"><h4 role="heading" aria-level="3">Goal setting</h4><p>Sets clear goals and checks progress.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Environmental awareness</h4><p>Checks users and facts before deciding.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Problem structuring</h4><p>Breaks a messy situation into a clear problem.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Execution</h4><p>Finishes small pieces of work every week.</p></div>
-      <div class="u-block"><h4 role="heading" aria-level="3">Routinization</h4><p>Works in a steady rhythm, with tools and templates.</p></div>
+      <div><span class="big">8 min</span><b>Pitch</b><p>Your design, cost, risks and how you used AI.</p></div>
+      <div><span class="big">4 min</span><b>Live change</b><p>The panel changes one thing. You respond.</p></div>
+      <div><span class="big">5 things</span><b>Scored on</b><p>Client story, realistic cost and time, handling change, good AI use, clear talk.</p></div>
     </div>
   </div></section>
 </div>
@@ -1092,8 +1081,7 @@ body.locked .livebar{display:none}
     <a class="back light" href="#start" data-goto="start">← Back to Start here</a>
     <span class="cm-kick">People &amp; tools</span>
     <h1>The people behind your project.</h1>
-    <p>Faculty from Jamia Millia Islamia and IIT Delhi, the UD IMPACT India team, and the partners who made the programme possible. Tap anyone to see how they help you.</p>
-    <div class="cm-facts"><div><b>3</b><span>faculty from JMI and IIT Delhi</span></div><div><b>5</b><span>UD IMPACT India team</span></div><div><b>3</b><span>partners: HDG, i2i, UD IMPACT</span></div><div><b>4</b><span>tools you'll use</span></div></div>
+    <p>Tap anyone to see how they can help you.</p>
   </div></section>
 
   <section class="cm-sec"><div class="wrap">
@@ -1105,28 +1093,26 @@ body.locked .livebar{display:none}
   </div></section>
 
   <section class="cm-sec mist"><div class="wrap">
-    <div class="cm-sh"><div><span class="cm-kick dark">Partners</span><h2>Who runs the programme</h2></div><p>Three organisations, one goal: designers who can run a real project.</p></div>
+    <div class="cm-sh"><div><span class="cm-kick dark">Partners</span><h2>Who runs the programme</h2></div></div>
     <div class="cm-eco">
-      <div><small>CSR funder</small><h3>HDG</h3><p>Funds the programme as CSR, shares the real project brief and judges Demo Day.</p></div>
-      <div><small>NGO partner</small><h3>i2i Foundation</h3><p>Recruits students through partner colleges in Delhi NCR.</p></div>
-      <div><small>Design and delivery</small><h3>UD IMPACT India</h3><p>Designs and runs the programme: curriculum, Slack, client role-plays, Design Twister, selection and Demo Day.</p></div>
+      <div><small>CSR funder</small><h3>HDG</h3><p>Funds the programme and shares the real brief.</p></div>
+      <div><small>NGO partner</small><h3>i2i Foundation</h3><p>Connects us with colleges in Delhi NCR.</p></div>
+      <div><small>Design and delivery</small><h3>UD IMPACT India</h3><p>Designs and runs the programme.</p></div>
     </div>
   </div></section>
 
   <section class="cm-sec"><div class="wrap">
-    <div class="cm-sh"><div><span class="cm-kick dark">Tools</span><h2>What you'll use</h2></div><p>Links appear here as soon as they're ready, and on Slack.</p></div>
+    <div class="cm-sh"><div><span class="cm-kick dark">Tools</span><h2>What you'll use</h2></div></div>
     <div class="cm-tools" id="tools"></div>
-    <div class="cm-matrix"><table>
-      <thead><tr><th>Where</th><th>Use it for</th><th>Example</th></tr></thead>
-      <tbody>
-        <tr><td>#announcements</td><td>Session reminders, decks, recordings and assignments</td><td>"Session 2 starts in 5 min" with the link</td></tr>
-        <tr><td>#questions</td><td>Every question, so everyone sees the answer</td><td>"Can the BOQ be at category level?"</td></tr>
-        <tr><td>#assignments</td><td>Your assignments and weekly work, by the deadline</td><td>Assignment 1 as a PPT</td></tr>
-        <tr><td>#self-intro</td><td>Your self-intro, so the cohort gets to know you</td><td>Your filled-in self-intro template</td></tr>
-        <tr><td>#tools</td><td>Links to the tools we use in sessions</td><td>The board link for today's hands-on</td></tr>
-        <tr><td>WhatsApp</td><td>Short reminders only. Details are on Slack</td><td>"Today's session starts at 7:30 PM"</td></tr>
-      </tbody>
-    </table></div>
+    <h3 class="ch-h">Where to post on Slack</h3>
+    <dl class="ch">
+      <div><dt>#announcements</dt><dd>Reminders and new links</dd></div>
+      <div><dt>#questions</dt><dd>Every question you have</dd></div>
+      <div><dt>#assignments</dt><dd>Your weekly work</dd></div>
+      <div><dt>#self-intro</dt><dd>Say hello to the cohort</dd></div>
+      <div><dt>#tools</dt><dd>Links used in class</dd></div>
+      <div><dt>WhatsApp</dt><dd>Short reminders only</dd></div>
+    </dl>
   </div></section>
 </div>
 
@@ -1175,6 +1161,7 @@ const CONFIG = {
     a6Template:'https://drive.google.com/file/d/13n89zoezaZMx6pfvfBcLEkscSRukBcF5/view',
     a7Template:'https://drive.google.com/file/d/1Dn8bLAugKKHONZRHUjpwwyB4ovf6cZ3d/view',
     a8Template:'https://drive.google.com/file/d/1X-ROaOhI-3AKHwpdbiOpJC8YjPgS6nas/view',
+    // Assignment 9 template file: 1JYLXEaurt9VnE87gjMOjH_B4ZynJzfSu. Swap it in here once it is shared as 'Anyone with the link'
     a9Post:'https://designersretreat.slack.com/archives/C0CMVUXLSNA/p1798191537453139',
     lectures:'https://drive.google.com/drive/folders/1sJb2RsgwBQTqraTjx-DT_cGaRb7UZM4a',
     a5Template:'https://docs.google.com/presentation/d/1_ZrBGmD0u01DAFVgjPjKivwt77UGNhzhGmuu6REUGbA/edit?usp=sharing',
@@ -1206,21 +1193,21 @@ const dueNow = [
   {id:'a3',s:2,w:1,t:'Assignment 3: Define the problem',p:'Stay with the same HDG brief (Feature Wall or Reimagining the Corporate Lobby) and build on your verified findings from Assignment 2. Define the problem before jumping to solutions.',steps:['Choose and refine your 3 key user needs, each backed by evidence marked observed, interviewed or inferred.','Write an evidence-based problem statement and test it with the four-point check: specific user, no solution named, evidence included, one problem only.','Ask the AI (ChatGPT, Claude or Gemini) for 5 alternative framings: spatial, behavioural, organisational, experiential and sustainability. Verify the evidence behind each, choose the strongest, and say why.','Write a design opportunity statement and at least 3 How Might We questions. Choose the best one and say why.','Set at least 5 measurable design criteria, and list your key constraints (budget, materials, accessibility, sustainability, existing building conditions) with how you\'ll verify each one.'],due:'2026-12-11T19:00:00',where:'#assignments',links:[['a3Template','Template (PPT)'],['deck:2','Lecture 03'],['brief','HDG brief (PDF)']]},
   {id:'a4',s:3,w:2,t:'Assignment 4: Three concept ideas (no AI)',p:'Use your Assignment 3 How Might We question. Keep it quick and in your own words. Hand sketches are welcome: a phone photo of paper is fine.',steps:['Mind map: 15+ keywords.','Three concepts: title, one-line idea, quick hand sketch, and how it helps your user.','Pick one and say why (2 to 3 lines).'],due:'2026-12-14T19:00:00',where:'#assignments',links:[['a4Template','Template (PPT)'],['deck:3','Lecture 04'],['miroBoard','Miro workboard'],['brief','HDG brief (PDF)']]},
   {id:'a5',s:4,w:2,t:'Assignment 5: AI-augmented concept board',p:'Pick one of your three Session 4 concepts from your HDG brief and develop it with AI.',steps:['Use one chat AI tool and one image AI tool.','Write one 8-part prompt: user, context, activity, spatial type, design intent, materials, atmosphere, constraints.','Test 5 prompt versions, changing one thing at a time (space, materials, lighting, furniture).','Score each output 1 to 5 (relevance, spatial plausibility, feasibility, consistency) and mark it Select, Modify or Reject, with a reason.','Fix your best outputs with your own sketches.','Make a mood board: 6 to 9 images, material swatches, colour palette and keywords.','Check your facts, label every AI image with its tool and prompt, credit all references, and follow your HDG brief.'],due:'2026-12-18T19:00:00',where:'#assignments',links:[['a5Template','Template (Slides)'],['deck:4','Lecture 05'],['miroBoard','Miro workboard'],['brief','HDG brief (PDF)']]},
-  {id:'a6',s:5,w:2,t:'Assignment 6: Plan your space',p:'Turn your chosen concept into a spatial plan for your HDG brief. The template has a box for each step.',due:'2026-12-27T23:59:00',where:'#assignments',links:[['a6Template','Template (PPT)'],['deck:5','Lecture 06'],['brief','HDG brief (PDF)']]},
-  {id:'a7',s:6,w:3,t:'Assignment 7: Prototype and test',p:'Build a prototype of your design and test it. The template has a box for each step.',due:'2026-12-27T23:59:00',where:'#assignments',links:[['a7Template','Template (PPT)'],['deck:6','Lecture 07'],['brief','HDG brief (PDF)']]},
-  {id:'a8',s:7,w:3,t:'Assignment 8: Sustainability matrix',p:'Take your Assignment 7 prototype and material palette, and check how sustainable your design is. Keep to the HDG brief. Mark every fact as verified, assumed or not checked, and write "proposed" unless you can prove it.',steps:['State your assumptions: area, main quantities and how far materials travel.','Material schedule: for each material, rate suitability, durability, upkeep, health, origin and end of life, then choose retain, reuse, reduce or replace.','Fill in the nine-parameter matrix (materials, local sourcing, durability, reuse, waste, daylight, energy, indoor comfort, cost).','Suggest 3 local alternatives, with a benefit and a risk for each.','Work out your material waste, and add notes on daylight, lighting and air.','Compare the 10-year cost of two finish options.','Link at least 4 design decisions to IGBC or GRIHA categories, with evidence.','Ask AI for lower-impact ideas, then check 2 of its claims against a real source.'],journal:1,due:'2026-12-27T23:59:00',where:'#assignments',links:[['a8Template','Template (PPT, 2 pages)'],['deck:7','Lecture 08'],['lectures','All lectures']]},
-  {id:'a9',s:8,w:3,t:'Assignment 9: Design iteration and evolution test',p:'Take your HDG concept, with your Assignment 5 concept board, Assignment 6 plan and Assignment 7 prototype. Test it with real people, improve it and show how it changed. Submit your Design Iteration Report: the filled template, your A3 evolution sheet and your AI Process Journal.',steps:['Write one test question and at least 5 assumptions: users, space, materials, functionality and budget.','Fix one eye-level view from Assignment 7. Keep the same camera height, angle and framing for every test.','Do at least 5 walk-throughs, 1 expert critique and 1 peer critique (I like, I wonder, what if). Log every observation.','Sort all feedback by impact and effort: Fix now, Plan it, Consider or Note for later.','Make at least 3 targeted changes. For each, note what changed, why, how it improves the design and who or what informed it. Retest at least 1.','Score 3 options from 1 to 5 (your Assignment 7 version, the revised version and an alternative) on feasibility, functionality, aesthetics, sustainability and cost, with a reason for every rise.','Note at least 4 AI errors with your corrections, including 1 visual inaccuracy, 1 unsupported claim and 1 inconsistency.','Fill in the feasibility checklist: technical, spatial, economic and operational.','Make an A3 evolution sheet from first concept to final direction. Mark each element retained, modified or rejected.','Use your own sketches as AI inputs, label every AI image "AI · conceptual" and verify any cultural references.'],journal:1,due:'2026-12-27T23:59:00',where:'#assignments',links:[['a9Post','Template (Slack post)'],['deck:8','Lecture 09'],['brief','HDG brief (PDF)']]}
+  {id:'a6',s:5,w:2,t:'Assignment 6: Plan your space',p:'Turn your chosen concept into a floor plan for your HDG brief.',steps:['Space programme: list each zone with its area, users and activity.','Adjacency matrix, then 2 bubble diagrams. If they disagree, follow the matrix.','Add zoning and circulation.','Draw the floor plan to scale, with clearances marked: main routes 1.5 to 1.8 m, secondary 0.9 to 1.2 m, a 1.5 m wheelchair turning circle, doors at least 0.9 m.','Pick 3 concept words and show where each one appears in the plan.','Mark where you spend and where you save on materials.','Ask AI for 3 zoning ideas. Note 4 mistakes it made and how you fixed them.','In 3 sentences, say how the plan meets your Assignment 3 needs.'],due:'2026-12-28T23:59:00',where:'#assignments',links:[['a6Template','Template (PPT)'],['deck:5','Lecture 06'],['brief','HDG brief (PDF)']]},
+  {id:'a7',s:6,w:3,t:'Assignment 7: Prototype and test',p:'Build a quick prototype and compare options from the same view.',steps:['Write the one question your prototype should answer.','Draw one eye-level base view (about 1.5 m) from your own sketch, and keep it fixed.','Make a simple physical model and take a photo.','Use AI to change one thing at a time: 3 materials, 3 lighting and 3 spatial options.','Note 4 AI mistakes and your corrections.','Fill in the feasibility checklist: technical, spatial, economic and operational.','Score 3 options from 1 to 5, then mark each part Retain, Modify or Reject.','Put the story on one A3 sheet. Label AI images "AI · conceptual".'],due:'2026-12-28T23:59:00',where:'#assignments',links:[['a7Template','Template (PPT)'],['deck:6','Lecture 07'],['brief','HDG brief (PDF)']]},
+  {id:'a8',s:7,w:3,t:'Assignment 8: Sustainability matrix',p:'Take your Assignment 7 prototype and material palette, and check how sustainable your design is. Keep to the HDG brief. Mark every fact as verified, assumed or not checked, and write "proposed" unless you can prove it.',steps:['State your assumptions: area, main quantities and how far materials travel.','Material schedule: for each material, rate suitability, durability, upkeep, health, origin and end of life, then choose retain, reuse, reduce or replace.','Fill in the nine-parameter matrix (materials, local sourcing, durability, reuse, waste, daylight, energy, indoor comfort, cost).','Suggest 3 local alternatives, with a benefit and a risk for each.','Work out your material waste, and add notes on daylight, lighting and air.','Compare the 10-year cost of two finish options.','Link at least 4 design decisions to IGBC or GRIHA categories, with evidence.','Ask AI for lower-impact ideas, then check 2 of its claims against a real source.'],journal:1,due:'2026-12-28T23:59:00',where:'#assignments',links:[['a8Template','Template (PPT, 2 pages)'],['deck:7','Lecture 08'],['lectures','All lectures']]},
+  {id:'a9',s:8,w:3,t:'Assignment 9: Design iteration and evolution test',p:'Take your HDG concept, with your Assignment 5 concept board, Assignment 6 plan and Assignment 7 prototype. Test it with real people, improve it and show how it changed. Submit your Design Iteration Report: the filled template, your A3 evolution sheet and your AI Process Journal.',steps:['Write one test question and at least 5 assumptions: users, space, materials, functionality and budget.','Fix one eye-level view from Assignment 7. Keep the same camera height, angle and framing for every test.','Do at least 5 walk-throughs, 1 expert critique and 1 peer critique (I like, I wonder, what if). Log every observation.','Sort all feedback by impact and effort: Fix now, Plan it, Consider or Note for later.','Make at least 3 targeted changes. For each, note what changed, why, how it improves the design and who or what informed it. Retest at least 1.','Score 3 options from 1 to 5 (your Assignment 7 version, the revised version and an alternative) on feasibility, functionality, aesthetics, sustainability and cost, with a reason for every rise.','Note at least 4 AI errors with your corrections, including 1 visual inaccuracy, 1 unsupported claim and 1 inconsistency.','Fill in the feasibility checklist: technical, spatial, economic and operational.','Make an A3 evolution sheet from first concept to final direction. Mark each element retained, modified or rejected.','Use your own sketches as AI inputs, label every AI image "AI · conceptual" and verify any cultural references.'],journal:1,due:'2026-12-28T23:59:00',where:'#assignments',links:[['a9Post','Template (Slack post)'],['deck:8','Lecture 09'],['brief','HDG brief (PDF)']]}
 ];
 // Lecture decks: upload each lecture as a PDF to the shared Lectures folder, then put its Drive file id in `id` below.
 // Sessions without an id link to the Lectures folder instead.
 const deck = id => id ? 'https://drive.google.com/file/d/' + id + '/view' : CONFIG.links.lectures;
 
 const tasks = [
-  {id:'slack',t:'Join the Slack workspace',p:'Join with the button below and use your full name as your display name. All updates, decks and questions happen there.',link:'slack',cta:'Join Slack',due:1},
-  {id:'consent',t:'Consent',p:'Read the three points below and tick to agree. Registration is already done, so this is all you need.',due:1,consent:1},
-  {id:'pre',t:'Pre-survey',p:'7 short questions on AI and design, about 10 minutes. Use the same name and email you applied with. Not graded.',link:'preSurvey',cta:'Start survey',due:1},
-  {id:'act',t:'ACT-PRENEUR diagnosis',p:'10 to 15 minutes, online. It also helps us form balanced teams.',link:'actpreneur',cta:'Take diagnosis',due:1},
-  {id:'ready',t:'Check your setup',p:'Laptop, stable internet, and Mon, Wed and Fri evenings (7:30 to 9:00 PM) free in December.'}
+  {id:'slack',t:'Join the Slack workspace',p:'Use your full name. All updates happen here.',link:'slack',cta:'Join Slack',due:1},
+  {id:'consent',t:'Consent',p:'Read three points and tick to agree.',due:1,consent:1},
+  {id:'pre',t:'Pre-survey',p:'10 minutes. Not graded. Use the email you applied with.',link:'preSurvey',cta:'Start survey',due:1},
+  {id:'act',t:'ACT-PRENEUR diagnosis',p:'10 to 15 minutes. It shows how you grow.',link:'actpreneur',cta:'Take diagnosis',due:1},
+  {id:'ready',t:'Check your setup',p:'Laptop and stable internet for live classes.'}
 ];
 const themes = [
   ['A space I\'d fix','Film a space you use every day: a college office, canteen, bank or clinic.'],
@@ -1240,14 +1227,44 @@ const sessions = [
   {w:1,d:'2026-12-09',t:'Defining the design problem',h:'Write 3 "How might we…" questions and pick the best with a partner. Turn the client\'s goals into 5 measurable goals.',o:'Problem statement and design goals',id:'1B-DD7ZI9idLD1Kqi-uVgnKJ6aXikUyJt',rec:'1pT_Ze2jLQJaD_GltA7wwPOQIy_-dn_FF',dt:'Defining the Interior Design Problem'},
   {w:2,d:'2026-12-11',t:'Design ideation',h:'Agree team roles. Then 8 ideas in 8 minutes, AI images for the best 3, and a score for each against the Week 1 goals.',o:'3 concept options',id:'1Eeoi3UaoNRMBZkkd6bVuKrsMWyGPlsBF',rec:'1i3v38RrMj49JTHyKB3TR99apQR5zKZ-2',dt:'Design Ideation and Creative Thinking'},
   {w:2,d:'2026-12-14',t:'AI-augmented interior ideation',h:'See 3 to 4 free AI tools. Rebuild one concept with them and save the prompts that worked. Use AI for the tracker, meeting notes and a client update too.',o:'Concept visuals and a prompt list',id:'1L62SxK82y5nQEdKFCxf5tut_xyozcLFd',dt:'AI-Augmented Interior Design Ideation'},
-  {w:2,d:'2026-12-18',t:'Spatial design',h:'Mark the zones on the HDG floor plan. Then make the team plan: tasks, owners and dates.',o:'Zone sketch and project plan',id:'1uakt_kpA2SvhxTrnhKO1SNm7tbuCYqPs',dt:'Translating Concepts into Spatial Design'},
-  {w:3,d:'2026-12-21',t:'Visualisation and prototyping',h:'Make 2 AI visuals of the chosen concept and check they can be built. Write a one-page brief for a lighting or air-conditioning specialist.',o:'Visuals and specialist brief',id:'1QPYVg1BbUahOizXN69ZMXZPqQFGKDg8B',dt:'AI-Augmented Visualisation and Prototyping'},
-  {w:3,d:'2026-12-21',t:'Sustainable design',h:'Make a cost list (bill of quantities) against the budget. Compare 3 vendor quotes for one item, make 2 cost cuts and mark the green choices.',o:'Cost list with savings',id:'19ek8I_3bsT08fustnmz7ocFxca5xWNG7',rec:'17vmqz8ohvJ9SRhcrFmHxEXHM7ARTzdYD',dt:'Sustainable AI-Augmented Interior Design'},
+  {w:2,d:'2026-12-18',t:'Spatial design',h:'Mark the zones on the HDG floor plan. Then make the team plan: tasks, owners and dates.',o:'Zone sketch and project plan',id:'1uakt_kpA2SvhxTrnhKO1SNm7tbuCYqPs',rec:'1BLv4B77SUd69AY5mnSUVjnRqxQg-v8tb',dt:'Translating Concepts into Spatial Design'},
+  {w:3,d:'2026-12-21',t:'Visualisation and prototyping',h:'Make 2 AI visuals of the chosen concept and check they can be built. Write a one-page brief for a lighting or air-conditioning specialist.',o:'Visuals and specialist brief',id:'1QPYVg1BbUahOizXN69ZMXZPqQFGKDg8B',rec:'17vmqz8ohvJ9SRhcrFmHxEXHM7ARTzdYD',dt:'AI-Augmented Visualisation and Prototyping'},
+  {w:3,d:'2026-12-22',t:'Sustainable design',h:'Make a cost list (bill of quantities) against the budget. Compare 3 vendor quotes for one item, make 2 cost cuts and mark the green choices.',o:'Cost list with savings',id:'19ek8I_3bsT08fustnmz7ocFxca5xWNG7',
+   // Recording id 1OYYPnkvn6K9nw7n4P6_N5jbb8oaHgbHR is only open to UD IMPACT staff. Once it is shared as 'Anyone with the link', replace recSoon:1 with rec:'<that id>'
+   recSoon:1,dt:'Sustainable AI-Augmented Interior Design'},
   {w:3,d:'2026-12-23',t:'Testing and critique',h:'The "client" cuts the budget by 20%. You have 30 minutes to update the plan, costs and change list, then review another team\'s answer.',o:'Status report, risks and changes',id:'1F4M8HJmkhO6RXV3CixTzrlpQ1hlGtDvl',rec:'1wwKeM5Ajyy51-etGOT5B1AwAfJdLG8iA',dt:'Testing, Critique and Iterative Design'},
   {w:4,d:'2027-01-31',tbd:1,t:'Professional design development',h:'Briefing on the final project and Demo Day. Plan your week and make a first AI concept.',o:'Plan and first concept',id:'1LOgrGcPEOdW5X04NdJktVE3Z7I0Ly8Dx',dt:'AI-Augmented Professional Design Development'},
   {w:4,d:'2027-01-31',tbd:1,t:'Client communication',h:'Show progress to a coach playing the client and handle one change. Check with a partner that all numbers and images match.',o:'Draft proposal',id:'1NKzZjDczp9USic1wK8L1aKoSPTvTod7-',dt:'Client Communication and Design Storytelling'},
   {w:4,d:'2027-01-31',tbd:1,t:'Final jury and Demo Day prep',h:'Practice jury: pitch for 6 minutes and get 4 minutes of feedback. 3 rooms, one faculty member each.',o:'Final pitch deck',id:'1TlmhrLY-hy51q2vFL4CRmXqo96dxvenW',dt:'Final Jury, Reflection and Demo Day Preparation'}
 ];
+/* Key points per session (from the lecture decks and class notes; S5 from its deck and Assignment 5). r = the one line to remember */
+const notes = [
+  {p:['Start with the people, not the style: who uses the space, what they do there and what gets in their way.','Design thinking has five stages: Empathise, Define, Ideate, Prototype, Test. You can always go back a stage.','Look for workarounds. When people change a space to make it work, they are showing you a need.','Learn from observation, interviews and activity mapping, then put it in an empathy map.','Go wide first, then narrow down.'],r:'Research first. Solution later.'},
+  {p:['Put AI in the middle: you observe first, AI helps, then you check.','A good prompt has 6 parts: Role, Context, Material, Task, Format, Limits.','Watch for four problems: claims with no proof, wrong references, unrealistic images and generic advice.','Take out names and client details before you paste anything.','A persona made with AI is only a guess until you check it.'],r:'AI drafts. You decide.'},
+  {p:['Go in order: symptom, observation, need, problem.','If your "need" names a product or a room, it is a solution in disguise.','Try this line: "[User] needs a way to [need] because [insight]."','Check it four ways: a specific user, no solution named, evidence included, one problem only.','Keep "How might we" questions not too broad and not too narrow, and set goals you can measure.'],r:'A clear problem is half the design.'},
+  {p:['Quantity first, judgement later. Aim for 20 to 30 rough ideas in 10 minutes.','Mind map from one problem word in the centre, then circle the branches that spark a space.','SCAMPER: Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse.','Borrow from other places. The Courtyard Office in Raipur uses the idea of an Indian courtyard house.','Score your concepts from 1 to 5, and give more weight to what matters most to users.'],r:'Say your concept in one sentence, then show it in the plan.'},
+  {p:['A brief describes the problem to a person. A prompt describes a picture to a machine. Ask what your prompt leaves out.','Use 8 parts: user, context, activity, spatial type, design intent, materials, atmosphere, constraints.','Change one thing per version and save every version.','Test each image: is it relevant, realistic in space, buildable, and consistent with the rest?','Watch for stairs to nowhere, missing columns and furniture that melts together.'],r:'Label every AI image with its tool and prompt.'},
+  {p:['Work in order: space programme, adjacency matrix, bubble diagram, zoning, circulation, then walls.','If the matrix and the bubble diagram disagree, follow the matrix.','Main routes 1.5 to 1.8 m, secondary 0.9 to 1.2 m, wheelchair turning circle 1.5 m, doors at least 0.9 m.','Place the fixed core (lifts, toilets) first, and keep quiet zones away from the café.','Spend on the heart of the concept and save on repeated areas.'],r:'AI often gets sizes wrong. Check every layout to scale.'},
+  {p:['A prototype answers one question. Write the question first.','Start rough. Sketches and cardboard get more honest feedback than polished renders.','Keep one base view and change one thing at a time: material, lighting or layout.','Compare each AI image with your plan: ceiling height, windows, columns and furniture size.','A feasible design can be built, fits the space, meets the budget and is easy to maintain.'],r:'A beautiful image is not always a good design.'},
+  {p:['Ask in this order: can we avoid it, reduce it, or choose something better?','Check each material for suitability, durability, upkeep, health, origin and end of life.','Cheapest today can cost the most over 10 years. Show the client both numbers.','IGBC and GRIHA are India\'s two main green building ratings. Every claim needs evidence.','Do not trust AI percentages or certificates. Look for a data sheet or an EPD (a verified product report).'],r:'The greenest material is often the one you don\'t buy.'},
+  {p:['The loop: design, test, get feedback, analyse, change, test again.','Write down your assumptions on users, space, materials, functionality and budget. Test the riskiest first.','Get feedback from users, experts and classmates. Try "I like, I wonder, what if".','Fix what affects users most, with the smallest change that works.','For every change, note what changed, why, how it helps and who or what informed it.'],r:'Fix the problem. Protect the concept.'}
+];
+/* small line drawings, one per session */
+const art = [
+  '<circle cx="42" cy="34" r="10"/><path d="M24 66c0-24 36-24 36 0M72 22h28v18H86l-8 8v-8h-6z"/>',
+  '<circle cx="54" cy="36" r="18"/><path d="M67 50l20 18M46 36h16M54 28v16"/>',
+  '<path d="M46 28c0-20 30-20 30 0 0 12-15 12-15 24"/><circle cx="61" cy="64" r="2.5"/><path d="M22 14v52M100 14v52" stroke-dasharray="4 5"/>',
+  '<path d="M60 12a17 17 0 0 1 9 31v9H51v-9a17 17 0 0 1 9-31zM52 60h16M24 26l8 4M96 26l-8 4"/>',
+  '<rect x="26" y="18" width="50" height="44" rx="4"/><path d="M26 52l16-14 12 10 8-7 14 12M90 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>',
+  '<path d="M22 14h76v52H22zM56 14v20M56 46v20M56 40h22M90 40h8"/><path d="M56 34a12 12 0 0 1-12 12"/>',
+  '<path d="M18 14h84v52H18zM42 28h36v22H42zM18 14l24 14M102 14L78 28M18 66l24-16M102 66L78 50"/>',
+  '<path d="M60 68V40M60 48C34 50 30 30 32 18c20 0 30 10 28 30M60 42c0-18 12-24 28-24 0 16-8 26-28 24"/>',
+  '<path d="M36 40a24 24 0 0 1 42-15M84 40a24 24 0 0 1-42 15M80 14v12H68M40 66V54h12"/>',
+  '<path d="M60 12v8M60 20L40 66M60 20l20 46M47 50h26"/><circle cx="60" cy="20" r="4"/>',
+  '<path d="M20 16h46v26H42L32 52V42H20zM58 50h26l10 10V50h6V28H76"/>',
+  '<path d="M44 14h32v16a16 16 0 0 1-32 0zM44 18H32c0 12 5 16 12 16M76 18h12c0 12-5 16-12 16M60 46v12M46 64h28"/>'
+];
+const cover = k => '<span class="cv w-' + sessions[k].w + '" aria-hidden="true"><svg viewBox="0 0 120 80">' + art[k] + '</svg></span>';
 const people = [
   {g:'faculty',n:'Deepshikha',org:'Jamia Millia Islamia',r:'Faculty lead',p:'Leads the faculty and reviews every lecture.',d:['Leads the faculty team and reviews the lecture decks','Teaches design thinking for interiors (Session 1)','Judges Demo Day'],photo:''},
   {g:'faculty',n:'Dr. Shivam Jaiswal',org:'IIT Delhi',r:'Tutor',p:'Lectures and live AI demos.',d:['Teaches sessions and runs the live AI tool demos','Leads the AI tools session (Session 5)','Scores about half the students\' weekly work'],photo:''},
@@ -1259,13 +1276,12 @@ const people = [
   {g:'team',n:'Mohammad Sahil Saifi',org:'UD IMPACT India',r:'Programme coordination',p:'Faculty and i2i coordination.',d:['Coordinates the faculty and tutors','Link with i2i Foundation for your registration'],photo:''}
 ];
 const tools = [
-  {t:'Slack',s:'Home base',p:'Updates, decks, recordings, questions and assignments.',link:'slack',cta:'Open Slack'},
-  {t:'Programme files',s:'Lectures and briefs',p:'Lecture PDFs, the HDG project brief and all templates, in one Drive folder.',link:'files',cta:'Open folder'},
-  {t:'#tools',s:'Every session',p:'Links to the tools we use in the hands-on part are shared in #tools on Slack.',link:'slack',cta:'Open Slack'},
-  {t:'Design Twister',s:'Fridays',p:'A fun design game after each Friday session. The rules change every 10 to 15 minutes. Not graded.',link:'designTwister',cta:'Play',soon:'Link shared on Slack before the first round'},
-  {t:'Warm-up board',s:'Ice-breakers',p:'Quick warm-ups to meet your cohort and your team.',link:'warmups',cta:'Open board',soon:'Link shared on Slack when we use it'}
+  {t:'Slack',s:'Home base',p:'Updates, questions and assignments.',link:'slack',cta:'Open Slack'},
+  {t:'Programme files',s:'Lectures and briefs',p:'Lectures, the HDG brief and templates.',link:'files',cta:'Open folder'},
+  {t:'Design Twister',s:'Fridays',p:'A fun design game. Not graded.',link:'designTwister',cta:'Play',soon:'Link shared on Slack before the first round'},
+  {t:'Warm-up board',s:'Ice-breakers',p:'Quick games to meet your cohort.',link:'warmups',cta:'Open board',soon:'Link shared on Slack when we use it'}
 ];
-const sel = [['Week 1: brief and research','Individual',15],['Week 2: concepts and project plan','Team',20],['Week 3: final team proposal','Team',25],['Work behaviour: leading, tracker, deadlines, peer review','Individual',25],['AI Process Journal','Individual',15]];
+const sel = [['Week 1: brief and research','Individual',15],['Week 2: concepts and project plan','Team',20],['Week 3: final team proposal','Team',25],['Work behaviour','Individual',25],['AI Process Journal','Individual',15]];
 
 /* ===== state ===== */
 const $ = id => document.getElementById(id);
@@ -1308,7 +1324,7 @@ function initFirebase(){
       if (u) {
         user = u; setSync('Loading your progress…'); renderAccount();
         const guest = readLocal('dr_hub'), cached = readLocal(localKey()), remote = await pullRemote();
-        prog = merge(merge(remote, cached), guest);
+        prog = merge(merge(remote, cached), guest); setupInit = false; if (document.body.classList.contains('locked')) cur = courseStart();
         writeLocal(localKey(), prog); writeLocal('dr_hub', blank());
         renderAll(); await pushRemote();
       } else {
@@ -1371,7 +1387,7 @@ function renderAccount(){
     $('siTop').onclick = signIn; $('siMain').onclick = signIn;
   }
 }
-const sdate = s => s.tbd ? 'January, date TBC' : fmt(s.d);
+const sdate = s => s.tbd ? 'Date TBC' : fmt(s.d);
 const fmt = d => IST(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
 const short = d => IST(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
 const url = x => x.href || (x.link ? CONFIG.links[x.link] : '');
@@ -1380,10 +1396,11 @@ const ended = s => Date.now() >= IST(s.d+'T21:00:00').getTime();
 const state = i => prog.done[i] ? 'done' : (CONFIG.unlockAll || ended(sessions[i])) ? 'open' : 'lock';
 const nextIdx = () => sessions.findIndex(s => !ended(s));
 const doneN = () => sessions.filter((_,k)=>prog.done[k]).length;
-const firstOpen = () => { for (let k=0;k<12;k++) if (!prog.done[k]) return k; return 11; };
-let cur = Math.max(0, nextIdx());
+let cur = 0;
 const openAsg = () => dueNow.filter(a => IST(a.due).getTime() > Date.now() && !prog.tasks['sub_'+a.id]).sort((x,y) => IST(x.due) - IST(y.due));
-const courseStart = () => { const a = openAsg()[0]; return a ? a.s : Math.max(0, nextIdx()); };
+const toDo = () => sessions.map((_,k)=>k).filter(k => state(k) === 'open');
+const courseStart = () => { const a = openAsg()[0], n = nextIdx(); if (a) return a.s; if (n >= 0 && !sessions[n].tbd) return n; const o = toDo()[0]; return o !== undefined ? o : (n < 0 ? 11 : Math.max(0, n-1)); };
+cur = courseStart();
 const rel = t => { const ms = t - Date.now(); if (ms <= 0) return 'now'; const hrs = ms/36e5; if (hrs < 1) return 'in ' + Math.max(1,Math.round(ms/6e4)) + ' min'; if (hrs < 24) return 'in ' + Math.round(hrs) + ' h';
   const a = IST(new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), b = IST(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})+'T00:00:00'), d = Math.round((a-b)/864e5); return d===1 ? 'tomorrow' : 'in ' + d + ' days'; };
 const deadlines = [['Pre-programme steps','2026-12-01T23:59:00'], ...dueNow.map(x => [x.t.split(':')[0], x.due])].sort((x,y) => IST(x[1]) - IST(y[1]));
@@ -1394,29 +1411,30 @@ const seenKey = 'dr_seen';
 let seen = false; try { seen = localStorage.getItem(seenKey) === '1'; } catch(e) {}
 let setupInit = false;
 const whenTxt = t => { const d = new Date(t), today = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}), day = d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}), tm = d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).toUpperCase().replace(':00',''); const tmr = new Date(Date.now()+864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); return (day===today ? 'Today' : day===tmr ? 'Tomorrow' : d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'})) + ', ' + tm; };
-const lastDeck = () => { try { const v = localStorage.getItem('dr_last'); return v === null ? -1 : +v; } catch(e) { return -1; } };
+function nextAct(){
+  const miss = tasks.filter(t => t.due && !prog.tasks[t.id]), oa = openAsg()[0], o = toDo()[0], n = nextIdx();
+  if (miss.length) return {t: miss.length + ' setup step' + (miss.length>1?'s':'') + ' left', p: miss.map(t => t.t).join(', ') + '. A few minutes each.', b:'Finish setup →', attr:'data-goto="start" data-jumpto="setup"'};
+  if (oa) return {t: oa.t, p:'Due ' + whenTxt(IST(oa.due).getTime()) + '.', b:'Open assignment →', attr:'data-goto="course" data-oa="' + oa.s + '"'};
+  if (o !== undefined) return {t:'S' + (o+1) + ' · ' + sessions[o].t, p: sessions[o].rec ? 'Watch the recording or read the 5 key points.' : 'Read the 5 key points, then see the slides.', b:'Open S' + (o+1) + ' →', attr:'data-open="' + o + '"', k:o};
+  if (n < 0) return {t:'All 12 sessions done', p:'See you at Demo Day.', b:'See my journey →', attr:'data-goto="journey"', calm:1};
+  return {t:'You\u2019re all caught up ✓', p: sessions[n].tbd ? 'Next sessions are in January. Dates will be on Slack.' : 'Next class: ' + whenTxt(IST(sessions[n].d+'T19:30:00').getTime()) + '.', b:'See my journey →', attr:'data-goto="journey"', calm:1};
+}
 function renderWeek(){
   const compact = !!user || seen;
   document.body.classList.toggle('compact', compact);
   const i = nextIdx(), fn = user && user.displayName ? user.displayName.split(' ')[0] : '';
   const wn = i < 0 ? 4 : sessions[i].w, w = weeks[wn-1];
-  $('wk').className = 'wk w-' + wn;
+  $('wk').className = 'wk w-' + wn + (i >= 0 && sessions[i].tbd ? ' is-tbd' : ''); $('side').classList.toggle('is-tbd', i >= 0 && !!sessions[i].tbd);
   $('wkKick').textContent = 'Week ' + wn + ' · ' + w.th;
-  $('wkH').textContent = (fn ? 'Hi ' + fn + ', here' : 'Here') + '\u2019s your week.';
+  $('wkH').textContent = (fn ? 'Hi ' + fn + ', here' : 'Here') + '\u2019s what\u2019s next.';
   if (i < 0) $('wkNext').innerHTML = '<small>NEXT</small><b class="big2">Demo Day</b><p>All 12 sessions are done. Details come on Slack.</p>';
-  else if (sessions[i].tbd) $('wkNext').innerHTML = '<small>NEXT · S' + (i+1) + '</small><b class="big2">January</b><p class="wk-t">' + esc(sessions[i].t) + '</p><p>The last three sessions happen in January. Dates will be shared on Slack and here.</p>';
+  else if (sessions[i].tbd) $('wkNext').innerHTML = '<small>NEXT · S' + (i+1) + '</small><b class="big2">Date TBC</b><p class="wk-t">' + esc(sessions[i].t) + '</p><p>The last 3 sessions are in January, for the selected top 10 to 12. We\u2019ll post the dates on Slack.</p>';
   else { const s = sessions[i], st = IST(s.d+'T19:30:00').getTime(), live = Date.now() >= st;
     $('wkNext').innerHTML = '<small>' + (live ? 'LIVE NOW' : 'NEXT SESSION') + ' · S' + (i+1) + '</small><b class="big2">' + esc(whenTxt(st)) + '</b><p class="wk-t">' + esc(s.t) + '</p>' +
       '<span class="countdown' + (live ? ' live' : '') + '">' + (live ? 'Live now · ends 9 PM' : 'Starts ' + esc(rel(st))) + '</span>' + (s.w===4 ? '<p class="wk-s">Week 4 is for the top 10 to 12 only.</p>' : '') +
       '<div class="wk-act">' + (CONFIG.links.meet ? '<a class="btn' + (live ? ' live' : '') + '" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">' + (live ? 'Join now on Google Meet ↗' : 'Google Meet link ↗') + '</a>' : '') + '<button class="btn ghost" type="button" data-open="' + i + '">What we\u2019ll do</button></div>'; }
-  const ld = lastDeck(), opened = sessions.map((_,k)=>k).filter(k => state(k) !== 'lock'), todo = opened.filter(k => !prog.done[k]);
-  let c;
-  const missT = tasks.filter(t => t.due && !prog.tasks[t.id]);
-  if (missT.length) c = '<small>FINISH YOUR SETUP</small><b class="wk-b">' + missT.length + ' setup step' + (missT.length>1?'s':'') + ' left</b><p>' + esc(missT.map(t => t.t).join(', ')) + '. These come first. Each one takes a few minutes.</p><div class="wk-act"><a class="btn" href="#setup" data-jumpto="setup">Finish setup ↓</a></div>';
-  else if (ld >= 0 && state(ld) !== 'lock' && !prog.done[ld]) c = '<small>CONTINUE</small><b class="wk-b">S' + (ld+1) + ' · ' + esc(sessions[ld].t) + '</b><p>You opened this deck last. Mark it complete when you\u2019re done.</p><div class="wk-act"><button class="btn" type="button" data-open="' + ld + '">Continue →</button></div>';
-  else if (todo.length) c = '<small>CATCH UP</small><b class="wk-b">' + todo.length + ' deck' + (todo.length>1?'s':'') + ' to go through</b><p>S' + (todo[0]+1) + ' · ' + esc(sessions[todo[0]].t) + (todo.length>1 ? ' and ' + (todo.length-1) + ' more' : '') + '</p><div class="wk-act"><button class="btn" type="button" data-open="' + todo[0] + '">Open S' + (todo[0]+1) + ' →</button></div>';
-  else if (opened.length) c = '<small>ALL CAUGHT UP</small><b class="wk-b">' + doneN() + ' of 12 sessions done ✓</b><p>The next deck opens after the next session, at 9 PM.</p><div class="wk-act"><button class="btn ghost" type="button" data-goto="journey">My journey →</button></div>';
-  else c = '<small>GET READY</small><b class="wk-b">S1 · ' + esc(sessions[0].t) + '</b><p>Read what happens in Session 1 before it starts.</p><div class="wk-act"><button class="btn" type="button" data-open="0">Preview →</button></div>';
+  const a = nextAct();
+  const c = '<small>DO THIS NEXT</small><b class="wk-b">' + esc(a.t) + '</b><p>' + esc(a.p) + '</p><div class="wk-act"><button class="btn' + (a.calm ? ' ghost' : '') + '" type="button" ' + a.attr + '>' + esc(a.b) + '</button></div>';
   $('wkCont').innerHTML = c;
 }
 function renderSetup(){
@@ -1424,13 +1442,13 @@ function renderSetup(){
   const all = tasks.filter(t => prog.tasks[t.id]).length;
   const st = miss === 0 ? 'ok' : past ? 'warn' : 'todo';
   $('setup').className = 'setup ' + st;
-  $('setupSum').innerHTML = '<span class="ss-ic" aria-hidden="true">' + (st==='ok' ? '✓' : st==='warn' ? '!' : all) + '</span><span class="ss-t"><b>' + (st==='ok' ? 'Setup done' : st==='warn' ? miss + ' setup step' + (miss>1?'s':'') + ' missing' : 'Getting started') + '</b><small>' + (st==='ok' ? 'All ' + reqT.length + ' required steps ticked' + (all < tasks.length ? ' · 1 more to check' : '') : st==='warn' ? 'Please finish these first. They were due Tue 1 Dec.' : rd + ' of ' + reqT.length + ' required steps done') + '</small></span><span class="ss-ch" aria-hidden="true">⌄</span>';
+  $('setupSum').innerHTML = '<span class="ss-ic" aria-hidden="true">' + (st==='ok' ? '✓' : st==='warn' ? '!' : all) + '</span><span class="ss-t"><b>' + (st==='ok' ? 'Setup done' : st==='warn' ? miss + ' setup step' + (miss>1?'s':'') + ' missing' : 'Getting started') + '</b><small>' + (st==='ok' ? 'All ' + reqT.length + ' steps ticked' : st==='warn' ? 'Please finish these first.' : rd + ' of ' + reqT.length + ' required steps done') + '</small></span><span class="ss-ch" aria-hidden="true">⌄</span>';
   if (!setupInit) { $('setup').open = st !== 'ok'; setupInit = true; }
 }
 function renderLive(){
   const i = nextIdx(), bar = $('livebar'), nl = $('nextLive'), meet = CONFIG.links.meet;
   if (i < 0 || !meet) { bar.classList.add('hidden'); if (nl) nl.innerHTML = ''; return; }
-  if (sessions[i].tbd) { bar.classList.add('hidden'); document.body.classList.remove('live-on'); if (nl) nl.innerHTML = '<div class="eyebrow">NEXT LIVE CLASS · S' + (i+1) + '</div><b>January, date TBC</b><p>' + esc(sessions[i].t) + '</p><small>Dates will be shared on Slack. Same Meet link as before.</small>'; return; }
+  if (sessions[i].tbd) { bar.classList.add('hidden'); document.body.classList.remove('live-on'); if (nl) nl.innerHTML = '<div class="eyebrow">NEXT LIVE CLASS · S' + (i+1) + '</div><b>Date TBC</b><p>' + esc(sessions[i].t) + '</p><small>In January. Dates will be on Slack.</small>'; return; }
   const s = sessions[i], st = IST(s.d+'T19:30:00').getTime(), en = IST(s.d+'T21:00:00').getTime(), now = Date.now();
   const live = now >= st && now < en, soon = !live && st - now <= 60*60000 && st > now;
   bar.classList.toggle('hidden', !(live || soon));
@@ -1445,12 +1463,12 @@ function renderStart(){
   $('nav').querySelector('[data-v=course]').classList.toggle('has-dot', dueNow.some(a => IST(a.due).getTime() > Date.now() && !prog.tasks['sub_'+a.id]));
   const i = nextIdx(), c = $('nextCard');
   if (i < 0) c.innerHTML = '<small>All 12 sessions done</small><b>See you at Demo Day</b>';
-  else if (sessions[i].tbd) c.innerHTML = '<span class="big">Jan</span><small>Next · Session ' + (i+1) + ' · date to be confirmed</small><b>' + esc(sessions[i].t) + '</b><span>Dates will be shared on Slack</span>';
+  else if (sessions[i].tbd) c.innerHTML = '<span class="big">TBC</span><small>Next · Session ' + (i+1) + ' · in January</small><b>' + esc(sessions[i].t) + '</b><span>Dates will be shared on Slack</span>';
   else { const s = sessions[i], t = IST(s.d+'T19:30:00').getTime(); c.innerHTML = '<span class="big">' + IST(s.d+'T12:00:00').toLocaleDateString('en-IN',{day:'2-digit',timeZone:'Asia/Kolkata'}) + '</span><small>Next · Session ' + (i+1) + ' · ' + esc(sdate(s)) + ', 7:30 PM</small><b>' + esc(s.t) + '</b><span>' + (s.w===4 ? 'Week 4 · top 10 to 12 only' : 'Link on Slack on the day') + '</span><br><span class="countdown">' + (Date.now() > t ? 'Live now' : 'Starts ' + esc(rel(t))) + '</span>'; }
   const nd = deadlines.find(x => IST(x[1]).getTime() > Date.now());
   $('dlbar').innerHTML = (nd ? '<div><b>' + esc(nd[0]) + '</b>due ' + esc(rel(IST(nd[1]).getTime())) + ' · ' + esc(fmt(nd[1].slice(0,10))) + '</div>' : '') + '<div><b>Sessions</b>Mon, Wed and Fri, 7:30 PM IST</div><div><b>Questions</b>#questions on Slack</div>';
   $('railSub').textContent = doneN() + ' of 12 sessions completed';
-  $('stops').innerHTML = sessions.map((s,k) => '<button class="stop w-' + s.w + (prog.done[k]?' done':'') + (k===i?' now':'') + '" data-s="' + k + '" title="' + esc(s.t) + '"' + (k===i?' aria-current="step"':'') + '>S' + (k+1) + '<small>' + esc(short(s.d)) + '</small></button>').join('');
+  $('stops').innerHTML = sessions.map((s,k) => '<button class="stop w-' + s.w + (prog.done[k]?' done':'') + (k===i?' now':'') + '" data-s="' + k + '" title="' + esc(s.t) + '"' + (k===i?' aria-current="step"':'') + '>S' + (k+1) + '<small>' + (s.tbd ? 'TBC' : esc(short(s.d))) + '</small></button>').join('');
   const n = tasks.filter(t => prog.tasks[t.id]).length;
   $('ring').style.setProperty('--p', n/tasks.length);
   $('ringTxt').innerHTML = n + '/' + tasks.length + '<small>done</small>';
@@ -1484,7 +1502,7 @@ function renderStart(){
 /* ===== course player (LMS) ===== */
 function renderSide(){
   $('cProg').textContent = doneN() + ' / 12'; $('cBar').style.width = (doneN()/12*100) + '%';
-  const openW = sessions[cur].w, nxW = nextIdx() < 0 ? 0 : sessions[nextIdx()].w;
+  const openW = sessions[cur].w, nxW = nextIdx() < 0 || sessions[nextIdx()].tbd ? 0 : sessions[nextIdx()].w;
   $('mods').innerHTML = weeks.map(w => {
     const idx = sessions.map((s,k)=>k).filter(k=>sessions[k].w===w.n), c = idx.filter(k=>prog.done[k]).length;
     return '<section class="mod w-' + w.n + (w.n===openW?' open':'') + '"><button class="mod-h" data-mod="' + w.n + '" type="button"><i class="wdot"></i><span><b>Week ' + w.n + ' · ' + esc(w.th) + '</b><small>' + esc(w.how) + (w.n===nxW ? ' · <em class="nxtag">You are here</em>' : '') + (dueNow.some(a => a.w===w.n && IST(a.due).getTime() > Date.now() && !prog.tasks['sub_'+a.id]) ? ' · <em class="asgtag">Assignment open</em>' : '') + '</small></span><span class="cnt">' + c + ' / ' + idx.length + ' ⌄</span></button><div class="mod-l">' +
@@ -1497,23 +1515,21 @@ function renderPlayer(){
   const oa = openAsg().filter(a => a.s !== cur);
   const strip = oa.length ? '<button class="oa-strip" type="button" data-oa="' + oa[0].s + '"><span class="oa-ic" aria-hidden="true">📝</span><span><b>' + esc(oa[0].t.split(':')[0]) + ' is open</b><small>Due ' + esc(whenTxt(IST(oa[0].due).getTime())) + ' · from Session ' + (oa[0].s+1) + (oa.length>1 ? ' · +' + (oa.length-1) + ' more' : '') + '</small></span><span class="oa-go">Open →</span></button>' : '';
   $('player').innerHTML = strip +
-    '<div class="lhead"><div><div class="eyebrow">WEEK ' + s.w + ' · SESSION ' + (cur+1) + ' OF 12</div><h1>' + esc(s.t) + '</h1><p>' + esc(sdate(s)) + ', 7:30 to 9:00 PM IST' + (s.w===4?' · top 10 to 12 only':'') + '</p></div><span class="chip w-' + s.w + '"><i class="wdot"></i>' + esc(w.th) + '</span></div>' +
+    '<div class="lhead"><div><div class="eyebrow">WEEK ' + s.w + ' · SESSION ' + (cur+1) + ' OF 12</div><h1>' + esc(s.t) + '</h1><p>' + esc(sdate(s)) + (s.tbd ? '' : ', 7:30 to 9:00 PM IST') + (s.w===4?' · top 10 to 12 only':'') + '</p></div><span class="chip w-' + s.w + '"><i class="wdot"></i>' + esc(w.th) + '</span></div>' +
     '<div class="stage w-' + s.w + '"><div><div class="no">S' + String(cur+1).padStart(2,'0') + '</div><h2>' + esc(s.dt || 'Lecture deck') + '</h2>' +
-      (st==='lock' ? '<p>Read \'In this session\' below to prepare. Decks open one by one, after each session.</p><span class="lockmsg">🔒 Opens ' + (s.tbd ? 'after the class (January)' : esc(whenTxt(IST(s.d+'T21:00:00').getTime()))) + (s.tbd || /^(Today|Tomorrow)/.test(whenTxt(IST(s.d+'T21:00:00').getTime())) ? '' : ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')') + '</span><br><span class="when">' + (Date.now() >= IST(s.d+'T19:30:00').getTime() ? '<b class="live-now">● Live now</b> · ends 9 PM' : (s.tbd ? 'Date to be confirmed' : 'Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime())))) + '</span>' + (cur===nextIdx() && CONFIG.links.meet ? '<br><a class="btn" style="margin-top:12px" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">Join on Google Meet ↗</a>' : '') : '<p>' + (st==='done'?'You marked this session complete.':'Open now. Go through the deck' + (s.rec ? ' or watch the recording' : '') + ', then mark it complete.') + '</p><div class="stage-act"><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>' + (s.rec ? '<a class="btn alt" href="https://drive.google.com/file/d/' + s.rec + '/view" target="_blank" rel="noopener">▶ Watch recording</a>' : '') + '</div>') + '</div></div>' +
+      (st==='lock' ? '<span class="lockmsg">🔒 Opens ' + (s.tbd ? 'after the class' : esc(whenTxt(IST(s.d+'T21:00:00').getTime()))) + (s.tbd || /^(Today|Tomorrow)/.test(whenTxt(IST(s.d+'T21:00:00').getTime())) ? '' : ' (' + esc(rel(IST(s.d+'T21:00:00').getTime())) + ')') + '</span><br><span class="when">' + (Date.now() >= IST(s.d+'T19:30:00').getTime() ? '<b class="live-now">● Live now</b> · ends 9 PM' : (s.tbd ? 'In January. Dates will be on Slack.' : 'Session starts ' + esc(rel(IST(s.d+'T19:30:00').getTime())))) + '</span>' + (cur===nextIdx() && !s.tbd && CONFIG.links.meet ? '<br><a class="btn" style="margin-top:12px" href="' + esc(CONFIG.links.meet) + '" target="_blank" rel="noopener">Join on Google Meet ↗</a>' : '') : '<p>' + (st==='done'?'You marked this session complete.':'Open now. Go through the deck' + (s.rec ? ' or watch the recording' : '') + ', then mark it complete.') + '</p><div class="stage-act"><a class="btn" id="deckLink" href="' + deck(s.id) + '" target="_blank" rel="noopener">' + (s.id ? 'Open lecture deck ↗' : 'Open Lectures folder ↗') + '</a>' + (s.rec ? '<a class="btn alt" href="https://drive.google.com/file/d/' + s.rec + '/view" target="_blank" rel="noopener">▶ Watch recording</a>' : '') + '</div>') + '</div></div>' +
     '<div class="ctrls"><div><button class="btn alt" id="pPrev" type="button"' + (cur===0?' disabled':'') + '>← Previous</button><button class="btn alt" id="pNext" type="button"' + (cur===11?' disabled':'') + '>Next →</button></div>' +
-      '<button class="btn" id="pDone" type="button"' + (st==='lock'?' disabled title="Available after the session"':'') + '>' + (prog.done[cur] ? 'Completed ✓' : 'Mark complete') + '</button></div><p class="kbd" style="margin-top:8px">Tip: use the ← → keys to move between sessions.</p>' +
-    asgHtml(cur) + refHtml(cur) +
-    '<div class="linfo"><div><h3>In this session</h3><p>' + esc(s.h) + '</p><ul class="kv">' +
-      '<li><span>This week</span><span>' + esc(w.th) + ' · ' + esc(w.how) + '</span></li><li><span>Assignments</span><span>Due 7 PM before the next class · #assignments</span></li><li><span>Also</span><span>' + esc(w.note) + '</span></li></ul></div>' +
-    '<div class="outp"><div class="eyebrow">THE PROJECT · HDG</div><h4>Feature Wall or Corporate Lobby</h4><p>Every assignment builds on the brief you picked in Session 1.</p><a class="btn alt" href="' + esc(CONFIG.links.brief) + '" target="_blank" rel="noopener">HDG brief (PDF) ↗</a></div></div>';
+      '<button class="btn" id="pDone" type="button"' + (st==='lock'?' disabled title="Available after the session"':'') + '>' + (prog.done[cur] ? 'Done ✓' : 'Mark as done') + '</button></div>' +
+    asgHtml(cur) + refHtml(cur) + (st !== 'lock' ? '' :
+    '<div class="linfo one"><div><h3>What we\u2019ll do</h3><p>' + esc(s.h) + '</p></div></div>');
   if (st !== 'lock') { const sg = $('player').querySelector('.stage'); if (sg) { sg.outerHTML = mediaHtml(s); wireMedia(s); } }
   $('pPrev').onclick = () => go(cur-1); $('pNext').onclick = () => go(cur+1);
   $('pDone').onclick = () => { const k = cur, now = !prog.done[k]; prog.done[k] = now; save();
-    if (now) { toast('Session ' + (k+1) + ' done ✓' + (doneN()===12 ? ' All 12 complete!' : '')); try { if (lastDeck() === k) localStorage.removeItem('dr_last'); } catch(e) {} if (k < 11 && state(k+1) !== 'lock') { cur = k+1; window.scrollTo({top:0}); } }
+    if (now) { toast('Session ' + (k+1) + ' done ✓' + (doneN()===12 ? ' All 12 complete!' : '')); if (k < 11 && state(k+1) !== 'lock') { cur = k+1; window.scrollTo({top:0}); } }
     renderAll(); };
-  const dl = $('deckLink'); if (dl) dl.onclick = () => { try { localStorage.setItem('dr_last', String(cur)); } catch(e) {} };
 }
-const FINAL_DUE = '2026-12-27T23:59:00';
+const FINAL_DUE = '2026-12-28T23:59:00';
+const finalOpen = () => Date.now() < IST(FINAL_DUE).getTime();
 const linkOf = k => k.startsWith('deck:') ? deck(sessions[+k.slice(5)].id) : CONFIG.links[k];
 /* in-page player: Drive (or YouTube) recording + slides */
 const mediaTab = {};
@@ -1522,32 +1538,33 @@ const embedOf = (kind, s) => {
   return s.id ? ['https://drive.google.com/file/d/' + s.id + '/preview', deck(s.id)] : [null, deck(s.id)];
 };
 function mediaHtml(s){
-  const k = sessions.indexOf(s), has = {rec: !!s.rec, deck: !!s.id};
-  let tab = mediaTab[k] || (has.rec ? 'rec' : 'deck'); if (!has[tab]) tab = has.rec ? 'rec' : 'deck';
+  const k = sessions.indexOf(s), nt = notes[k], has = {rec: !!s.rec, notes: !!nt, deck: !!s.id};
+  let tab = mediaTab[k]; if (!has[tab]) tab = has.rec ? 'rec' : nt ? 'notes' : 'deck';
+  const tb = (id,lab) => has[id] ? '<button type="button" role="tab" data-mt="' + id + '" aria-selected="' + (tab===id) + '"' + (tab===id?' class="on"':'') + '>' + lab + '</button>' : '';
+  const why = s.rec ? '' : s.recSoon ? 'Recording coming soon' : 'No recording for this session';
+  const top = '<div class="media-top"><div class="media-tabs" role="tablist" aria-label="Session media">' + tb('rec','▶ Recording') + tb('notes','Key points') + tb('deck','Slides') + '</div>' + (why ? '<span class="media-t">' + why + '</span>' : '') + '</div>';
+  if (tab === 'notes') return '<div class="media w-' + s.w + '">' + top + '<div class="kp"><div class="kp-h">' + cover(k) + '<div><small>REMEMBER THIS</small><b>' + esc(nt.r) + '</b></div></div><ol>' + nt.p.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div></div>';
   const [src, open] = embedOf(tab, s);
-  const tabs = (has.rec ? '<button type="button" role="tab" data-mt="rec" aria-selected="' + (tab==='rec') + '"' + (tab==='rec'?' class="on"':'') + '>▶ Recording</button>' : '') +
-    '<button type="button" role="tab" data-mt="deck" aria-selected="' + (tab==='deck') + '"' + (tab==='deck'?' class="on"':'') + '>Slides</button>';
-  return '<div class="media w-' + s.w + '"><div class="media-top"><div class="media-tabs" role="tablist" aria-label="Session media">' + tabs + '</div><span class="media-t">S' + String(k+1).padStart(2,'0') + ' · ' + esc(s.dt || s.t) + '</span></div>' +
-    '<div class="media-frame">' + (src ? '<iframe src="' + esc(src) + '" title="' + (tab==='rec' ? 'Session recording' : 'Lecture slides') + ': ' + esc(s.t) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '<div class="media-empty">Slides for this session are in the Lectures folder.</div>') + '</div>' +
-    '<div class="media-foot"><span>' + (tab==='rec' ? 'Recording of the live class' + (has.deck ? '. Switch to Slides for the deck.' : '.') : 'Use the arrows in the player, or full screen.') + '</span><a href="' + esc(open) + '" target="_blank" rel="noopener" id="deckLink">Not loading? Open in ' + ((s.rec||'').startsWith('yt:') && tab==='rec' ? 'YouTube' : 'Google Drive') + ' ↗</a></div></div>';
+  return '<div class="media w-' + s.w + '">' + top +
+    '<div class="media-frame">' + (src ? '<iframe src="' + esc(src) + '" title="' + (tab==='rec' ? 'Session recording' : 'Lecture slides') + ': ' + esc(s.t) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '<div class="media-empty">Slides are in the Lectures folder.</div>') + '</div>' +
+    '<div class="media-foot"><a href="' + esc(open) + '" target="_blank" rel="noopener" id="deckLink">Not loading? Open in ' + ((s.rec||'').startsWith('yt:') && tab==='rec' ? 'YouTube' : 'Google Drive') + ' ↗</a></div></div>';
 }
 function wireMedia(s){
   const k = sessions.indexOf(s);
-  try { localStorage.setItem('dr_last', String(k)); } catch(e) {}
-  $('player').querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { mediaTab[k] = b.dataset.mt; const m = $('player').querySelector('.media'); m.outerHTML = mediaHtml(s); wireMedia(s); });
+    $('player').querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { mediaTab[k] = b.dataset.mt; const m = $('player').querySelector('.media'); m.outerHTML = mediaHtml(s); wireMedia(s); const f = $('player').querySelector('[data-mt].on'); if (f) f.focus({preventScroll:true}); });
 }
 function asgHtml(k){
   const list = dueNow.filter(a => a.s === k); if (!list.length) return '';
-  const fdNote = Date.now() < IST(FINAL_DUE).getTime() ? '<p class="asg-note"><b>Final deadline:</b> all pending work, Assignments 1 to 9, goes in #assignments before Mon 28 Dec. Selected participants move to the final week in January.</p>' : '';
+  const fdNote = finalOpen() ? '<p class="asg-note"><b>Final deadline:</b> all pending work, Assignments 1 to 9, goes in #assignments by Mon 28 Dec, 11:59 PM.</p>' : '';
   return '<section class="asg" aria-label="Assignments from this session"><h3>Assignment' + (list.length>1?'s':'') + ' from this session</h3>' + fdNote + list.map(a => {
     const t = IST(a.due).getTime(), open = t > Date.now(), sub = !!prog.tasks['sub_' + a.id];
     const btns = a.links.map(([key,lab]) => linkOf(key) ? '<a class="btn alt" href="' + esc(linkOf(key)) + '" target="_blank" rel="noopener">' + esc(lab) + ' ↗</a>' : '').join('');
-    const stTxt = sub ? 'Submitted' : open ? 'Open' : 'Late';
-    return '<details class="asg-i ' + (sub ? 'sub' : open ? '' : 'late') + '"' + (open && !sub ? ' open' : '') + '><summary><span class="asg-st">' + stTxt + '</span><b>' + esc(a.t) + '</b><small>' + (open ? 'Due ' + esc(whenTxt(t)) + (/^(Today|Tomorrow)/.test(whenTxt(t)) ? '' : ' · ' + esc(rel(t))) : 'Was due ' + esc(whenTxt(t)) + (sub ? '' : (Date.now() < IST(FINAL_DUE).getTime() ? ' · send it before Mon 28 Dec' : ' · deadline passed'))) + ' · ' + esc(a.where) + '</small></summary><div class="asg-b"><p>' + esc(a.p) + '</p>' +
+    const stTxt = sub ? 'Submitted' : open ? 'Open' : finalOpen() ? 'Late' : 'Closed';
+    return '<details class="asg-i ' + (sub ? 'sub' : open ? '' : 'late') + '"' + (open && !sub ? ' open' : '') + '><summary><span class="asg-st">' + stTxt + '</span><b>' + esc(a.t) + '</b><small>' + (open ? 'Due ' + esc(whenTxt(t)) + (/^(Today|Tomorrow)/.test(whenTxt(t)) ? '' : ' · ' + esc(rel(t))) : 'Was due ' + esc(whenTxt(t)) + (sub ? '' : (finalOpen() ? ' · send it by Mon 28 Dec' : ' · deadline passed'))) + ' · ' + esc(a.where) + '</small></summary><div class="asg-b"><p>' + esc(a.p) + '</p>' +
       (a.steps ? '<ol class="asg-steps">' + a.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') +
-      (a.journal ? '<p class="asg-note"><b>AI Process Journal:</b> a simple log of each AI answer you used: the prompt, what AI gave, and your decision (Accept, Modify or Reject) with one line why. Put it in your template.</p>' : '') +
+      (a.journal ? '<p class="asg-note"><b>AI Process Journal:</b> for each AI answer, note the prompt, what you got, and Accept, Modify or Reject with a reason.</p>' : '') +
       (a.where === '#assignments' ? '<p class="asg-note">🔒 Remove real names and client details before you paste anything into an AI tool.</p>' : '') +
-      '<div class="act">' + btns + '<button class="mark' + (sub ? ' on' : '') + '" type="button" data-sub="' + a.id + '" aria-pressed="' + sub + '"><i class="cb" aria-hidden="true">' + (sub ? '✓' : '') + '</i>' + (sub ? 'Submitted' : 'I\'ve submitted this') + '</button></div><p class="kbd">Post it in ' + esc(a.where) + ' on Slack with your full name. The tick is just for your own tracking.</p></div></details>';
+      '<div class="act">' + btns + '<button class="mark' + (sub ? ' on' : '') + '" type="button" data-sub="' + a.id + '" aria-pressed="' + sub + '"><i class="cb" aria-hidden="true">' + (sub ? '✓' : '') + '</i>' + (sub ? 'Submitted' : 'I\'ve submitted this') + '</button></div>' + (open || finalOpen() ? '<p class="kbd">Post it in ' + esc(a.where) + ' on Slack with your full name. This tick is only for you.</p>' : '<p class="kbd">Already sent it on Slack? Tick it here. Questions go in #questions.</p>') + '</div></details>';
   }).join('') + '</section>';
 }
 function refHtml(k){
@@ -1561,26 +1578,18 @@ function go(i){ if (i<0||i>11) return; cur = i; renderSide(); renderPlayer(); $(
 
 /* ===== journey ===== */
 function renderJourney(){
-  const d = doneN(), n = tasks.filter(t => prog.tasks[t.id]).length, nx = d===12 ? -1 : firstOpen();
-  const fn = user && user.displayName ? user.displayName.split(' ')[0] : '';
-  const started = ended(sessions[0]);
-  $('jTitle').textContent = d===0 ? (started ? (fn ? fn + ', open your first deck to get going.' : 'Open your first deck to get going.') : (fn ? fn + ', your journey starts on Wed 2 Dec.' : 'Your journey starts on Wed 2 Dec.')) : d===12 ? 'All 12 sessions done' + (fn ? ', ' + fn : '') + '.' : 'Keep going' + (fn ? ', ' + fn : '') + ': ' + d + ' down, ' + (12-d) + ' to go.';
-  $('jPct').textContent = Math.round(d/12*100) + '%'; $('jCount').textContent = d + ' of 12 sessions complete';
-  $('jNext').textContent = nx<0 ? 'Course complete' : 'S' + (nx+1) + ' · ' + sessions[nx].t;
-  $('jNextSub').textContent = nx<0 ? 'See you at Demo Day.' : 'Week ' + sessions[nx].w + ' · ' + sdate(sessions[nx]);
-  $('jOut').textContent = dueNow.filter(a => prog.tasks['sub_'+a.id]).length + '/' + dueNow.length; $('jTasks').textContent = n + '/' + tasks.length;
-  const ms = [];
-  const missT = tasks.filter(t => t.due && !prog.tasks[t.id]);
-  if (missT.length && Date.now() > IST('2026-12-01T23:59:00').getTime()) ms.push('<button class="miss-i" type="button" data-goto="start"><span class="mi">' + missT.length + '</span><span><b>' + missT.length + ' setup step' + (missT.length>1?'s':'') + ' left</b><small>' + esc(missT.map(t => t.t).join(', ')) + '</small></span><span aria-hidden="true">→</span></button>');
-  openAsg().concat(dueNow.filter(a => IST(a.due).getTime() <= Date.now() && !prog.tasks['sub_'+a.id])).forEach(a => { const late = IST(a.due).getTime() <= Date.now(); ms.push('<button class="miss-i" type="button" data-oa="' + a.s + '" data-goto="course"><span class="mi">📝</span><span><b>' + esc(a.t.split(':')[0]) + '</b><small>' + (late ? 'Was due ' : 'Due ') + esc(whenTxt(IST(a.due).getTime())) + (late ? ' · send it before Mon 28 Dec' : '') + '</small></span><span aria-hidden="true">→</span></button>'); });
-  sessions.forEach((s,k) => { if (ended(s) && !prog.done[k] && k !== nextIdx()) ms.push('<button class="miss-i" type="button" data-open="' + k + '"><span class="mi w-' + s.w + '">S' + (k+1) + '</span><span><b>' + esc(s.t) + '</b><small>Held ' + esc(sdate(s)) + ' · watch the deck or recording</small></span><span aria-hidden="true">→</span></button>'); });
-  $('missSec').classList.toggle('hidden', !ms.length); $('missSec').querySelector('h2').textContent = ms.length ? 'Your to-do list' : ''; $('miss').innerHTML = ms.join('');
-  const nowW = nextIdx()<0 ? 4 : sessions[nextIdx()].w;
-  $('phases').innerHTML = weeks.map(w => { const idx = sessions.map((s,k)=>k).filter(k=>sessions[k].w===w.n), c = idx.filter(k=>prog.done[k]).length;
-    return '<div class="box phase w-' + w.n + (w.n===nowW?' now':'') + '"><div><div class="t">Week ' + w.n + ' · ' + esc(w.th) + (w.n===nowW ? ' <em class="nxtag">Now</em>' : '') + '</div><div class="s">' + esc(w.how) + ' · due ' + esc(w.due) + '</div></div><div class="pc">' + c + ' / ' + idx.length + '</div><div class="mini"><i style="width:' + (c/idx.length*100) + '%"></i></div></div>'; }).join('');
-  $('outs').innerHTML = sessions.map((s,k) => { const st = state(k), a = dueNow.filter(x => x.s === k && x.id !== 'selfintro'); return '<button type="button" data-open="' + k + '" class="box out' + (prog.done[k]?' done':'') + '"><div class="top2"><span><i class="wdot w-' + s.w + '" style="width:8px;height:8px"></i> S' + (k+1) + ' · ' + esc(sdate(s)) + '</span><em>' + (prog.done[k] ? 'Complete ✓' : st==='open' ? 'Open' : 'Upcoming') + '</em></div><b>' + esc(s.t) + '</b>' + (a.length ? '<small class="out-a">' + esc(a[0].t.split(':')[0]) + (prog.tasks['sub_'+a[0].id] ? ' · submitted ✓' : '') + '</small>' : '') + '</button>'; }).join('');
+  const d = doneN(), held = sessions.filter(ended).length, fn = user && user.displayName ? user.displayName.split(' ')[0] : '';
+  $('jTitle').textContent = (fn ? fn + ', your' : 'Your') + ' journey so far';
+  $('jSub').textContent = d === 0 ? 'Open your first session to get going.' : d >= held ? 'You\u2019ve finished everything that\u2019s open. Nice work.' : (held-d) + ' open session' + (held-d>1?'s':'') + ' left to finish.';
+  $('jRing').style.setProperty('--p', d/12); $('jCount').innerHTML = d + '<small>of 12</small>';
+  const a = nextAct();
+  $('jNext').innerHTML = (a.k !== undefined ? cover(a.k) : '') + '<div><small>DO THIS NEXT</small><h2>' + esc(a.t) + '</h2><p>' + esc(a.p) + '</p></div>' + (a.calm ? '' : '<button class="btn" type="button" ' + a.attr + '>' + esc(a.b) + '</button>');
+  $('path').innerHTML = weeks.map(w => {
+    const idx = sessions.map((_,k)=>k).filter(k => sessions[k].w === w.n), c = idx.filter(k => prog.done[k]).length, full = c === idx.length;
+    return '<section class="pw w-' + w.n + (full ? ' full' : '') + '"><div class="pw-h"><i>' + (full ? '✓' : w.n) + '</i><div><h3>' + esc(w.th) + '</h3><small>Week ' + w.n + (full ? ' complete' : w.n === 4 ? ' · top 10 to 12' : ' · ' + c + ' of ' + idx.length) + '</small></div></div><div class="pw-l">' +
+      idx.map(k => { const s = sessions[k], st = state(k), as = dueNow.find(x => x.s === k && x.id !== 'selfintro'), sub = as && prog.tasks['sub_'+as.id];
+        return '<button type="button" class="ps ' + st + '" data-open="' + k + '">' + cover(k) + '<span class="ps-b"><small>S' + (k+1) + ' · ' + (s.tbd ? 'Date TBC' : esc(short(s.d))) + '</small><b>' + esc(s.t) + '</b><span class="ps-t"><em class="' + st + '">' + (st==='done' ? '✓ Done' : st==='open' ? 'To do' : 'Locked') + '</em>' + (sub ? '<em class="done">✓ Assignment ' + as.id.slice(1) + '</em>' : '') + '</span></span></button>'; }).join('') + '</div></section>'; }).join('');
 }
-
 
 /* ===== admin dashboard ===== */
 let adRows = [], adLoaded = false;
@@ -1644,7 +1653,7 @@ function adCsv(){
 function renderStatic(){
   $('people').innerHTML = people.map((p,k) => '<button class="pc ' + (p.g==='faculty'?'fac':'') + '" data-p="' + k + '" data-g="' + p.g + '" type="button"><div class="ph">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '<span>' + esc(initials(p.n)) + '</span>') + '</div><div class="bd"><span class="loc">' + (p.g==='faculty'?'Faculty · ':'') + esc(p.org) + '</span><h3>' + esc(p.n) + '</h3><p><b style="color:#1F687C">' + esc(p.r) + '.</b> ' + esc(p.p) + '</p></div></button>').join('');
   $('tools').innerHTML = tools.map(t => { const u = url(t); return '<div class="cm-tool"><small>' + esc(t.s) + '</small><h3>' + esc(t.t) + '</h3><p>' + esc(t.p) + '</p>' + (u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t.cta) + ' ↗</a>' : '<span class="soon">' + esc(t.soon || 'Link coming soon') + '</span>') + '</div>'; }).join('');
-  $('selRows').innerHTML = sel.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td class="num">' + r[2] + '%</td></tr>').join('') + '<tr class="tot"><td>Total</td><td></td><td class="num">100%</td></tr>';
+  $('selRows').innerHTML = sel.map(r => '<div><span>' + esc(r[0]) + '<small>' + r[1] + '</small></span><i><u style="width:' + (r[2]*3.6) + '%"></u></i><b>' + r[2] + '%</b></div>').join('');
 }
 function openPerson(k){
   const p = people[k];
@@ -1688,10 +1697,9 @@ $('tasks').addEventListener('click', e => {
 });
 $('tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; const id = b.dataset.task; if (id === 'consent') return; prog.tasks[id] = !prog.tasks[id]; save(); renderStart(); renderJourney(); const nb = document.querySelector('[data-task="' + id + '"]'); if (nb) nb.focus(); });
 $('stops').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; courseJump = true; show('course'); go(+b.dataset.s); });
-$('nextCard').addEventListener('click', () => { courseJump = true; show('course'); go(Math.max(0,nextIdx())); });
+$('nextCard').addEventListener('click', () => { courseJump = true; show('course'); go(nextIdx() < 0 ? 11 : nextIdx()); });
 $('mods').addEventListener('click', e => { const l = e.target.closest('[data-s]'); if (l) { go(+l.dataset.s); return; } const m = e.target.closest('[data-mod]'); if (m) m.parentElement.classList.toggle('open'); });
 $('outlineBtn').addEventListener('click', () => { const sd = $('side'); sd.classList.toggle('open'); $('outlineChev').textContent = sd.classList.contains('open') ? '⌃' : '⌄'; });
-$('jGo').addEventListener('click', () => { courseJump = true; show('course'); go(firstOpen()); });
 $('pFilters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; document.querySelectorAll('#pFilters button').forEach(x => x.classList.toggle('on', x===b)); document.querySelectorAll('.pc').forEach(c => c.classList.toggle('gone', b.dataset.f!=='all' && c.dataset.g!==b.dataset.f)); });
 $('people').addEventListener('click', e => { const c = e.target.closest('[data-p]'); if (c) openPerson(+c.dataset.p); });
 $('pdlg').addEventListener('click', e => { if (e.target === $('pdlg')) closePerson(); });
@@ -1704,7 +1712,7 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
 document.addEventListener('click', e => { const oa = e.target.closest('[data-oa]'); if (oa) { go(+oa.dataset.oa); setTimeout(() => { const el = document.querySelector('.asg'); if (el) el.scrollIntoView({block:'start'}); }, 50); return; }
   const sb = e.target.closest('[data-sub]'); if (sb) { e.preventDefault(); const key = 'sub_' + sb.dataset.sub; prog.tasks[key] = !prog.tasks[key]; { const a = dueNow.find(x => x.id === sb.dataset.sub); if (a && prog.tasks[key] && a.id !== 'selfintro' && state(a.s) !== 'lock') prog.done[a.s] = true; } save(); if (prog.tasks[key]) toast('Marked as submitted ✓'); renderAll(); return; }
   const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); courseJump = true; show('course'); go(+o.dataset.open); return; }
-  const j = e.target.closest('[data-jumpto]'); if (j) { e.preventDefault(); const t = $(j.dataset.jumpto); if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); } });
+  const j = e.target.closest('[data-jumpto]'); if (j) { e.preventDefault(); const t = $(j.dataset.jumpto); if (t && t.id === 'setup') t.open = true; if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); } });
 $('lgGuest').addEventListener('click', () => { guest = true; try { sessionStorage.setItem('dr_guest','1'); } catch(e) {} gate(); show('start'); });
 $('adRefresh').addEventListener('click', loadAdmin);
 $('adCsv').addEventListener('click', adCsv);
